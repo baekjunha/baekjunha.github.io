@@ -1,1 +1,375 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portfolio | 백준하</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f7f4;color:#20201e;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #a4512c;outline-offset:4px}img,svg{display:block;width:100%;height:auto}header,main,footer{max-width:1160px;margin:auto;padding-left:32px;padding-right:32px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid #dfddd6;font-size:14px}.brand{font-weight:750;letter-spacing:-.03em}nav{display:flex;flex-wrap:wrap;gap:20px;color:#57554f}.hero{padding:65px 0 45px;max-width:860px}.eyebrow,.num{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#98502f}.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.16;letter-spacing:-.065em;margin:12px 0 18px}.hero p{font-size:18px;color:#57554f;max-width:660px;margin:0}.section{padding:29px 0 42px;border-top:1px solid #dfddd6}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px}.section h2{font-size:27px;letter-spacing:-.045em;margin:0}.muted,figcaption{color:#66635c;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.card{background:#fff;border:1px solid #dfddd6;border-radius:12px;overflow:hidden;min-width:0}.cardbody{padding:22px}.card h3{font-size:23px;line-height:1.36;letter-spacing:-.045em;margin:10px 0}.card p{margin:0 0 12px;color:#57554f}.card .role{font-size:13px;color:#48463f}.media{aspect-ratio:16/9;background:#e9e6df;position:relative;overflow:hidden}.media img{height:100%;object-fit:cover}.media svg{height:100%}.media .fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;font-size:13px;color:#5c5146}.media img{position:relative}.tag{display:inline-block;font-size:11px;font-weight:650;background:#f2eee7;color:#74503a;border-radius:4px;padding:3px 8px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tags span{border:1px solid #dedbd3;border-radius:4px;padding:3px 8px;font-size:12px;color:#57554f}.more{display:inline-block;color:#98502f;font-weight:700;font-size:14px;margin-top:13px}.experience{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding:20px 0}.experience p{margin:0;color:#57554f}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}.step{border:1px solid #dedbd3;background:#fff;border-radius:7px;padding:12px;font-size:13px;overflow-wrap:anywhere}.step b{display:block;color:#98502f;font-size:11px;margin-bottom:5px}.detailhero{padding:48px 0 30px}.detailhero h1{font-size:clamp(32px,5.2vw,54px);letter-spacing:-.06em;line-height:1.2;margin:12px 0}.detailhero p{font-size:17px;color:#57554f;max-width:800px}.back{font-size:14px;color:#98502f;font-weight:650}.detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.detailbox{border:1px solid #dfddd6;background:#fff;border-radius:8px;padding:19px;min-width:0}.detailbox h3{font-size:18px;margin:0 0 8px;letter-spacing:-.035em}.detailbox p{font-size:14px;color:#57554f;margin:0}.figure{margin:0 0 30px}.figure .media{border-radius:10px;max-width:950px}.figure figcaption{margin-top:7px}.note{border-left:3px solid #b77754;padding:4px 14px;color:#57554f;font-size:14px;margin:18px 0}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.facts div{padding-top:10px;border-top:1px solid #dfddd6}.facts b{display:block;font-size:12px;color:#66635c}.facts span{font-size:14px}footer{border-top:1px solid #dfddd6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:20px;padding-bottom:30px;font-size:13px;color:#66635c}code{overflow-wrap:anywhere}.flow{margin:20px 0;background:#eeeae3;border:1px solid #dfddd6;border-radius:8px;padding:15px}.flow small{display:block;margin-top:10px;color:#66635c}.flow .steps{margin:0}.contact{display:flex;gap:20px;flex-wrap:wrap} @media(max-width:680px){header,main,footer{padding-left:20px;padding-right:20px}header{align-items:flex-start}nav{gap:10px;font-size:12px}.hero{padding:44px 0 35px}.hero p{font-size:16px}.grid,.detailgrid,.experience,.facts{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:flex-start}.cardbody{padding:18px}.detailhero{padding-top:30px}.section h2{font-size:23px}}</style></head><body><header><a class="brand" href="index.html">BAEK JUNHA / PORTFOLIO</a><nav aria-label="주요 메뉴"><a href="index.html">Portfolio</a><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></nav></header><main><section class="hero"><div class="eyebrow">Unreal Engine Artist · Portfolio</div><h1>백준하<br>실시간 콘텐츠와<br>촬영 워크플로</h1><p>Unreal Engine을 활용해 시네마틱 콘텐츠의 제어·검토 환경을 구현하고, 가상 배경과 실제 촬영을 연결하는 제작 경험을 쌓고 있습니다.</p></section><section class="section"><div class="section-head"><h2>대표 프로젝트</h2></div><div class="grid"><article class="card"><div class="media"><div class="fallback">VPSync · 실제 Review ID 8 캡처<br>인터넷 연결 시 원본 표시</div><img src="https://raw.githubusercontent.com/baekjunha/Paik_Sep_Project/684a339bea4be77dec5b6fd94b3171386af2d1ba/bak/ReviewImages/review_8.png" alt="VPSync의 Review ID 8에 보존된 숲 장면 캡처" onerror="this.style.display='none'"></div><div class="cardbody"><span class="tag">운영 프로토타입</span><h3>VPSync — Unreal 실시간 촬영·리뷰 운영 시스템</h3><p>Shot 선택부터 카메라·조명 제어, 촬영안 피드백 저장 및 복원까지 연결한 Unreal 기반 운영 프로토타입.</p><p class="role">개인 역할 · Blueprint·UMG·웹/DB 연동</p><div class="tags"><span>UE 5.7</span><span>Blueprint</span><span>Sequencer</span><span>Remote Control</span><span>HTTP · SQL</span></div><a class="more" href="vpsync.html">프로젝트 보기 →</a></div></article><article class="card"><div class="media"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="VP 촬영 계획 개념도"><rect width="720" height="405" fill="#eae6dc"/><g stroke="#736c60" stroke-width="2" fill="none"><path d="M80 75 L640 75 L640 280 L80 280 Z" fill="#cfc9b9"/><path d="M80 245 L220 155 L330 210 L445 146 L640 225 L640 280 L80 280 Z" fill="#a8a293"/><path d="M180 280 L285 207 L415 207 L535 280" fill="#bcb3a0"/><path d="M80 280 L35 345 L685 345 L640 280"/><path d="M270 310 L330 270 M450 310 L390 270" stroke="#a4512c" stroke-dasharray="5 5"/><rect x="314" y="298" width="92" height="38" rx="5" fill="#f8f7f4"/><path d="M406 307 L428 300 L428 333 L406 325 Z" fill="#f8f7f4"/><circle cx="360" cy="317" r="8"/><path d="M360 298 L360 240" stroke="#a4512c" stroke-dasharray="5 5"/><circle cx="360" cy="225" r="13" fill="#f8f7f4"/><path d="M360 238 L360 270 M342 250 L378 250" stroke="#736c60"/></g><g font-family="Arial,sans-serif" fill="#4d4940" font-size="15"><text x="95" y="60">nDisplay / LED background</text><text x="445" y="306">VIVE Mars tracking</text><text x="360" y="368" text-anchor="middle">Blackmagic camera</text><text x="360" y="100" text-anchor="middle" font-size="12">Military Trench · planned set</text></g></svg></div><div class="cardbody"><span class="tag">촬영 예정</span><h3>nDisplay·VIVE Mars CamTrack 기반 VP 촬영</h3><p>참호를 배경으로 실제 카메라 트래킹과 가상 배경 출력을 연동하는 개인 VP 촬영 과제.</p><p class="role">개인 역할(계획) · 환경 조정·장비 연동·촬영 운영</p><div class="tags"><span>nDisplay</span><span>VIVE Mars</span><span>Live Link</span><span>Blackmagic</span></div><a class="more" href="mars-camtrack-vp.html">프로젝트 보기 →</a></div></article></div></section><section class="section"><div class="section-head"><h2>관련 모션캡처 경험</h2></div><div class="experience"><div><div class="eyebrow">VPSync / SH020</div><h3>Rokoko Suit</h3></div><div><p>VPSync의 SH020에 적용한 오프라인 바디 모션캡처 경험. 슈트 착용·캘리브레이션 및 녹화, FBX Export, Unreal IK Retarget을 거쳐 캐릭터 애니메이션을 Sequence에 적용했습니다. 실시간 Live Link 바디 캡처 결과를 의미하지 않습니다.</p><a class="more" href="vpsync.html#rokoko">VPSync 적용 과정 →</a></div></div></section><section class="section"><div class="section-head"><h2>Contact</h2></div><div class="contact"><a href="https://github.com/baekjunha">GitHub ↗</a><a href="mailto:baekjunha00@gmail.com">Email ↗</a></div></section></main><footer><span>백준하 · Unreal Engine Portfolio</span><a href="index.html">Portfolio 홈</a></footer></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | 백준하</title>
+  <style>
+    :root {
+      --paper: #f8f7f4;
+      --ink: #20201e;
+      --muted: #57554f;
+      --line: #dfddd6;
+      --accent: #98502f;
+      --board: #302b26;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .site-header, .layout, .site-footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-inline: 32px;
+    }
+
+    .site-header, .site-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-block: 24px;
+      font-size: 14px;
+    }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .site-header a, .site-footer a { text-decoration: none; }
+    .site-header a:hover, .site-footer a:hover { text-decoration: underline; }
+    .brand { font-weight: 750; letter-spacing: -.03em; }
+    .header-links { display: flex; gap: 16px; color: var(--muted); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      align-items: start;
+      column-gap: 56px;
+    }
+
+    .page-index {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 24px;
+      margin-top: 42px;
+      padding: 18px;
+      background: var(--board);
+      color: #f8f7f4;
+      border-radius: 10px;
+    }
+
+    .index-title { display: block; margin: 0 0 10px 10px; font-size: 13px; font-weight: 700; }
+    .index-links { display: flex; flex-direction: column; gap: 4px; }
+    .index-links a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 4px;
+      color: #ede5dc;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .index-links a:hover, .index-links a.active { background: #50433a; color: #fff; }
+    .index-links a.active { box-shadow: inset 3px 0 #d39c77; }
+    .index-links a:focus-visible { outline-color: #f0b993; outline-offset: 1px; }
+
+    main { grid-column: 1; grid-row: 1; min-width: 0; }
+    section { scroll-margin-top: 24px; }
+    .hero { padding: 55px 0 44px; }
+    .hero h1 {
+      margin: 6px 0 14px;
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.16;
+      letter-spacing: -.065em;
+    }
+
+    .eyebrow, .project-status { color: var(--accent); font-size: 14px; font-weight: 700; }
+    .hero .roles { margin-bottom: 7px; font-size: 18px; }
+    .hero p, .project-status { margin: 0; }
+    .hero .tools { font-size: 14px; }
+
+    .section { padding: 32px 0 42px; border-top: 1px solid var(--line); }
+    .section h2 { margin: 0 0 14px; font-size: 27px; letter-spacing: -.045em; }
+    .section h3 { margin: 22px 0 6px; font-size: 18px; letter-spacing: -.03em; }
+    .section p { margin: 0 0 12px; }
+    .section ul, .section ol { margin: 8px 0 12px; padding-left: 1.4em; }
+    .section li + li { margin-top: 5px; }
+    .lead { font-size: 17px; }
+    .tools { color: var(--muted); }
+    .section a { color: var(--accent); text-underline-offset: 3px; }
+
+    .skills-list { margin: 0; }
+    .skills-list div { padding: 12px 0; }
+    .skills-list div + div { border-top: 1px solid var(--line); }
+    .skills-list dt { font-weight: 700; }
+    .skills-list dd { margin: 2px 0 0; color: var(--muted); }
+
+    .evidence { min-width: 0; margin: 20px 0; }
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+    }
+
+    .evidence-placeholder, .evidence video, .evidence img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eeeae3;
+    }
+
+    .evidence video, .evidence img { object-fit: contain; }
+    .evidence-placeholder {
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .evidence figcaption { margin-top: 7px; color: var(--muted); font-size: 13px; }
+    .technical-note { padding-left: 14px; border-left: 3px solid #b77754; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+
+    @media (max-width: 1100px) {
+      .layout { display: block; }
+      .page-index {
+        position: static;
+        overflow-x: auto;
+        margin-top: 18px;
+        padding: 9px;
+      }
+      .index-title { display: none; }
+      .index-links { flex-direction: row; width: max-content; gap: 4px; }
+      .index-links a { white-space: nowrap; }
+      .index-links a.active { box-shadow: inset 0 -3px #d39c77; }
+      .hero { padding-top: 44px; }
+    }
+
+    @media (max-width: 680px) {
+      .site-header, .layout, .site-footer { padding-inline: 20px; }
+      .hero { padding-bottom: 32px; }
+      .hero .roles, .lead { font-size: 16px; }
+      .section { padding-block: 27px 34px; }
+      .section h2 { font-size: 23px; }
+      .evidence-grid { display: block; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a>
+    <div class="header-links">
+      <a href="https://baekjunha.github.io/">Blog ↗</a>
+      <a href="https://github.com/baekjunha">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="page-index" aria-label="포트폴리오 목차">
+      <span class="index-title" aria-hidden="true">목차</span>
+      <div class="index-links">
+        <a class="active" href="#profile" aria-current="location">프로필</a>
+        <a href="#skills">역량 요약</a>
+        <a href="#vpsync">VPSync</a>
+        <a href="#vp-shoot">VP 촬영</a>
+        <a href="#rokoko">Rokoko 적용</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" id="profile">
+        <p class="eyebrow">Unreal Engine · Technical Art · Virtual Production</p>
+        <h1>백준하</h1>
+        <p class="roles">가상 촬영 도구 개발 · 촬영 화면 구성 · 촬영 준비 및 운영</p>
+        <p class="tools">Unreal Engine 5.7 · Blueprint · UMG · Sequencer</p>
+      </section>
+
+      <section class="section" id="skills">
+        <h2>역량 요약</h2>
+        <dl class="skills-list">
+          <div>
+            <dt><a href="#vpsync">촬영 장면 조작 화면과 검토 기록</a></dt>
+            <dd>장면 선택, 재생, 가상 카메라·조명 설정을 한 화면에 구성했습니다. 검토 이미지와 필기 저장·불러오기 흐름은 공개 작업 기록에 정리했습니다.</dd>
+          </div>
+          <div>
+            <dt><a href="#vp-shoot">실제 카메라와 가상 배경을 연결하는 촬영 계획</a></dt>
+            <dd>카메라 추적, 배경 출력, 촬영 구도와 장비 점검을 포함한 실습 계획입니다.</dd>
+          </div>
+          <div>
+            <dt><a href="#rokoko">센서 슈트로 녹화한 동작의 캐릭터 적용</a></dt>
+            <dd>녹화 파일의 동작을 VPSync 장면 속 캐릭터에 옮긴 과정이 공개 작업 기록에 담겨 있습니다.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section" id="vpsync">
+        <h2>VPSync</h2>
+        <p class="lead">가상 촬영 장면을 조작하고, 검토할 때 남긴 이미지와 필기를 보관하도록 설계한 교육용 도구입니다 (Unreal Engine 5.7).</p>
+
+        <figure class="evidence" data-evidence-slot="vpsync-overview">
+          <!-- vpsync-overview: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
+          <div class="evidence-placeholder">영상 준비 중</div>
+          <figcaption>VPSync 전체 흐름 · 장면 선택, 재생, 검토 기록</figcaption>
+        </figure>
+
+        <h3>해결하려던 문제</h3>
+        <p>장면 이름과 재생 위치, 이미지, 필기가 따로 남으면 검토자가 수정할 위치를 다시 찾는 데 시간이 듭니다. 이 정보를 한 기록에 남겨 같은 재생 위치를 다시 열 수 있도록 설계했습니다.</p>
+
+        <h3>직접 구현한 범위</h3>
+        <ul>
+          <li>장면 선택, 재생·일시정지·초기화 버튼, 진행 표시줄이 있는 조작 화면을 만들었습니다 (Blueprint, UMG).</li>
+          <li>가상 카메라의 초점거리·조리개·초점 위치와 일부 조명의 설정값을 표시했습니다 (CineCamera, Remote Control).</li>
+          <li>검토 기록에 번호, 장면 이름, 이미지 위 필기, 생성 시간, 재생 위치를 담는 입력 항목을 구현했습니다.</li>
+        </ul>
+
+        <h3>시스템 구조와 작동 증빙</h3>
+        <p>전체 타임라인에 여러 장면을 배치합니다 (Sequencer). 진행 표시줄은 현재 재생 위치에서 선택한 장면의 시작 위치를 빼고, 그 장면의 길이로 나눠 진행률을 계산합니다 (Blueprint).</p>
+        <p>공개 작업 기록에는 검토 기록의 저장·불러오기 흐름을 연결한 과정과 저장한 재생 위치로 돌아간 사례가 나옵니다. 별도 작업 캡처에서 확인되는 항목은 기록 번호 입력칸, 저장·불러오기 버튼, 기록에 담는 데이터입니다.</p>
+
+        <div class="evidence-grid">
+          <figure class="evidence" data-evidence-slot="vpsync-control">
+            <!-- vpsync-control: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
+            <div class="evidence-placeholder">영상 준비 중</div>
+            <figcaption>장면 조작 · 장면 선택, 재생 위치, 카메라·조명 설정</figcaption>
+          </figure>
+          <figure class="evidence" data-evidence-slot="vpsync-review">
+            <!-- vpsync-review: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
+            <div class="evidence-placeholder">영상 준비 중</div>
+            <figcaption>검토 기록 · 기록 번호, 저장한 위치, 이미지와 필기</figcaption>
+          </figure>
+        </div>
+
+        <h3>저장 위치로 돌아가는 방식</h3>
+        <p>공개 작업 기록의 예에서는 장면 시작 위치 870에 장면 안에서 저장한 위치 80을 더해 전체 타임라인의 950번째 프레임으로 이동합니다 (검토 기록 8번, SEQ_SH020).</p>
+        <p class="technical-note">저장 구조는 장면 이름, 위치, 필기, 시간, 이미지 파일명을 데이터베이스에 기록하고 이미지는 별도 파일로 보관하는 방식입니다 (SQL, PNG).</p>
+        <p class="tools">현재 근거는 개별 화면과 작업 기록입니다. PC·iPad에서 조작 상태가 함께 바뀌는 과정과 기록 복원을 포함한 전체 동작은 통합 확인이 남아 있습니다.</p>
+      </section>
+
+      <section class="section" id="vp-shoot">
+        <h2>VP 촬영</h2>
+        <p class="project-status">촬영 자료 준비 중</p>
+        <p class="lead">실제 카메라를 움직일 때 가상 배경의 원근도 바뀌도록 구성하고, 출연자와 배경을 한 화면에 담는 촬영 과제입니다. 현재는 촬영을 계획한 단계입니다.</p>
+
+        <figure class="evidence" data-evidence-slot="vp-final">
+          <!-- vp-final: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
+          <div class="evidence-placeholder">영상 준비 중</div>
+          <figcaption>최종 촬영 · Blackmagic 카메라로 담을 출연자와 가상 배경</figcaption>
+        </figure>
+
+        <h3>장비와 카메라 움직임 전달</h3>
+        <ol>
+          <li>추적 장비로 실제 카메라의 위치와 회전을 읽습니다 (VIVE Mars CamTrack, Base Station, Tracker, Rover).</li>
+          <li>움직임 정보를 Unreal의 가상 카메라에 적용합니다 (Live Link, CineCamera).</li>
+          <li>가상 카메라 기준으로 계산한 배경을 촬영용 화면에 띄우고 촬영합니다 (nDisplay, Blackmagic).</li>
+        </ol>
+
+        <figure class="evidence" data-evidence-slot="vp-tracking">
+          <!-- vp-tracking: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
+          <div class="evidence-placeholder">비교 영상 준비 중</div>
+          <figcaption>카메라 움직임 비교 · 실제 카메라와 가상 카메라의 이동·회전</figcaption>
+        </figure>
+
+        <h3>예정 역할과 확인 항목</h3>
+        <p>촬영 구간과 구도를 정하고, 배경의 배치·조명·이펙트를 조정하며, 추적 장비와 가상 카메라의 연결을 점검할 예정입니다. 참호 배경은 Quixel의 Military Trench 샘플 환경을 사용합니다.</p>
+        <p>현장에서 두 카메라의 이동 방향·거리·회전 각도가 맞는지 확인하고, 같은 테이크의 실제 카메라 영상과 가상 카메라 화면을 비교할 계획입니다.</p>
+      </section>
+
+      <section class="section" id="rokoko">
+        <h2>Rokoko 적용</h2>
+        <p class="lead">VPSync 공개 작업 기록에는 센서 슈트로 녹화한 사람의 움직임을 파일로 내보내 한 장면의 캐릭터에 옮긴 과정이 담겨 있습니다 (Rokoko Suit, FBX, IK Retarget, SEQ_SH020).</p>
+
+        <figure class="evidence" data-evidence-slot="rokoko-sync">
+          <!-- rokoko-sync: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
+          <div class="evidence-placeholder">비교 영상 준비 중</div>
+          <figcaption>같은 테이크 비교 영상 준비 중 · 슈트 착용자의 동작과 Unreal 캐릭터 화면</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="contact">
+        <h2>Contact</h2>
+        <div class="contact-links">
+          <a href="https://github.com/baekjunha">GitHub ↗</a>
+          <a href="mailto:baekjunha00@gmail.com">baekjunha00@gmail.com</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>백준하 · Unreal Engine Portfolio</span>
+    <a href="#profile">프로필로 돌아가기 ↑</a>
+  </footer>
+
+  <script>
+    const indexLinks = Array.from(document.querySelectorAll('.page-index a'));
+    const sections = indexLinks.map(link => document.querySelector(link.hash));
+    const footer = document.querySelector('footer');
+    let activeLink = indexLinks[0];
+    let readingLine;
+    let sectionObserver;
+
+    function updateActiveSection() {
+      let nextLink = indexLinks[0];
+
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= readingLine + 1) {
+          nextLink = indexLinks[index];
+        }
+      });
+
+      const footerVisible = footer.getBoundingClientRect().top <= document.documentElement.clientHeight;
+      // The last two anchors can share a scroll position near the end of the page.
+      if (footerVisible && nextLink.hash !== window.location.hash) {
+        nextLink = indexLinks[indexLinks.length - 1];
+      }
+
+      if (activeLink === nextLink) return;
+      activeLink.classList.remove('active');
+      activeLink.removeAttribute('aria-current');
+      nextLink.classList.add('active');
+      nextLink.setAttribute('aria-current', 'location');
+      activeLink = nextLink;
+    }
+
+    function observeSections() {
+      if (sectionObserver) sectionObserver.disconnect();
+
+      const viewportHeight = document.documentElement.clientHeight;
+      readingLine = Math.min(180, Math.round(viewportHeight / 3));
+      sectionObserver = new IntersectionObserver(updateActiveSection, {
+        rootMargin: `0px 0px -${viewportHeight - readingLine}px 0px`
+      });
+      sections.forEach(section => sectionObserver.observe(section));
+      updateActiveSection();
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(updateActiveSection).observe(footer);
+      observeSections();
+      window.addEventListener('hashchange', updateActiveSection);
+      window.addEventListener('resize', observeSections);
+    }
+  </script>
+</body>
+</html>
