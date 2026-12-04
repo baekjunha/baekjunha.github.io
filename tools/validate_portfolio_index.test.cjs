@@ -20,6 +20,7 @@ function openPage(hash, height) {
   const maxScroll = pageHeight - height;
   const anchorScroll = target => Math.min(sectionTops[target] - 24, maxScroll);
   const windowEvents = new Map();
+  const documentEvents = new Map();
   const observers = [];
   const links = Object.keys(sectionTops).map((anchor, index) => {
     const classes = new Set(index === 0 ? ['active'] : []);
@@ -54,7 +55,7 @@ function openPage(hash, height) {
         return { top: top - window.scrollY, bottom: pageHeight - window.scrollY };
       }
     }),
-    addEventListener() {}
+    addEventListener: (event, handler) => documentEvents.set(event, handler)
   };
   document.scrollingElement = document.documentElement;
   class IntersectionObserver {
@@ -72,13 +73,24 @@ function openPage(hash, height) {
   }
 
   function requestAnchor(target) {
+    const changesHash = window.location.hash !== target;
+    documentEvents.get('click')?.({
+      button: 0,
+      target: { closest: () => ({ hash: target }) }
+    });
     window.location.hash = target;
-    windowEvents.get('hashchange')?.();
+    windowEvents.get('popstate')?.({ type: 'popstate' });
+    if (changesHash) windowEvents.get('hashchange')?.({ type: 'hashchange' });
   }
 
   return {
     scrollTo,
     requestAnchor,
+    restoreHistory(target) {
+      window.location.hash = target;
+      windowEvents.get('popstate')?.({ type: 'popstate' });
+      windowEvents.get('hashchange')?.({ type: 'hashchange' });
+    },
     finishScroll: () => windowEvents.get('scrollend')?.(),
     maxScroll,
     activeSection() {
@@ -126,4 +138,23 @@ test('interrupted anchor scrolling returns the active state to the viewport', ()
   assert.equal(page.activeSection(), '#rokoko');
   page.finishScroll();
   assert.equal(page.activeSection(), '#vp-shoot');
+});
+
+test('Back keeps Contact active when restoring a Profile entry at the same bottom offset', () => {
+  const page = openPage('#profile', 850);
+  page.scrollTo(page.maxScroll);
+  assert.equal(page.activeSection(), '#contact');
+  page.navigateTo('#contact');
+  assert.equal(page.activeSection(), '#contact');
+  page.restoreHistory('#profile');
+  assert.equal(page.activeSection(), '#contact');
+});
+
+test('clicking the current Rokoko hash still activates its clamped anchor', () => {
+  const page = openPage('#rokoko', 1010);
+  page.scrollTo(1450);
+  page.scrollTo(page.maxScroll);
+  assert.equal(page.activeSection(), '#contact');
+  page.navigateTo('#rokoko');
+  assert.equal(page.activeSection(), '#rokoko');
 });

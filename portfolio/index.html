@@ -327,6 +327,7 @@
     let activeLink = indexLinks[0];
     let anchorLink;
     let anchorReached = false;
+    let pendingClickHash;
     let atPageEnd;
     let readingLine;
     let sectionObserver;
@@ -373,9 +374,15 @@
       activeLink = nextLink;
     }
 
-    function trackAnchorNavigation() {
-      anchorLink = indexLinks.find(link => link.hash === window.location.hash);
+    function trackAnchorNavigation(hash) {
+      anchorLink = indexLinks.find(link => link.hash === hash);
       anchorReached = Boolean(anchorLink && isAtRequestedAnchor());
+      updateActiveSection();
+    }
+
+    function reconcileHistory() {
+      if (pendingClickHash !== window.location.hash) anchorLink = undefined;
+      pendingClickHash = undefined;
       updateActiveSection();
     }
 
@@ -407,8 +414,13 @@
 
     if ('IntersectionObserver' in window) {
       observeSections();
-      trackAnchorNavigation();
-      window.addEventListener('hashchange', trackAnchorNavigation);
+      trackAnchorNavigation(window.location.hash);
+      window.addEventListener('popstate', reconcileHistory);
+      window.addEventListener('hashchange', () => {
+        if (anchorLink?.hash !== window.location.hash) anchorLink = undefined;
+        pendingClickHash = undefined;
+        updateActiveSection();
+      });
       window.addEventListener('scroll', handleScroll, { passive: true });
       window.addEventListener('scrollend', () => {
         if (anchorLink && !isAtRequestedAnchor()) {
@@ -419,7 +431,10 @@
       document.addEventListener('click', event => {
         if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
         const link = event.target.closest('a[href^="#"]');
-        if (link && link.hash === window.location.hash) trackAnchorNavigation();
+        if (!link) return;
+        // A new link click can emit the same history events as Back or Forward.
+        pendingClickHash = link.hash;
+        trackAnchorNavigation(link.hash);
       });
       window.addEventListener('resize', observeSections);
     }
