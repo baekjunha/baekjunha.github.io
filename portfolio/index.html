@@ -324,24 +324,45 @@
   <script>
     const indexLinks = Array.from(document.querySelectorAll('.page-index a'));
     const sections = indexLinks.map(link => document.querySelector(link.hash));
-    const footer = document.querySelector('footer');
     let activeLink = indexLinks[0];
+    let anchorLink;
+    let anchorReached = false;
+    let atPageEnd;
     let readingLine;
     let sectionObserver;
 
+    function pageScrollEnd() {
+      const { scrollHeight, clientHeight } = document.documentElement;
+      return scrollHeight - clientHeight;
+    }
+
+    function isAtPageEnd() {
+      const end = pageScrollEnd();
+      return end > 0 && window.scrollY >= end - 1;
+    }
+
+    function isAtRequestedAnchor() {
+      const section = sections[indexLinks.indexOf(anchorLink)];
+      const margin = parseFloat(window.getComputedStyle(section).scrollMarginTop) || 0;
+      const position = section.getBoundingClientRect().top + window.scrollY - margin;
+      const reachablePosition = Math.max(0, Math.min(position, pageScrollEnd()));
+      return Math.abs(window.scrollY - reachablePosition) <= 1;
+    }
+
     function updateActiveSection() {
+      atPageEnd = isAtPageEnd();
       let nextLink = indexLinks[0];
 
-      sections.forEach((section, index) => {
-        if (section.getBoundingClientRect().top <= readingLine + 1) {
-          nextLink = indexLinks[index];
-        }
-      });
-
-      const footerVisible = footer.getBoundingClientRect().top <= document.documentElement.clientHeight;
-      // The last two anchors can share a scroll position near the end of the page.
-      if (footerVisible && nextLink.hash !== window.location.hash) {
+      if (anchorLink) {
+        nextLink = anchorLink;
+      } else if (atPageEnd) {
         nextLink = indexLinks[indexLinks.length - 1];
+      } else {
+        sections.forEach((section, index) => {
+          if (section.getBoundingClientRect().top <= readingLine + 1) {
+            nextLink = indexLinks[index];
+          }
+        });
       }
 
       if (activeLink === nextLink) return;
@@ -350,6 +371,26 @@
       nextLink.classList.add('active');
       nextLink.setAttribute('aria-current', 'location');
       activeLink = nextLink;
+    }
+
+    function trackAnchorNavigation() {
+      anchorLink = indexLinks.find(link => link.hash === window.location.hash);
+      anchorReached = Boolean(anchorLink && isAtRequestedAnchor());
+      updateActiveSection();
+    }
+
+    function handleScroll() {
+      if (anchorLink) {
+        const reached = isAtRequestedAnchor();
+        // Moving away after arriving hands the index back to the reading position.
+        if (anchorReached && !reached) {
+          anchorLink = undefined;
+          updateActiveSection();
+        }
+        anchorReached = reached;
+      }
+
+      if (atPageEnd !== isAtPageEnd()) updateActiveSection();
     }
 
     function observeSections() {
@@ -365,9 +406,21 @@
     }
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(updateActiveSection).observe(footer);
       observeSections();
-      window.addEventListener('hashchange', updateActiveSection);
+      trackAnchorNavigation();
+      window.addEventListener('hashchange', trackAnchorNavigation);
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('scrollend', () => {
+        if (anchorLink && !isAtRequestedAnchor()) {
+          anchorLink = undefined;
+          updateActiveSection();
+        }
+      });
+      document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const link = event.target.closest('a[href^="#"]');
+        if (link && link.hash === window.location.hash) trackAnchorNavigation();
+      });
       window.addEventListener('resize', observeSections);
     }
   </script>
