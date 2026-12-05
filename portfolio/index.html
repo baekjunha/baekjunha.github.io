@@ -1,443 +1,96 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio | 백준하</title>
-  <style>
-    :root {
-      --paper: #f8f7f4;
-      --ink: #20201e;
-      --muted: #57554f;
-      --line: #dfddd6;
-      --accent: #98502f;
-      --board: #302b26;
-    }
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>백준하 | Portfolio</title>
+<meta content="Unreal Engine 5.7 기반 실시간 콘텐츠 제작, 촬영 제어, 모션캡처 및 카메라 트래킹 포트폴리오" name="description"/>
+<style>
+:root{--paper:#f8f7f4;--ink:#20201e;--muted:#57554f;--line:#dfddd6;--accent:#98502f;--board:#302b26}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.site-header,.layout,.site-footer{max-width:1200px;margin:auto;padding-inline:32px}.site-header,.site-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-block:22px;font-size:14px;border-bottom:1px solid var(--line)}.site-footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}.site-header a,.site-footer a{text-decoration:none}.brand{font-weight:750;letter-spacing:-.03em}.header-links{display:flex;gap:16px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:50px;align-items:start}.page-index{grid-column:2;grid-row:1;position:sticky;top:24px;margin-top:42px;padding:18px;background:var(--board);color:#f8f7f4;border-radius:10px}.index-title{display:block;margin:0 0 10px 10px;font-size:12px;font-weight:700;letter-spacing:.08em}.index-links{display:flex;flex-direction:column;gap:4px}.index-links a{display:block;padding:8px 10px;border-radius:4px;color:#ede5dc;font-size:14px;text-decoration:none}.index-links a.active,.index-links a:hover{background:#50433a;color:#fff}.index-links a.active{box-shadow:inset 3px 0 #d39c77}main{grid-column:1;grid-row:1;min-width:0}section,[id]{scroll-margin-top:24px}.hero{padding:56px 0 38px}.eyebrow,.number,.kicker{color:var(--accent);font-size:13px;font-weight:750;letter-spacing:.07em}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.12;letter-spacing:-.06em;margin:8px 0 18px}.hero .roles{font-size:clamp(18px,2.5vw,24px);font-weight:650;letter-spacing:-.035em;margin:0 0 12px}.hero p{margin:0 0 10px}.muted,.tools{color:var(--muted)}.section{padding:36px 0 46px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,38px);line-height:1.25;letter-spacing:-.045em;margin:5px 0 13px}h3{font-size:21px;letter-spacing:-.035em;margin:30px 0 8px}h4{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.lead{font-size:17px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--muted)}.evidence{margin:18px 0 25px;min-width:0}.evidence img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#eeeae3}.evidence figcaption{font-size:13px;color:var(--muted);margin-top:8px}.evidence figcaption strong{display:block;color:var(--ink);font-size:15px}.media-type{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid .evidence{margin:8px 0 15px}.contribution{border:1px solid var(--line);padding:20px;border-radius:8px;margin:20px 0;background:#fffdfa}.contribution dl{margin:0}.contribution dt{font-weight:700;margin-top:10px}.contribution dd{margin:2px 0 0;color:var(--muted);font-size:14px}.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:16px 0 20px}.flow span{flex:1 1 110px;min-width:0;border:1px solid var(--line);padding:12px 9px;border-radius:5px;text-align:center;font-size:13px;background:#fffdfa}.flow b{align-self:center;color:var(--accent)}.bridge{padding:22px 20px;border-left:3px solid var(--accent);background:#efece6;margin:0 0 32px}.bridge p:last-child{margin:0}.contact-links{display:flex;flex-wrap:wrap;gap:8px 22px}.contact-links a,.section a{color:var(--accent)}.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skills div{padding:12px 0;border-bottom:1px solid var(--line)}.skills strong{display:block}.skills span{font-size:13px;color:var(--muted)}@media(max-width:1050px){.layout{display:block}.page-index{position:static;overflow:auto;margin-top:16px;padding:8px}.index-title{display:none}.index-links{flex-direction:row;width:max-content}.index-links a{white-space:nowrap}.index-links a.active{box-shadow:inset 0 -3px #d39c77}}@media(max-width:680px){.site-header,.layout,.site-footer{padding-inline:20px}.hero{padding:38px 0 28px}.section{padding:30px 0}.grid,.skills{grid-template-columns:1fr}.flow b{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.node-photo{margin:12px 0 18px}.node-photo figcaption{font-size:13px;font-weight:650;color:var(--ink)}.node-photo small{margin-top:2px}.node-photo img{max-height:540px;object-fit:contain;background:#eeeae3}.node-photo img:focus-visible{outline:3px solid var(--accent)}
+</style><style>
+.diagram-card{border:1px solid var(--line);border-radius:10px;background:#fffdfa;margin:22px 0;padding:16px;overflow:hidden}.diagram-hint{font-size:13px;color:var(--muted)}.mermaid{display:block;white-space:pre-wrap;overflow:auto;text-align:center;font-size:12px}.mermaid svg{height:auto;max-width:100%;margin:auto}.mermaid g.node{cursor:pointer}.diagram-buttons{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.diagram-buttons button{background:#f8f7f4;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}.diagram-buttons button[aria-pressed=true]{background:var(--board);color:white}.node-detail{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px}.node-detail img{display:block;width:100%;height:auto;border-radius:6px;cursor:zoom-in;margin:8px 0}.node-detail small{color:var(--muted);display:block}.credits{margin:22px 0;border-top:1px solid var(--line);padding-top:12px}.credits summary{cursor:pointer;font-weight:650}.credits p{margin-top:10px;font-size:14px}.lightbox{border:0;padding:12px;max-width:95vw;background:#20201e;color:white;border-radius:8px}.lightbox::backdrop{background:#000b}.lightbox img{max-width:88vw;max-height:82vh;object-fit:contain;display:block}.lightbox button{display:block;margin:8px 0 0 auto;padding:6px 12px}.diagram-card button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Pretendard, "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
-      line-height: 1.65;
-      word-break: keep-all;
-      overflow-wrap: anywhere;
-    }
+.reference-section{margin:24px 0 30px;padding:20px;border:1px solid var(--line);border-radius:8px;background:#fffdfa}
+.reference-section h2{margin:3px 0 9px;font-size:21px}
+.reference-section .reference-intro{font-size:14px;margin:0 0 16px;color:var(--muted)}
+.reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.reference-card{min-width:0;margin:0}.reference-card iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:6px;background:#302b26}
+.reference-card figcaption{font-size:13px;color:var(--muted);margin-top:8px}.reference-card figcaption strong{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}.reference-card a{display:inline-block;margin-top:7px;font-size:12px}.reference-note{font-size:12px;color:var(--muted);margin:14px 0 0}
+@media(max-width:680px){.reference-grid{grid-template-columns:1fr}.reference-section{padding:14px}}
 
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-    .site-header, .layout, .site-footer {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding-inline: 32px;
-    }
+</style><style>
+.node-detail .node-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:8px auto;background:transparent;object-fit:contain}
+.node-detail .node-photo figcaption{text-align:center}
+.related-demo{display:inline-block;color:var(--accent);font-size:13px;margin:4px 0 8px;text-decoration:underline;text-underline-offset:3px}
+.credits a{color:var(--accent)}
+</style></head>
+<body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
+<div class="layout"><nav aria-label="포트폴리오 목차" class="page-index"><span class="index-title">INDEX</span><div class="index-links"><a aria-current="location" class="active" href="#profile">프로필</a><a href="#vpsync">01. VPSync</a><a href="#control">촬영 제어</a><a href="#review">ReviewPad</a><a href="#rokoko">모션캡처</a><a href="#vp-shoot">02. 카메라 트래킹</a><a href="#references">참고자료</a><a href="#contact">Contact</a></div></nav>
+<main><section class="hero" id="profile"><h1>백준하</h1><p class="roles">실시간 콘텐츠 제작 · 데이터 연동 · 촬영 환경 구축</p><p>Unreal Engine 5.7을 기반으로 실시간 콘텐츠 제어 시스템을 구현하고, 실제 카메라의 트래킹 데이터를 가상 촬영 환경에 연동했습니다.</p><div class="skills" id="skills"><div><strong>실시간 콘텐츠 및 제어</strong><span>Blueprint · UMG · Sequencer · Remote Control</span></div><div><strong>트래킹 및 라이브 환경</strong><span>Live Link · VIVE Mars · nDisplay · Switchboard</span></div><div><strong>캐릭터 모션</strong><span>Rokoko · FBX · IK Retarget</span></div><div><strong>촬영 화면 구성</strong><span>CineCamera · Lighting · Niagara</span></div></div></section>
+<section class="section" id="vpsync"><p class="number">PROJECT 01</p><h2>VPSync</h2><p class="lead">Unreal Engine에서 여러 샷을 선택·재생하고 카메라와 조명을 조절하며, 촬영 검토 내용까지 저장하는 실시간 콘텐츠 제어 시스템입니다.</p><p>영화 「헤어질 결심」의 장면 연출에서 영감을 받아 장면을 구성했습니다.</p><div class="tags"><span class="tag">개인 프로젝트</span><span class="tag">UE 5.7</span><span class="tag">Blueprint</span><span class="tag">UMG</span><span class="tag">Sequencer</span></div>
+<figure class="evidence" id="demo-timeline"><img alt="VPSync 조작 화면과 Sequencer 타임라인" data-gif="media/VPSync_1119_9s_29s_web.gif" height="524" src="media/VPSync_1119_9s_29s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>촬영 제어 인터페이스 및 타임라인 </strong>샷 목록, 재생 상태, 카메라·조명 파라미터와 검토 영역을 한 화면에서 확인합니다.</figcaption></figure>
+<div class="contribution"><h4>담당 역할 및 기여도</h4><dl><dt>직접 구현</dt><dd>Blueprint 제어 로직과 UMG 인터페이스를 구현했습니다. 샷 선택·재생, 카메라·조명 조절, ReviewPad 검토 기록의 저장·불러오기를 담당했습니다.</dd></dl></div>
+<h3 id="control">01-1. Sequencer와 PC·iPad 제어</h3><p>PC의 조작 화면과 iPad의 웹 인터페이스에서 샷을 선택하고 재생을 제어할 수 있도록 Sequencer와 Remote Control을 연동했습니다.</p><div class="diagram-card" data-diagram="control"><h4>VPSync 제어 시스템</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart TD
+ PC["PC · UMG"] --&gt; CTRL["BP_VPSessionController"]
+ IPAD["iPad · Remote Control"] --&gt; CTRL
+ CTRL --&gt; SEQ["Master Sequencer"]
+ CTRL --&gt; CAM["Camera · Light"]
+ SEQ --&gt; OUT["실시간 콘텐츠"]
+ CAM --&gt; OUT
+ CTRL --&gt; REVIEW["Review 캡처 · Shot/Frame"]
+ REVIEW --&gt; API["Review API · SQL"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="PC" type="button">PC 제어</button><button aria-pressed="false" data-node="IPAD" type="button">iPad 입력</button><button aria-pressed="false" data-node="CTRL" type="button">Session Controller</button><button aria-pressed="false" data-node="SEQ" type="button">Sequencer</button><button aria-pressed="false" data-node="CAM" type="button">카메라·조명</button><button aria-pressed="false" data-node="OUT" type="button">콘텐츠</button><button aria-pressed="false" data-node="REVIEW" type="button">Review 기록</button><button aria-pressed="false" data-node="API" type="button">API · SQL</button></div><div aria-live="polite" class="node-detail"></div></div>
+<figure class="evidence" id="demo-pc-ipad"><img alt="PC의 VPSync 화면과 iPad Remote Control Web App 비교" data-gif="media/VPSync_PC_iPad_full_web.gif" height="459" loading="lazy" src="media/VPSync_PC_iPad_full_web.png" style="max-width:1400px;margin-inline:auto" width="1400"/><figcaption><strong>PC와 iPad 조작 환경 </strong>Unreal 실행 화면과 웹 기반 Remote Control 인터페이스를 함께 비교합니다.</figcaption></figure>
+<div class="grid"><figure class="evidence" id="demo-camera-controls"><img alt="일시정지 상태의 카메라 조명 파라미터 표시" data-gif="media/VPSync_1118_web.gif" height="520" loading="lazy" src="media/VPSync_1118_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>카메라·조명 제어 </strong>렌즈 초점거리(Focal Length), 조리개, 초점 거리(Focus Distance), 조명 강도를 조절하는 화면.</figcaption></figure><figure class="evidence" id="demo-content"><img alt="VPSync 숲 환경과 Unreal 에디터 뷰포트" data-gif="media/Paik_Sep_Project_5s_to_12s_web.gif" height="524" loading="lazy" src="media/Paik_Sep_Project_5s_to_12s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 촬영 환경 </strong>Unreal에서 구성한 샷의 배경과 촬영 환경.</figcaption></figure></div>
+<h3 id="review">01-2. ReviewPad · 촬영 검토 기록</h3><p>촬영 검토 시 화면에 남긴 필기와 샷 이름, 재생 위치를 저장하고 다시 불러올 수 있도록 구현했습니다. 샷 내부 프레임을 전체 타임라인의 위치로 변환해 검토 시점으로 이동합니다.</p><figure class="evidence" id="demo-reviewpad"><img alt="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-gif="media/VPSync_reviewpad_full_web.gif" height="306" loading="lazy" src="media/VPSync_reviewpad_full_web.png" style="max-width:1200px;margin-inline:auto" width="1200"/><figcaption><strong>촬영 화면과 ReviewPad </strong>PC 실행 화면과 외부 검토 인터페이스의 비교.</figcaption></figure><p class="muted">관련 기술: Remote Control · HTTP · 검토 데이터 저장 · Sequencer 프레임 위치 계산</p>
+<h3 id="rokoko">01-3. Rokoko 모션캡처와 캐릭터 적용</h3><p>센서 슈트로 기록한 동작을 FBX로 내보내고, IK Retargeter로 Unreal 캐릭터에 적용했습니다. VPSync에 활용한 캐릭터 애니메이션 제작 과정입니다.</p><div class="diagram-card" data-diagram="rokoko"><h4>모션캡처 제작 파이프라인</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart LR
+ SUIT["Rokoko Suit"] --&gt; CAP["동작 녹화"] --&gt; FBX["FBX Export"] --&gt; IK["IK Retarget"] --&gt; SHOT["Sequencer · SH020"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="SUIT" type="button">Rokoko Suit</button><button aria-pressed="false" data-node="CAP" type="button">동작 녹화</button><button aria-pressed="false" data-node="FBX" type="button">FBX Export</button><button aria-pressed="false" data-node="IK" type="button">IK Retarget</button><button aria-pressed="false" data-node="SHOT" type="button">Sequencer</button></div><div aria-live="polite" class="node-detail"></div></div>
+<figure class="evidence" id="demo-mocap"><img alt="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-gif="media/Rokoko_sync_full_web.gif" height="381" loading="lazy" src="media/Rokoko_sync_full_web.png" style="max-width:1440px;margin-inline:auto" width="1440"/><figcaption><strong>모션캡처 동작과 캐릭터 화면 비교 </strong>실제 수행 동작과 Unreal의 리타기팅 결과를 비교하는 자료. 녹화한 모션 데이터를 FBX로 전달해 캐릭터에 적용했습니다.</figcaption></figure><figure class="evidence" id="demo-retarget"><img alt="Unreal IK Retargeter에서 소스와 대상 캐릭터를 비교하는 화면" data-gif="media/VPSync_full_web.gif" height="524" loading="lazy" src="media/VPSync_full_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>IK Retargeter 작업 화면 </strong>소스 및 대상 캐릭터의 애니메이션 적용 확인.</figcaption></figure>
+<details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/dd77fee6-0ad2-41ce-b32c-09300c24c9f3" rel="noopener noreferrer" target="_blank">Soul: City · Epic Games (Fab)</a> — 환경 메시 및 소품</p><p><a href="https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016" rel="noopener noreferrer" target="_blank">Game Animation Sample · Epic Games (Fab)</a> — UEFN Mannequin 및 샘플 애니메이션</p><p>직접 제작 범위: 장면 구성, 샷 및 애니메이션 배치, Blueprint 제어 로직, PC·iPad 인터페이스와 ReviewPad 저장·복원 시스템.</p></details></section>
 
-    .site-header, .site-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      padding-block: 24px;
-      font-size: 14px;
-    }
-
-    .site-header { border-bottom: 1px solid var(--line); }
-    .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
-    .site-header a, .site-footer a { text-decoration: none; }
-    .site-header a:hover, .site-footer a:hover { text-decoration: underline; }
-    .brand { font-weight: 750; letter-spacing: -.03em; }
-    .header-links { display: flex; gap: 16px; color: var(--muted); }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 190px;
-      align-items: start;
-      column-gap: 56px;
-    }
-
-    .page-index {
-      grid-column: 2;
-      grid-row: 1;
-      position: sticky;
-      top: 24px;
-      margin-top: 42px;
-      padding: 18px;
-      background: var(--board);
-      color: #f8f7f4;
-      border-radius: 10px;
-    }
-
-    .index-title { display: block; margin: 0 0 10px 10px; font-size: 13px; font-weight: 700; }
-    .index-links { display: flex; flex-direction: column; gap: 4px; }
-    .index-links a {
-      display: block;
-      padding: 8px 10px;
-      border-radius: 4px;
-      color: #ede5dc;
-      font-size: 14px;
-      text-decoration: none;
-    }
-
-    .index-links a:hover, .index-links a.active { background: #50433a; color: #fff; }
-    .index-links a.active { box-shadow: inset 3px 0 #d39c77; }
-    .index-links a:focus-visible { outline-color: #f0b993; outline-offset: 1px; }
-
-    main { grid-column: 1; grid-row: 1; min-width: 0; }
-    section { scroll-margin-top: 24px; }
-    .hero { padding: 55px 0 44px; }
-    .hero h1 {
-      margin: 6px 0 14px;
-      font-size: clamp(36px, 6vw, 66px);
-      line-height: 1.16;
-      letter-spacing: -.065em;
-    }
-
-    .eyebrow, .project-status { color: var(--accent); font-size: 14px; font-weight: 700; }
-    .hero .roles { margin-bottom: 7px; font-size: 18px; }
-    .hero p, .project-status { margin: 0; }
-    .hero .tools { font-size: 14px; }
-
-    .section { padding: 32px 0 42px; border-top: 1px solid var(--line); }
-    .section h2 { margin: 0 0 14px; font-size: 27px; letter-spacing: -.045em; }
-    .section h3 { margin: 22px 0 6px; font-size: 18px; letter-spacing: -.03em; }
-    .section p { margin: 0 0 12px; }
-    .section ul, .section ol { margin: 8px 0 12px; padding-left: 1.4em; }
-    .section li + li { margin-top: 5px; }
-    .lead { font-size: 17px; }
-    .tools { color: var(--muted); }
-    .section a { color: var(--accent); text-underline-offset: 3px; }
-
-    .skills-list { margin: 0; }
-    .skills-list div { padding: 12px 0; }
-    .skills-list div + div { border-top: 1px solid var(--line); }
-    .skills-list dt { font-weight: 700; }
-    .skills-list dd { margin: 2px 0 0; color: var(--muted); }
-
-    .evidence { min-width: 0; margin: 20px 0; }
-    .evidence-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 16px;
-    }
-
-    .evidence-placeholder, .evidence video, .evidence img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #eeeae3;
-    }
-
-    .evidence video, .evidence img { object-fit: contain; }
-    .evidence-placeholder {
-      display: grid;
-      place-items: center;
-      padding: 12px;
-      color: var(--muted);
-      text-align: center;
-      font-size: 14px;
-    }
-
-    .evidence figcaption { margin-top: 7px; color: var(--muted); font-size: 13px; }
-    .technical-note { padding-left: 14px; border-left: 3px solid #b77754; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-
-    @media (max-width: 1100px) {
-      .layout { display: block; }
-      .page-index {
-        position: static;
-        overflow-x: auto;
-        margin-top: 18px;
-        padding: 9px;
-      }
-      .index-title { display: none; }
-      .index-links { flex-direction: row; width: max-content; gap: 4px; }
-      .index-links a { white-space: nowrap; }
-      .index-links a.active { box-shadow: inset 0 -3px #d39c77; }
-      .hero { padding-top: 44px; }
-    }
-
-    @media (max-width: 680px) {
-      .site-header, .layout, .site-footer { padding-inline: 20px; }
-      .hero { padding-bottom: 32px; }
-      .hero .roles, .lead { font-size: 16px; }
-      .section { padding-block: 27px 34px; }
-      .section h2 { font-size: 23px; }
-      .evidence-grid { display: block; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a>
-    <div class="header-links">
-      <a href="https://baekjunha.github.io/">Blog ↗</a>
-      <a href="https://github.com/baekjunha">GitHub ↗</a>
-    </div>
-  </header>
-
-  <div class="layout">
-    <nav class="page-index" aria-label="포트폴리오 목차">
-      <span class="index-title" aria-hidden="true">목차</span>
-      <div class="index-links">
-        <a class="active" href="#profile" aria-current="location">프로필</a>
-        <a href="#skills">역량 요약</a>
-        <a href="#vpsync">VPSync</a>
-        <a href="#vp-shoot">VP 촬영</a>
-        <a href="#rokoko">Rokoko 적용</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-
-    <main>
-      <section class="hero" id="profile">
-        <p class="eyebrow">Unreal Engine · Technical Art · Virtual Production</p>
-        <h1>백준하</h1>
-        <p class="roles">가상 촬영 도구 개발 · 촬영 화면 구성 · 촬영 준비 및 운영</p>
-        <p class="tools">Unreal Engine 5.7 · Blueprint · UMG · Sequencer</p>
-      </section>
-
-      <section class="section" id="skills">
-        <h2>역량 요약</h2>
-        <dl class="skills-list">
-          <div>
-            <dt><a href="#vpsync">촬영 장면 조작 화면과 검토 기록</a></dt>
-            <dd>장면 선택, 재생, 가상 카메라·조명 설정을 한 화면에 구성했습니다. 검토 이미지와 필기 저장·불러오기 흐름은 공개 작업 기록에 정리했습니다.</dd>
-          </div>
-          <div>
-            <dt><a href="#vp-shoot">실제 카메라와 가상 배경을 연결하는 촬영 계획</a></dt>
-            <dd>카메라 추적, 배경 출력, 촬영 구도와 장비 점검을 포함한 실습 계획입니다.</dd>
-          </div>
-          <div>
-            <dt><a href="#rokoko">센서 슈트로 녹화한 동작의 캐릭터 적용</a></dt>
-            <dd>녹화 파일의 동작을 VPSync 장면 속 캐릭터에 옮긴 과정이 공개 작업 기록에 담겨 있습니다.</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="section" id="vpsync">
-        <h2>VPSync</h2>
-        <p class="lead">가상 촬영 장면을 조작하고, 검토할 때 남긴 이미지와 필기를 보관하도록 설계한 교육용 도구입니다 (Unreal Engine 5.7).</p>
-
-        <figure class="evidence" data-evidence-slot="vpsync-overview">
-          <!-- vpsync-overview: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
-          <div class="evidence-placeholder">영상 준비 중</div>
-          <figcaption>VPSync 전체 흐름 · 장면 선택, 재생, 검토 기록</figcaption>
-        </figure>
-
-        <h3>해결하려던 문제</h3>
-        <p>장면 이름과 재생 위치, 이미지, 필기가 따로 남으면 검토자가 수정할 위치를 다시 찾는 데 시간이 듭니다. 이 정보를 한 기록에 남겨 같은 재생 위치를 다시 열 수 있도록 설계했습니다.</p>
-
-        <h3>직접 구현한 범위</h3>
-        <ul>
-          <li>장면 선택, 재생·일시정지·초기화 버튼, 진행 표시줄이 있는 조작 화면을 만들었습니다 (Blueprint, UMG).</li>
-          <li>가상 카메라의 초점거리·조리개·초점 위치와 일부 조명의 설정값을 표시했습니다 (CineCamera, Remote Control).</li>
-          <li>검토 기록에 번호, 장면 이름, 이미지 위 필기, 생성 시간, 재생 위치를 담는 입력 항목을 구현했습니다.</li>
-        </ul>
-
-        <h3>시스템 구조와 작동 증빙</h3>
-        <p>전체 타임라인에 여러 장면을 배치합니다 (Sequencer). 진행 표시줄은 현재 재생 위치에서 선택한 장면의 시작 위치를 빼고, 그 장면의 길이로 나눠 진행률을 계산합니다 (Blueprint).</p>
-        <p>공개 작업 기록에는 검토 기록의 저장·불러오기 흐름을 연결한 과정과 저장한 재생 위치로 돌아간 사례가 나옵니다. 별도 작업 캡처에서 확인되는 항목은 기록 번호 입력칸, 저장·불러오기 버튼, 기록에 담는 데이터입니다.</p>
-
-        <div class="evidence-grid">
-          <figure class="evidence" data-evidence-slot="vpsync-control">
-            <!-- vpsync-control: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
-            <div class="evidence-placeholder">영상 준비 중</div>
-            <figcaption>장면 조작 · 장면 선택, 재생 위치, 카메라·조명 설정</figcaption>
-          </figure>
-          <figure class="evidence" data-evidence-slot="vpsync-review">
-            <!-- vpsync-review: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
-            <div class="evidence-placeholder">영상 준비 중</div>
-            <figcaption>검토 기록 · 기록 번호, 저장한 위치, 이미지와 필기</figcaption>
-          </figure>
-        </div>
-
-        <h3>저장 위치로 돌아가는 방식</h3>
-        <p>공개 작업 기록의 예에서는 장면 시작 위치 870에 장면 안에서 저장한 위치 80을 더해 전체 타임라인의 950번째 프레임으로 이동합니다 (검토 기록 8번, SEQ_SH020).</p>
-        <p class="technical-note">저장 구조는 장면 이름, 위치, 필기, 시간, 이미지 파일명을 데이터베이스에 기록하고 이미지는 별도 파일로 보관하는 방식입니다 (SQL, PNG).</p>
-        <p class="tools">현재 근거는 개별 화면과 작업 기록입니다. PC·iPad에서 조작 상태가 함께 바뀌는 과정과 기록 복원을 포함한 전체 동작은 통합 확인이 남아 있습니다.</p>
-      </section>
-
-      <section class="section" id="vp-shoot">
-        <h2>VP 촬영</h2>
-        <p class="project-status">촬영 자료 준비 중</p>
-        <p class="lead">실제 카메라를 움직일 때 가상 배경의 원근도 바뀌도록 구성하고, 출연자와 배경을 한 화면에 담는 촬영 과제입니다. 현재는 촬영을 계획한 단계입니다.</p>
-
-        <figure class="evidence" data-evidence-slot="vp-final">
-          <!-- vp-final: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
-          <div class="evidence-placeholder">영상 준비 중</div>
-          <figcaption>최종 촬영 · Blackmagic 카메라로 담을 출연자와 가상 배경</figcaption>
-        </figure>
-
-        <h3>장비와 카메라 움직임 전달</h3>
-        <ol>
-          <li>추적 장비로 실제 카메라의 위치와 회전을 읽습니다 (VIVE Mars CamTrack, Base Station, Tracker, Rover).</li>
-          <li>움직임 정보를 Unreal의 가상 카메라에 적용합니다 (Live Link, CineCamera).</li>
-          <li>가상 카메라 기준으로 계산한 배경을 촬영용 화면에 띄우고 촬영합니다 (nDisplay, Blackmagic).</li>
-        </ol>
-
-        <figure class="evidence" data-evidence-slot="vp-tracking">
-          <!-- vp-tracking: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
-          <div class="evidence-placeholder">비교 영상 준비 중</div>
-          <figcaption>카메라 움직임 비교 · 실제 카메라와 가상 카메라의 이동·회전</figcaption>
-        </figure>
-
-        <h3>예정 역할과 확인 항목</h3>
-        <p>촬영 구간과 구도를 정하고, 배경의 배치·조명·이펙트를 조정하며, 추적 장비와 가상 카메라의 연결을 점검할 예정입니다. 참호 배경은 Quixel의 Military Trench 샘플 환경을 사용합니다.</p>
-        <p>현장에서 두 카메라의 이동 방향·거리·회전 각도가 맞는지 확인하고, 같은 테이크의 실제 카메라 영상과 가상 카메라 화면을 비교할 계획입니다.</p>
-      </section>
-
-      <section class="section" id="rokoko">
-        <h2>Rokoko 적용</h2>
-        <p class="lead">VPSync 공개 작업 기록에는 센서 슈트로 녹화한 사람의 움직임을 파일로 내보내 한 장면의 캐릭터에 옮긴 과정이 담겨 있습니다 (Rokoko Suit, FBX, IK Retarget, SEQ_SH020).</p>
-
-        <figure class="evidence" data-evidence-slot="rokoko-sync">
-          <!-- rokoko-sync: Replace the placeholder with <video autoplay muted loop playsinline> or an image. -->
-          <div class="evidence-placeholder">비교 영상 준비 중</div>
-          <figcaption>같은 테이크 비교 영상 준비 중 · 슈트 착용자의 동작과 Unreal 캐릭터 화면</figcaption>
-        </figure>
-      </section>
-
-      <section class="section" id="contact">
-        <h2>Contact</h2>
-        <div class="contact-links">
-          <a href="https://github.com/baekjunha">GitHub ↗</a>
-          <a href="mailto:baekjunha00@gmail.com">baekjunha00@gmail.com</a>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <span>백준하 · Unreal Engine Portfolio</span>
-    <a href="#profile">프로필로 돌아가기 ↑</a>
-  </footer>
-
-  <script>
-    const indexLinks = Array.from(document.querySelectorAll('.page-index a'));
-    const sections = indexLinks.map(link => document.querySelector(link.hash));
-    let activeLink = indexLinks[0];
-    let anchorLink;
-    let anchorReached = false;
-    let pendingClickHash;
-    let atPageEnd;
-    let readingLine;
-    let sectionObserver;
-
-    function pageScrollEnd() {
-      const { scrollHeight, clientHeight } = document.documentElement;
-      return scrollHeight - clientHeight;
-    }
-
-    function isAtPageEnd() {
-      const end = pageScrollEnd();
-      return end > 0 && window.scrollY >= end - 1;
-    }
-
-    function isAtRequestedAnchor() {
-      const section = sections[indexLinks.indexOf(anchorLink)];
-      const margin = parseFloat(window.getComputedStyle(section).scrollMarginTop) || 0;
-      const position = section.getBoundingClientRect().top + window.scrollY - margin;
-      const reachablePosition = Math.max(0, Math.min(position, pageScrollEnd()));
-      return Math.abs(window.scrollY - reachablePosition) <= 1;
-    }
-
-    function updateActiveSection() {
-      atPageEnd = isAtPageEnd();
-      let nextLink = indexLinks[0];
-
-      if (anchorLink) {
-        nextLink = anchorLink;
-      } else if (atPageEnd) {
-        nextLink = indexLinks[indexLinks.length - 1];
-      } else {
-        sections.forEach((section, index) => {
-          if (section.getBoundingClientRect().top <= readingLine + 1) {
-            nextLink = indexLinks[index];
-          }
-        });
-      }
-
-      if (activeLink === nextLink) return;
-      activeLink.classList.remove('active');
-      activeLink.removeAttribute('aria-current');
-      nextLink.classList.add('active');
-      nextLink.setAttribute('aria-current', 'location');
-      activeLink = nextLink;
-    }
-
-    function trackAnchorNavigation(hash) {
-      anchorLink = indexLinks.find(link => link.hash === hash);
-      anchorReached = Boolean(anchorLink && isAtRequestedAnchor());
-      updateActiveSection();
-    }
-
-    function reconcileHistory() {
-      if (pendingClickHash !== window.location.hash) anchorLink = undefined;
-      pendingClickHash = undefined;
-      updateActiveSection();
-    }
-
-    function handleScroll() {
-      if (anchorLink) {
-        const reached = isAtRequestedAnchor();
-        // Moving away after arriving hands the index back to the reading position.
-        if (anchorReached && !reached) {
-          anchorLink = undefined;
-          updateActiveSection();
-        }
-        anchorReached = reached;
-      }
-
-      if (atPageEnd !== isAtPageEnd()) updateActiveSection();
-    }
-
-    function observeSections() {
-      if (sectionObserver) sectionObserver.disconnect();
-
-      const viewportHeight = document.documentElement.clientHeight;
-      readingLine = Math.min(180, Math.round(viewportHeight / 3));
-      sectionObserver = new IntersectionObserver(updateActiveSection, {
-        rootMargin: `0px 0px -${viewportHeight - readingLine}px 0px`
-      });
-      sections.forEach(section => sectionObserver.observe(section));
-      updateActiveSection();
-    }
-
-    if ('IntersectionObserver' in window) {
-      observeSections();
-      trackAnchorNavigation(window.location.hash);
-      window.addEventListener('popstate', reconcileHistory);
-      window.addEventListener('hashchange', () => {
-        if (anchorLink?.hash !== window.location.hash) anchorLink = undefined;
-        pendingClickHash = undefined;
-        updateActiveSection();
-      });
-      window.addEventListener('scroll', handleScroll, { passive: true });
-      window.addEventListener('scrollend', () => {
-        if (anchorLink && !isAtRequestedAnchor()) {
-          anchorLink = undefined;
-          updateActiveSection();
-        }
-      });
-      document.addEventListener('click', event => {
-        if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        const link = event.target.closest('a[href^="#"]');
-        if (!link) return;
-        // A new link click can emit the same history events as Back or Forward.
-        pendingClickHash = link.hash;
-        trackAnchorNavigation(link.hash);
-      });
-      window.addEventListener('resize', observeSections);
-    }
-  </script>
-</body>
-</html>
+<section class="section" id="vp-shoot"><p class="number">PROJECT 02</p><h2>Real-time Camera Tracking</h2><p class="lead">VIVE Mars CamTrack과 Live Link를 활용해 실제 카메라의 위치·회전을 Unreal Engine에 연동하고 nDisplay 기반 배경 출력 환경을 구성했습니다.</p><div class="tags"><span class="tag">VIVE Mars CamTrack</span><span class="tag">Live Link</span><span class="tag">nDisplay</span><span class="tag">Switchboard</span></div>
+<figure class="evidence" id="demo-tracking"><img alt="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-gif="media/ViveMars_sync_clean_web.gif" height="354" loading="lazy" src="media/ViveMars_sync_clean_web.png" style="max-width:1280px;margin-inline:auto" width="1280"/><figcaption><strong>실제 카메라와 가상 카메라 비교 </strong>실제 카메라의 움직임에 따른 Unreal 카메라의 위치와 회전 변화를 비교합니다.</figcaption></figure>
+<div class="contribution"><h4>담당 역할 및 기여도</h4><dl><dt>트래킹 및 출력 환경 구성</dt><dd>Live Link 소스와 카메라 연결, 좌표·회전 보정, nDisplay 구성 및 실제 카메라 움직임에 따른 가상 카메라 반응 확인.</dd></dl></div>
+<h3>02-1. 실시간 트래킹 데이터 연동</h3><div class="diagram-card" data-diagram="vp-shoot"><h4>실시간 카메라 트래킹</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart TD
+ MARS["VIVE Mars CamTrack"] --&gt; LL["Live Link"] --&gt; OFFSET["Transform 보정"] --&gt; CC["Live Link Controller"] --&gt; CINE["CineCamera"] --&gt; ICVFX["ICVFX Camera"] --&gt; ND["nDisplay Viewport"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="MARS" type="button">실물 카메라 환경</button><button aria-pressed="false" data-node="LL" type="button">Live Link</button><button aria-pressed="false" data-node="OFFSET" type="button">좌표·회전 보정</button><button aria-pressed="false" data-node="CC" type="button">Live Link Controller</button><button aria-pressed="false" data-node="CINE" type="button">CineCamera</button><button aria-pressed="false" data-node="ICVFX" type="button">ICVFX 연결</button><button aria-pressed="false" data-node="ND" type="button">nDisplay</button></div><div aria-live="polite" class="node-detail"></div></div><figure class="evidence" id="demo-cinecamera"><img alt="참호 환경의 Unreal CineCamera와 트래킹 관련 설정" data-gif="media/ViveMars_25s_38s_web.gif" height="524" loading="lazy" src="media/ViveMars_25s_38s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 카메라 위치 및 회전 확인 </strong>참호 환경 내 가상 카메라와 카메라 설정을 확인하는 작업 화면.</figcaption></figure>
+<h3>02-2. 촬영 환경 구성</h3><p>실물 카메라와 가상 카메라의 위치·회전을 보정하고 nDisplay의 Viewport 및 ICVFX 카메라를 구성했습니다. Switchboard로 실행 장치를 연결했습니다.</p><details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/f18c343f-b771-47b0-a02a-129771fd9804" rel="noopener noreferrer" target="_blank">Military Trench Megascans Sample · Quixel Megascans (Fab)</a><br/>Quixel 참호 환경을 활용했습니다. 직접 수행 범위: 카메라 배치, 트래킹 연동 및 보정, nDisplay 구성, 촬영 구도 설정.</p></details></section>
+<section class="section reference-section" id="references">
+<p class="kicker">REFERENCES</p>
+<h2>참고자료</h2>
+<p class="reference-intro">VPSync의 장면 연출과 Unreal Engine 기반 콘텐츠 제작에 참고한 외부 영상입니다.</p>
+<div class="reference-grid">
+<figure class="reference-card">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/fhVekEnShI0" title="헤어질 결심 — 장면 연출 레퍼런스"></iframe>
+<figcaption><strong>헤어질 결심 (2022)</strong>장면 구성 및 영화적 연출 레퍼런스.<br/><a href="https://www.youtube.com/watch?v=fhVekEnShI0" rel="noopener noreferrer" target="_blank">YouTube 원본 영상 보기 ↗</a></figcaption>
+</figure>
+<figure class="reference-card">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/mAMp6qCt7kc" title="Unreal Engine 영화 스토리보드 제작 참고 영상"></iframe>
+<figcaption><strong>Unreal Engine 제작 워크플로</strong>영화 스토리보드 및 프리비주얼라이제이션 참고 자료.<br/><a href="https://www.youtube.com/watch?v=mAMp6qCt7kc" rel="noopener noreferrer" target="_blank">YouTube 원본 영상 보기 ↗</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="section" id="contact"><h2>Contact</h2><div class="contact-links"><a href="https://github.com/baekjunha">GitHub ↗</a><a href="https://baekjunha.github.io/">기술 블로그 ↗</a><a href="mailto:baekjunha00@gmail.com">baekjunha00@gmail.com</a></div></section></main></div>
+<footer class="site-footer"><span>백준하 · Unreal Engine Portfolio</span><a href="#profile">맨 위로 ↑</a></footer>
+<script>
+// A PNG is the default. Original animated files can be added beside it without changing HTML.
+// With reduced motion enabled, retain the stills.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ document.querySelectorAll('img[data-gif]').forEach(img=>{
+  const activate=()=>{const probe=new Image();probe.onload=()=>{img.src=img.dataset.gif;const label=img.closest('figure').querySelector('.media-type');if(label)label.textContent='';};probe.src=img.dataset.gif;};
+  if('IntersectionObserver' in window){const o=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){o.disconnect();activate();}},{rootMargin:'180px'});o.observe(img);}else activate();
+ });
+}
+const links=[...document.querySelectorAll('.index-links a')];const targets=links.map(a=>document.querySelector(a.hash));
+function highlight(link){links.forEach(a=>{a.classList.toggle('active',a===link);if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+let ticking=false;function update(){let current=links[0];for(let i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<=Math.min(160,innerHeight/3))current=links[i];}if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);highlight(current);ticking=false;}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);addEventListener('hashchange',()=>{const link=links.find(a=>a.hash===location.hash);if(link)highlight(link);});update();
+</script><script>
+const evidenceData = {"control": [{"id": "PC", "label": "PC 제어", "image": null, "description": "UMG 인터페이스에서 샷 선택, 재생 상태, 카메라·조명 파라미터를 관리합니다.", "link": "demo-timeline"}, {"id": "IPAD", "label": "iPad 입력", "image": null, "description": "Remote Control Web App을 통해 iPad에서 Unreal의 콘텐츠와 카메라 설정을 제어합니다.", "link": "demo-pc-ipad"}, {"id": "CTRL", "label": "Session Controller", "image": null, "description": "Master Sequence의 현재 프레임과 샷 시작 프레임을 기준으로 샷 내부의 상대 진행률을 계산합니다.", "photos": [{"image": "media/notion-controller.png", "caption": "Shot 상대 진행률 계산 Blueprint"}]}, {"id": "SEQ", "label": "Sequencer", "image": null, "description": "Master Sequence의 Shot Track에 장면을 배치하고 선택한 샷의 재생 구간을 제어합니다.", "photos": [{"image": "media/master-sequence.png", "caption": "Master Sequence의 Shot Track 구성"}]}, {"id": "CAM", "label": "카메라·조명", "image": null, "description": "PC 또는 iPad의 입력으로 초점거리, 조리개, 초점 거리 및 조명 강도를 조절합니다.", "link": "demo-camera-controls"}, {"id": "OUT", "label": "콘텐츠", "image": null, "description": "Unreal Engine에서 구성한 캐릭터와 배경을 샷 단위로 재생합니다.", "link": "demo-content"}, {"id": "REVIEW", "label": "Review 기록", "image": null, "description": "검토 이미지와 필기, 샷 이름 및 상대 프레임을 저장하고 불러옵니다.", "photos": [{"image": "media/reviewpad-archive.png", "caption": "ReviewPad에서 복원한 검토 이미지와 필기"}], "link": "demo-reviewpad"}, {"id": "API", "label": "API · SQL", "image": null, "description": "샷 이름과 프레임, 필기 데이터를 SQL에 저장하고 HTTP API로 검토 인터페이스에 전달합니다.", "photos": [{"image": "media/notion-sql-record.png", "caption": "SQL에 저장된 검토 기록"}]}], "rokoko": [{"id": "SUIT", "label": "Rokoko Suit", "image": null, "description": "Rokoko 센서 슈트를 이용해 캐릭터에 적용할 동작을 기록합니다.", "photos": [{"image": "media/capture-suit-hd.png", "caption": "Rokoko 슈트 및 모션캡처 환경"}]}, {"id": "CAP", "label": "동작 녹화", "image": null, "description": "실제 수행 동작과 캐릭터 애니메이션을 비교해 모션 적용 결과를 확인합니다.", "link": "demo-mocap"}, {"id": "FBX", "label": "FBX Export", "image": null, "description": "녹화된 모션 데이터를 FBX 형식으로 내보내 Unreal Engine으로 전달합니다."}, {"id": "IK", "label": "IK Retarget", "image": null, "description": "IK Retargeter를 이용해 소스 캐릭터의 동작을 대상 캐릭터에 전달합니다.", "link": "demo-retarget"}, {"id": "SHOT", "label": "Sequencer", "image": null, "description": "리타기팅한 캐릭터 애니메이션을 SH020의 Animation Track에 적용합니다.", "link": "demo-timeline"}], "vp-shoot": [{"id": "MARS", "label": "실물 카메라 환경", "image": null, "description": "실제 카메라와 트래킹 장비의 움직임을 Unreal 카메라에 연동하는 환경입니다.", "photos": [{"image": "media/tracking-camera-hd.png", "caption": "실제 촬영 카메라 및 모니터"}]}, {"id": "LL", "label": "Live Link", "image": null, "description": "Live Link에서 VIVE Mars의 Rover1 데이터를 수신합니다.", "photos": [{"image": "media/notion-live-link.png", "caption": "Live Link Source 및 Rover1 수신 상태"}]}, {"id": "OFFSET", "label": "좌표·회전 보정", "image": null, "description": "Transform Axis Switch를 활용해 트래킹 데이터의 좌표와 초기 위치를 보정합니다.", "photos": [{"image": "media/notion-offset.png", "caption": "Transform Axis Switch 및 Offset Position 설정"}]}, {"id": "CC", "label": "Live Link Controller", "image": null, "description": "Live Link Component Controller로 Rover1의 위치와 회전을 가상 카메라에 적용합니다.", "photos": [{"image": "media/notion-live-controller.png", "caption": "Live Link Component Controller 설정"}]}, {"id": "CINE", "label": "CineCamera", "image": null, "description": "참호 환경에 배치한 CineCamera의 위치와 회전을 보정하고 가상 카메라 구도를 확인합니다.", "photos": [{"image": "media/cinecamera-aligned.png", "caption": "트래킹 보정 후 가상 카메라 구도 및 Transform"}], "link": "demo-cinecamera"}, {"id": "ICVFX", "label": "ICVFX 연결", "image": null, "description": "nDisplay의 ICVFX Camera에 외부 Cine Camera Actor를 연결합니다.", "photos": [{"image": "media/notion-icvfx.png", "caption": "External Cine Camera Actor 바인딩"}]}, {"id": "ND", "label": "nDisplay", "image": null, "description": "실물 출력 화면에 대응하는 Plane을 구성하고 Viewport의 Mesh Projection Policy를 설정합니다.", "photos": [{"image": "media/notion-ndisplay-plane.png", "caption": "nDisplay Plane Transform 설정"}, {"image": "media/notion-ndisplay-viewport.png", "caption": "Viewport 및 투영 설정"}]}]};
+const dialog=document.createElement('dialog');dialog.className='lightbox';document.body.append(dialog);
+function enlarge(img){dialog.replaceChildren();const copy=new Image();copy.src=img.currentSrc||img.src;copy.alt=img.alt;const close=document.createElement('button');close.textContent='닫기';close.onclick=()=>dialog.close();dialog.append(copy,close);dialog.showModal();}
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+function selectEvidence(card,id){const n=evidenceData[card.dataset.diagram].find(x=>x.id===id);if(!n)return;card.querySelectorAll('button[data-node]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.node===id)));const panel=card.querySelector('.node-detail');panel.replaceChildren();const h=document.createElement('strong');h.textContent=n.label;const p=document.createElement('p');p.textContent=n.description;panel.append(h,p);if(n.link){const a=document.createElement('a');a.className='related-demo';a.href='#'+n.link;a.textContent='관련 시연 보기';panel.append(a);}const photos=n.photos||(n.image?[{image:n.image,caption:n.label,source:''}]:[]);for(const photo of photos){const fig=document.createElement('figure');fig.className='node-photo';const im=new Image();im.src=photo.image;im.alt=photo.caption;im.loading='lazy';im.tabIndex=0;im.onclick=()=>enlarge(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(im)}};const cap=document.createElement('figcaption');cap.textContent=photo.caption;fig.append(im,cap);panel.append(fig);}}
+document.querySelectorAll('.diagram-card').forEach(card=>{card.querySelectorAll('button[data-node]').forEach(b=>b.onclick=()=>selectEvidence(card,b.dataset.node));selectEvidence(card,({control:'CTRL',rokoko:'SUIT','vp-shoot':'LL'})[card.dataset.diagram]);});
+</script><script type="module">
+try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',themeVariables:{primaryColor:'#eee9e1',primaryTextColor:'#302b26',primaryBorderColor:'#c0b7a8',lineColor:'#98502f',fontFamily:'Arial, sans-serif'}});await mermaid.run({querySelector:'.mermaid'});document.querySelectorAll('.diagram-card').forEach(card=>{const ids=evidenceData[card.dataset.diagram].map(n=>n.id);card.querySelectorAll('g.node').forEach(node=>{const id=ids.find(v=>node.getAttribute('data-id')===v||node.id.startsWith('flowchart-'+v+'-'));if(id){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.addEventListener('click',()=>selectEvidence(card,id));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectEvidence(card,id)}})}})});}catch(e){document.querySelectorAll('.mermaid').forEach(el=>{el.hidden=true});document.querySelectorAll('.diagram-hint').forEach(el=>el.textContent='아래 구성 요소를 선택해 기능과 관련 시연을 확인할 수 있습니다.');}
+</script></body></html>
