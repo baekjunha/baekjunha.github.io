@@ -93,4 +93,132 @@ function selectEvidence(card,id){const n=evidenceData[card.dataset.diagram].find
 document.querySelectorAll('.diagram-card').forEach(card=>{card.querySelectorAll('button[data-node]').forEach(b=>b.onclick=()=>selectEvidence(card,b.dataset.node));selectEvidence(card,({control:'CTRL',rokoko:'SUIT','vp-shoot':'LL'})[card.dataset.diagram]);});
 </script><script type="module">
 try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',themeVariables:{primaryColor:'#eee9e1',primaryTextColor:'#302b26',primaryBorderColor:'#c0b7a8',lineColor:'#98502f',fontFamily:'Arial, sans-serif'}});await mermaid.run({querySelector:'.mermaid'});document.querySelectorAll('.diagram-card').forEach(card=>{const ids=evidenceData[card.dataset.diagram].map(n=>n.id);card.querySelectorAll('g.node').forEach(node=>{const id=ids.find(v=>node.getAttribute('data-id')===v||node.id.startsWith('flowchart-'+v+'-'));if(id){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.addEventListener('click',()=>selectEvidence(card,id));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectEvidence(card,id)}})}})});}catch(e){document.querySelectorAll('.mermaid').forEach(el=>{el.hidden=true});document.querySelectorAll('.diagram-hint').forEach(el=>el.textContent='아래 구성 요소를 선택해 기능과 관련 시연을 확인할 수 있습니다.');}
-</script></body></html>
+</script><!-- feature-navigation-start -->
+<style>
+.feature-guide {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: #98502f;
+    background: #f4ebe3;
+    border-left: 4px solid #98502f;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 20px 0 14px;
+}
+.feature-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #dfddd6;
+}
+.feature-nav button {
+    padding: 9px 16px;
+    border: 1px solid #dfddd6;
+    border-radius: 6px;
+    background: #f8f7f4;
+    color: #302b26;
+    cursor: pointer;
+}
+.feature-nav button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+.feature-nav span {
+    font-size: 13px;
+    color: #57554f;
+}
+.feature-preview img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 16px auto;
+    border-radius: 6px;
+}
+</style>
+<script>
+(() => {
+    const original = selectEvidence;
+
+    selectEvidence = function(card, id) {
+        original(card, id);
+
+        const items = evidenceData[card.dataset.diagram];
+        const index = items.findIndex(n => n.id === id);
+        const item = items[index];
+        if (!item) return;
+
+        const panel = card.querySelector('.node-detail');
+
+        if (item.link) {
+            const source = document.getElementById(item.link)
+                ?.querySelector('img[data-gif]');
+
+            if (source) {
+                const figure = document.createElement('figure');
+                figure.className = 'feature-preview';
+
+                const img = new Image();
+                img.alt = source.alt;
+                img.loading = 'lazy';
+
+                const still = source.getAttribute('src');
+                img.src = matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? still : source.dataset.gif;
+
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = still;
+                };
+
+                img.onclick = () => enlarge(img);
+                img.style.cursor = 'zoom-in';
+
+                figure.append(img);
+                panel.append(figure);
+            }
+        }
+
+        const nav = document.createElement('div');
+        nav.className = 'feature-nav';
+
+        const prev = document.createElement('button');
+        prev.textContent = '← 이전';
+        prev.disabled = index === 0;
+        prev.onclick = () => selectEvidence(card, items[index - 1].id);
+
+        const count = document.createElement('span');
+        count.textContent = `${index + 1} / ${items.length}`;
+        count.setAttribute('aria-live', 'polite');
+
+        const next = document.createElement('button');
+        next.textContent = '다음 →';
+        next.disabled = index === items.length - 1;
+        next.onclick = () => selectEvidence(card, items[index + 1].id);
+
+        nav.append(prev, count, next);
+        panel.append(nav);
+    };
+
+    document.querySelectorAll('.diagram-card').forEach(card => {
+        const buttons = card.querySelector('.diagram-buttons');
+        const guide = document.createElement('p');
+        guide.className = 'feature-guide';
+        guide.textContent =
+            '아래 버튼이나 구조도 노드를 선택하면 기능별 시연 및 구현 화면을 확인할 수 있습니다.';
+
+        buttons.before(guide);
+
+        const active = buttons.querySelector('[aria-pressed="true"]');
+        const first = buttons.querySelector('[data-node]');
+
+        selectEvidence(card, (active || first).dataset.node);
+    });
+})();
+</script>
+<!-- feature-navigation-end -->
+</body></html>
