@@ -151,9 +151,43 @@ main > section > p { max-width: 66ch; }
 <section class="section" id="contact"><h2>Contact</h2><div class="contact-links"><a href="https://github.com/baekjunha">GitHub ↗</a><a href="https://baekjunha.github.io/">기술 블로그 ↗</a><a href="mailto:baekjunha00@gmail.com">baekjunha00@gmail.com</a></div></section></main></div>
 <footer class="site-footer"><span>백준하 · Unreal Engine Portfolio</span><a href="#profile">맨 위로 ↑</a></footer>
 <script>
+const gifPlayers = [];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let activeGif = null;
+let manualGif = null;
+let gifScrollTimer;
+
+function showGif(next) {
+    if (activeGif === next) return;
+    activeGif?.stop();
+    activeGif = next;
+    activeGif?.play();
+}
+
+function updateGifPlayback() {
+    const center = innerHeight / 2;
+    let closest = null;
+    let closestDistance = Infinity;
+
+    for (const player of gifPlayers) {
+        const rect = player.preview.getBoundingClientRect();
+        const visibleHeight = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+        if (manualGif === player && visibleHeight > 0) return;
+        if (manualGif === player) manualGif = null;
+        if (player.autoplayBlocked || visibleHeight < Math.min(rect.height, innerHeight) / 4) continue;
+
+        const distance = Math.abs((rect.top + rect.bottom) / 2 - center);
+        if (distance < closestDistance) {
+            closest = player;
+            closestDistance = distance;
+        }
+    }
+
+    showGif(manualGif || (reducedMotion.matches ? null : closest));
+}
+
 function enableGifPlayback(img) {
     const poster = img.getAttribute('src');
-    img.dataset.poster = poster;
     const preview = document.createElement('div');
     preview.className = 'gif-preview';
     preview.style.maxWidth = img.style.maxWidth;
@@ -162,7 +196,6 @@ function enableGifPlayback(img) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'gif-toggle';
-    button.setAttribute('aria-live', 'polite');
     preview.append(img, button);
 
     function setLabel(icon, label) {
@@ -170,51 +203,63 @@ function enableGifPlayback(img) {
         button.setAttribute('aria-label', label + ' · ' + img.alt);
     }
 
-    let playing = false;
-    let observer;
-    setLabel('▶ ', 'GIF 재생');
-
-    function togglePlayback() {
-        observer?.disconnect();
-        observer = undefined;
-        if (button.getAttribute('aria-busy') === 'true') return;
-        if (playing) {
+    let pending;
+    const player = {
+        preview,
+        autoplayBlocked: false,
+        stop() {
+            pending = null;
             img.src = poster;
-            playing = false;
             setLabel('▶ ', 'GIF 재생');
+        },
+        play() {
+            const animation = new Image();
+            pending = animation;
+            setLabel('■ ', 'GIF 불러오기 취소');
+
+            animation.onload = () => {
+                if (pending !== animation) return;
+                pending = null;
+                img.src = animation.src;
+                setLabel('■ ', 'GIF 정지');
+            };
+            animation.onerror = () => {
+                if (pending !== animation) return;
+                pending = null;
+                player.autoplayBlocked = true;
+                if (manualGif === player) manualGif = null;
+                activeGif = null;
+                setLabel('↻ ', 'GIF 로드 실패 · 다시 시도');
+            };
+            animation.src = img.dataset.gif;
+        }
+    };
+    setLabel('▶ ', 'GIF 재생');
+    gifPlayers.push(player);
+
+    button.addEventListener('click', () => {
+        if (activeGif === player) {
+            player.autoplayBlocked = true;
+            manualGif = null;
+            showGif(null);
             return;
         }
+        manualGif = player;
+        showGif(player);
+    });
+}
 
-        const animation = new Image();
-        button.setAttribute('aria-busy', 'true');
-        setLabel('', 'GIF 불러오는 중…');
-        animation.onload = () => {
-            img.src = animation.src;
-            playing = true;
-            button.removeAttribute('aria-busy');
-            setLabel('■ ', 'GIF 정지');
-        };
-        animation.onerror = () => {
-            button.removeAttribute('aria-busy');
-            setLabel('↻ ', 'GIF 로드 실패 · 다시 시도');
-        };
-        animation.src = img.dataset.gif;
-    }
-
-    button.addEventListener('click', togglePlayback);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        if ('IntersectionObserver' in window) {
-            observer = new IntersectionObserver(entries => {
-                if (observer && entries.some(entry => entry.isIntersecting)) togglePlayback();
-            });
-            observer.observe(preview);
-        } else {
-            togglePlayback();
-        }
-    }
+function scheduleGifPlayback() {
+    clearTimeout(gifScrollTimer);
+    gifScrollTimer = setTimeout(updateGifPlayback, 120);
 }
 
 document.querySelectorAll('.evidence img[data-gif]').forEach(enableGifPlayback);
+addEventListener('scroll', scheduleGifPlayback, {passive: true});
+addEventListener('resize', scheduleGifPlayback);
+addEventListener('load', scheduleGifPlayback);
+reducedMotion.addEventListener('change', updateGifPlayback);
+scheduleGifPlayback();
 const links=[...document.querySelectorAll('.index-links a')];const targets=links.map(a=>document.querySelector(a.hash));
 function highlight(link){links.forEach(a=>{a.classList.toggle('active',a===link);if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 let ticking=false;function update(){let current=links[0];for(let i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<=Math.min(160,innerHeight/3))current=links[i];}if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);highlight(current);ticking=false;}
