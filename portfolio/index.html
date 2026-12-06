@@ -22,7 +22,17 @@
 </style><style>
 .node-detail .node-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:8px auto;background:transparent;object-fit:contain}
 .node-detail .node-photo figcaption{text-align:center}
-.diagram-card .diagram-hint { margin: 16px 0 10px; padding-inline-start: 12px; border-inline-start: 3px solid var(--accent); color: var(--ink); font-size: 15px; font-weight: 650; }
+.diagram-card .diagram-hint {
+    margin: 18px 0 12px;
+    padding: 14px 18px;
+    border-inline-start: 4px solid var(--accent);
+    border-radius: 6px;
+    background: #f4e8dd;
+    color: var(--ink);
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 750;
+    line-height: 1.5;
+}
 .credits a{color:var(--accent)}
 /* Keep reading width independent of the space available for demonstrations. */
 :root { --muted: #45433e; }
