@@ -24,6 +24,41 @@
 .node-detail .node-photo figcaption{text-align:center}
 .related-demo{display:inline-block;color:var(--accent);font-size:13px;margin:4px 0 8px;text-decoration:underline;text-underline-offset:3px}
 .credits a{color:var(--accent)}
+/* Keep reading width independent of the space available for demonstrations. */
+:root { --muted: #45433e; }
+body { font-size: 17px; line-height: 1.75; }
+main > section > p { max-width: 66ch; }
+.section { padding-block: clamp(38px, 6vw, 72px); }
+.section h3 { margin-block: 42px 12px; font-size: clamp(21px, 3vw, 25px); line-height: 1.35; }
+.evidence { margin-block: 24px 32px; }
+.evidence figcaption, .reference-card figcaption { font-size: 15px; }
+.evidence figcaption strong { font-size: 17px; }
+.contribution dd, .credits p, .skills span { font-size: 15px; }
+.result-note {
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
+    background: #f0ebe4;
+    border-radius: 0 6px 6px 0;
+}
+.result-note strong { display: block; }
+.diagram-card > summary {
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+}
+.diagram-card > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.diagram-card[open] > summary { margin-bottom: 16px; }
+.diagram-card .diagram-buttons button { font-size: 14px; }
+.diagram-card .node-detail { font-size: 15px; }
+@media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 22px; }
+    .index-links { flex-wrap: wrap; width: auto; }
+}
+@media (max-width: 480px) {
+    .reference-grid { gap: 24px; }
+    .feature-preview { margin-inline: 0; }
+}
 .gif-preview {
     position: relative;
     margin-inline: auto;
@@ -63,7 +98,7 @@
 <section class="section" id="vpsync"><p class="number">PROJECT 01</p><h2>VPSync</h2><p class="lead">Unreal Engine에서 여러 샷을 선택·재생하고 카메라와 조명을 조절하며, 촬영 검토 내용까지 저장하는 실시간 콘텐츠 제어 시스템입니다.</p><p>영화 「헤어질 결심」의 장면 연출에서 영감을 받아 장면을 구성했습니다.</p><div class="tags"><span class="tag">개인 프로젝트</span><span class="tag">UE 5.7</span><span class="tag">Blueprint</span><span class="tag">UMG</span><span class="tag">Sequencer</span></div>
 <figure class="evidence" id="demo-timeline"><img alt="VPSync 조작 화면과 Sequencer 타임라인" data-gif="media/VPSync_1119_9s_29s_web.gif" height="524" src="media/VPSync_1119_9s_29s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>촬영 제어 인터페이스 및 타임라인 </strong>샷 목록, 재생 상태, 카메라·조명 파라미터와 검토 영역을 한 화면에서 확인합니다.</figcaption></figure>
 <div class="contribution"><h4>담당 역할 및 기여도</h4><dl><dt>직접 구현</dt><dd>Blueprint 제어 로직과 UMG 인터페이스를 구현했습니다. 샷 선택·재생, 카메라·조명 조절, ReviewPad 검토 기록의 저장·불러오기를 담당했습니다.</dd></dl></div>
-<h3 id="control">01-1. Sequencer와 PC·iPad 제어</h3><p>PC의 조작 화면과 iPad의 웹 인터페이스에서 샷을 선택하고 재생을 제어할 수 있도록 Sequencer와 Remote Control을 연동했습니다.</p><p><strong>Sequencer에서 샷 목록 자동 구성.</strong> 실행 시 Master Sequence의 Shot Section에서 각 샷의 시작·끝을 읽어 버튼과 재생 구간을 구성합니다. 에디터에서 샷을 추가하거나 삭제한 후 PIE를 다시 시작해 버튼이 3개 → 4개 → 3개로 갱신되고 각 구간이 정상 재생되는 것을 확인했습니다.</p><div class="diagram-card" data-diagram="control"><h4>VPSync 제어 시스템</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart TD
+<h3 id="control">01-1. Sequencer와 PC·iPad 제어</h3><p>PC의 조작 화면과 iPad의 웹 인터페이스에서 샷을 선택하고 재생을 제어할 수 있도록 Sequencer와 Remote Control을 연동했습니다.</p><p class="result-note"><strong>샷 목록 자동 구성</strong> Master Sequence에서 샷을 추가·삭제하고 PIE를 다시 시작하자 버튼이 3개 → 4개 → 3개로 갱신됐습니다. 각 버튼은 해당 샷 구간을 재생합니다.</p><details class="diagram-card" data-diagram="control"><summary>VPSync 제어 시스템 구조도와 구현 자료</summary><pre class="mermaid">flowchart TD
  PC["PC · UMG"] --&gt; CTRL["BP_VPSessionController"]
  IPAD["iPad · Remote Control"] --&gt; CTRL
  CTRL --&gt; SEQ["Master Sequencer"]
@@ -71,22 +106,22 @@
  SEQ --&gt; OUT["실시간 콘텐츠"]
  CAM --&gt; OUT
  CTRL --&gt; REVIEW["Review 캡처 · Shot/Frame"]
- REVIEW --&gt; API["Review API · SQL"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="PC" type="button">PC 제어</button><button aria-pressed="false" data-node="IPAD" type="button">iPad 입력</button><button aria-pressed="false" data-node="CTRL" type="button">Session Controller</button><button aria-pressed="false" data-node="SEQ" type="button">Sequencer</button><button aria-pressed="false" data-node="CAM" type="button">카메라·조명</button><button aria-pressed="false" data-node="OUT" type="button">콘텐츠</button><button aria-pressed="false" data-node="REVIEW" type="button">Review 기록</button><button aria-pressed="false" data-node="API" type="button">API · SQL</button></div><div aria-live="polite" class="node-detail"></div></div>
+ REVIEW --&gt; API["Review API · SQL"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="PC" type="button">PC 제어</button><button aria-pressed="false" data-node="IPAD" type="button">iPad 입력</button><button aria-pressed="false" data-node="CTRL" type="button">Session Controller</button><button aria-pressed="false" data-node="SEQ" type="button">Sequencer</button><button aria-pressed="false" data-node="CAM" type="button">카메라·조명</button><button aria-pressed="false" data-node="OUT" type="button">콘텐츠</button><button aria-pressed="false" data-node="REVIEW" type="button">Review 기록</button><button aria-pressed="false" data-node="API" type="button">API · SQL</button></div><div aria-live="polite" class="node-detail"></div></details>
 <figure class="evidence" id="demo-pc-ipad"><img alt="PC의 VPSync 화면과 iPad Remote Control Web App 비교" data-gif="media/VPSync_PC_iPad_full_web.gif" height="459" loading="lazy" src="media/VPSync_PC_iPad_full_web.png" style="max-width:1400px;margin-inline:auto" width="1400"/><figcaption><strong>PC와 iPad 조작 환경 </strong>Unreal 실행 화면과 웹 기반 Remote Control 인터페이스를 함께 비교합니다.</figcaption></figure>
 <div class="grid"><figure class="evidence" id="demo-camera-controls"><img alt="VPSync의 샷 목록과 현재 샷 화면" data-gif="media/VPSync_1118_web.gif" height="520" loading="lazy" src="media/VPSync_1118_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>웹 서버를 통한 샷 전환 </strong>웹 서버를 통해 다른 샷을 선택하면 Unreal 실행 화면이 해당 샷으로 전환됩니다.</figcaption></figure><figure class="evidence" id="demo-content"><img alt="VPSync 숲 환경과 Unreal 에디터 뷰포트" data-gif="media/Paik_Sep_Project_5s_to_12s_web.gif" height="524" loading="lazy" src="media/Paik_Sep_Project_5s_to_12s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 촬영 환경 </strong>Unreal에서 구성한 샷의 배경과 촬영 환경.</figcaption></figure></div>
-<h3 id="review">01-2. ReviewPad · 촬영 검토 기록</h3><p>촬영 검토 시 화면에 남긴 필기와 샷 이름, 재생 위치를 저장하고 다시 불러올 수 있도록 구현했습니다. 샷 내부 프레임을 전체 타임라인의 위치로 변환해 검토 시점으로 이동합니다.</p><p><strong>검토 프레임과 화면 복원.</strong> SH020의 상대 80프레임을 불러왔을 때 Master Sequence의 시작 위치 870을 더해 실제 재생 위치가 950프레임으로 이동하는 것을 확인했습니다. Unreal에서 기록을 불러오면 PC와 iPad의 ReviewPad가 저장된 PNG와 필기를 자동으로 표시합니다.</p><figure class="evidence" id="demo-reviewpad"><img alt="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-gif="media/VPSync_reviewpad_full_web.gif" height="306" loading="lazy" src="media/VPSync_reviewpad_full_web.png" style="max-width:1200px;margin-inline:auto" width="1200"/><figcaption><strong>촬영 화면과 ReviewPad </strong>PC 실행 화면과 외부 검토 인터페이스의 비교.</figcaption></figure><p class="muted">관련 기술: Remote Control · HTTP · 검토 데이터 저장 · Sequencer 프레임 위치 계산</p>
-<h3 id="rokoko">01-3. Rokoko 모션캡처와 캐릭터 적용</h3><p>센서 슈트로 기록한 동작을 FBX로 내보내고, IK Retargeter로 Unreal 캐릭터에 적용했습니다. VPSync에 활용한 캐릭터 애니메이션 제작 과정입니다.</p><div class="diagram-card" data-diagram="rokoko"><h4>모션캡처 제작 파이프라인</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart LR
- SUIT["Rokoko Suit"] --&gt; CAP["동작 녹화"] --&gt; FBX["FBX Export"] --&gt; IK["IK Retarget"] --&gt; SHOT["Sequencer · SH020"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="SUIT" type="button">Rokoko Suit</button><button aria-pressed="false" data-node="CAP" type="button">동작 녹화</button><button aria-pressed="false" data-node="FBX" type="button">FBX Export</button><button aria-pressed="false" data-node="IK" type="button">IK Retarget</button><button aria-pressed="false" data-node="SHOT" type="button">Sequencer</button></div><div aria-live="polite" class="node-detail"></div></div>
+<h3 id="review">01-2. ReviewPad · 촬영 검토 기록</h3><p>촬영 검토 시 화면에 남긴 필기와 샷 이름, 재생 위치를 저장하고 다시 불러올 수 있도록 구현했습니다. 샷 내부 프레임을 전체 타임라인의 위치로 변환해 검토 시점으로 이동합니다.</p><p class="result-note"><strong>같은 프레임에서 검토 재개</strong> SH020의 상대 80프레임을 불러와 전체 타임라인의 950프레임으로 이동했습니다. PC와 iPad에는 저장된 이미지와 필기가 함께 표시됩니다.</p><figure class="evidence" id="demo-reviewpad"><img alt="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-gif="media/VPSync_reviewpad_full_web.gif" height="306" loading="lazy" src="media/VPSync_reviewpad_full_web.png" style="max-width:1200px;margin-inline:auto" width="1200"/><figcaption><strong>촬영 화면과 ReviewPad </strong>PC 실행 화면과 외부 검토 인터페이스의 비교.</figcaption></figure><p class="muted">관련 기술: Remote Control · HTTP · 검토 데이터 저장 · Sequencer 프레임 위치 계산</p>
+<h3 id="rokoko">01-3. Rokoko 모션캡처와 캐릭터 적용</h3><p>센서 슈트로 기록한 동작을 FBX로 내보내고, IK Retargeter로 Unreal 캐릭터에 적용했습니다. VPSync에 활용한 캐릭터 애니메이션 제작 과정입니다.</p><details class="diagram-card" data-diagram="rokoko"><summary>모션캡처 제작 파이프라인 구조도와 구현 자료</summary><pre class="mermaid">flowchart LR
+ SUIT["Rokoko Suit"] --&gt; CAP["동작 녹화"] --&gt; FBX["FBX Export"] --&gt; IK["IK Retarget"] --&gt; SHOT["Sequencer · SH020"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="SUIT" type="button">Rokoko Suit</button><button aria-pressed="false" data-node="CAP" type="button">동작 녹화</button><button aria-pressed="false" data-node="FBX" type="button">FBX Export</button><button aria-pressed="false" data-node="IK" type="button">IK Retarget</button><button aria-pressed="false" data-node="SHOT" type="button">Sequencer</button></div><div aria-live="polite" class="node-detail"></div></details>
 <figure class="evidence" id="demo-mocap"><img alt="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-gif="media/Rokoko_sync_full_web.gif" height="381" loading="lazy" src="media/Rokoko_sync_full_web.png" style="max-width:1440px;margin-inline:auto" width="1440"/><figcaption><strong>모션캡처 동작과 캐릭터 화면 비교 </strong>실제 수행 동작과 Unreal의 리타기팅 결과를 비교하는 자료. 녹화한 모션 데이터를 FBX로 전달해 캐릭터에 적용했습니다.</figcaption></figure><figure class="evidence" id="demo-retarget"><img alt="Unreal IK Retargeter에서 소스와 대상 캐릭터를 비교하는 화면" data-gif="media/VPSync_full_web.gif" height="524" loading="lazy" src="media/VPSync_full_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>IK Retargeter 작업 화면 </strong>소스 및 대상 캐릭터의 애니메이션 적용 확인.</figcaption></figure>
 <h3>01-4. MetaHuman 얼굴 캡처 실험</h3>
-<p>USB 웹캠으로 MetaHuman 얼굴을 실시간 구동하고, Take Recorder에 녹화한 뒤 웹캠 소스를 제거한 상태에서 얼굴 애니메이션을 다시 재생했습니다. 이 테스트의 검증 범위는 얼굴 Take의 독립 재생까지입니다.</p>
+<p>USB 웹캠으로 MetaHuman 표정을 캡처하고 Take Recorder로 녹화했습니다. 웹캠 소스를 제거한 뒤 녹화한 얼굴 애니메이션이 재생되는 것을 확인했습니다.</p>
 <details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/dd77fee6-0ad2-41ce-b32c-09300c24c9f3" rel="noopener noreferrer" target="_blank">Soul: City · Epic Games (Fab)</a> — 환경 메시 및 소품</p><p><a href="https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016" rel="noopener noreferrer" target="_blank">Game Animation Sample · Epic Games (Fab)</a> — UEFN Mannequin 및 샘플 애니메이션</p><p>직접 제작 범위: 장면 구성, 샷 및 애니메이션 배치, Blueprint 제어 로직, PC·iPad 인터페이스와 ReviewPad 저장·복원 시스템.</p></details></section>
 
 <section class="section" id="vp-shoot"><p class="number">PROJECT 02</p><h2>Real-time Camera Tracking</h2><p class="lead">VIVE Mars CamTrack과 Live Link를 활용해 실제 카메라의 위치·회전을 Unreal Engine에 연동하고 nDisplay 기반 배경 출력 환경을 구성했습니다.</p><div class="tags"><span class="tag">VIVE Mars CamTrack</span><span class="tag">Live Link</span><span class="tag">nDisplay</span><span class="tag">Switchboard</span></div>
 <figure class="evidence" id="demo-tracking"><img alt="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-gif="media/ViveMars_sync_clean_web.gif" height="354" loading="lazy" src="media/ViveMars_sync_clean_web.png" style="max-width:1280px;margin-inline:auto" width="1280"/><figcaption><strong>실제 카메라와 가상 카메라 비교 </strong>실제 카메라의 움직임에 따른 Unreal 카메라의 위치와 회전 변화를 비교합니다.</figcaption></figure>
 <div class="contribution"><h4>담당 역할 및 기여도</h4><dl><dt>트래킹 및 출력 환경 구성</dt><dd>Live Link 소스와 카메라 연결, 좌표·회전 보정, nDisplay 구성 및 실제 카메라 움직임에 따른 가상 카메라 반응 확인.</dd></dl></div>
-<h3>02-1. 실시간 트래킹 데이터 연동</h3><div class="diagram-card" data-diagram="vp-shoot"><h4>실시간 카메라 트래킹</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart TD
- MARS["VIVE Mars CamTrack"] --&gt; LL["Live Link"] --&gt; OFFSET["Transform 보정"] --&gt; CC["Live Link Controller"] --&gt; CINE["CineCamera"] --&gt; ICVFX["ICVFX Camera"] --&gt; ND["nDisplay Viewport"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="MARS" type="button">실물 카메라 환경</button><button aria-pressed="false" data-node="LL" type="button">Live Link</button><button aria-pressed="false" data-node="OFFSET" type="button">좌표·회전 보정</button><button aria-pressed="false" data-node="CC" type="button">Live Link Controller</button><button aria-pressed="false" data-node="CINE" type="button">CineCamera</button><button aria-pressed="false" data-node="ICVFX" type="button">ICVFX 연결</button><button aria-pressed="false" data-node="ND" type="button">nDisplay</button></div><div aria-live="polite" class="node-detail"></div></div><figure class="evidence" id="demo-cinecamera"><img alt="참호 환경의 Unreal CineCamera와 트래킹 관련 설정" data-gif="media/ViveMars_25s_38s_web.gif" height="524" loading="lazy" src="media/ViveMars_25s_38s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 카메라 위치 및 회전 확인 </strong>참호 환경 내 가상 카메라와 카메라 설정을 확인하는 작업 화면.</figcaption></figure>
+<h3>02-1. 실시간 트래킹 데이터 연동</h3><details class="diagram-card" data-diagram="vp-shoot"><summary>실시간 카메라 트래킹 구조도와 구현 자료</summary><pre class="mermaid">flowchart TD
+ MARS["VIVE Mars CamTrack"] --&gt; LL["Live Link"] --&gt; OFFSET["Transform 보정"] --&gt; CC["Live Link Controller"] --&gt; CINE["CineCamera"] --&gt; ICVFX["ICVFX Camera"] --&gt; ND["nDisplay Viewport"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="MARS" type="button">실물 카메라 환경</button><button aria-pressed="false" data-node="LL" type="button">Live Link</button><button aria-pressed="false" data-node="OFFSET" type="button">좌표·회전 보정</button><button aria-pressed="false" data-node="CC" type="button">Live Link Controller</button><button aria-pressed="false" data-node="CINE" type="button">CineCamera</button><button aria-pressed="false" data-node="ICVFX" type="button">ICVFX 연결</button><button aria-pressed="false" data-node="ND" type="button">nDisplay</button></div><div aria-live="polite" class="node-detail"></div></details><figure class="evidence" id="demo-cinecamera"><img alt="참호 환경의 Unreal CineCamera와 트래킹 관련 설정" data-gif="media/ViveMars_25s_38s_web.gif" height="524" loading="lazy" src="media/ViveMars_25s_38s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 카메라 위치 및 회전 확인 </strong>참호 환경 내 가상 카메라와 카메라 설정을 확인하는 작업 화면.</figcaption></figure>
 <h3>02-2. 촬영 환경 구성</h3><p>실물 카메라와 가상 카메라의 위치·회전을 보정하고 nDisplay의 Viewport 및 ICVFX 카메라를 구성했습니다. 에디터에서 참호 장면의 nDisplay 투영을 확인했습니다.</p><details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/f18c343f-b771-47b0-a02a-129771fd9804" rel="noopener noreferrer" target="_blank">Military Trench Megascans Sample · Quixel Megascans (Fab)</a><br/>Quixel 참호 환경을 활용했습니다. 직접 수행 범위: 카메라 배치, 트래킹 연동 및 보정, nDisplay 구성, 촬영 구도 설정.</p></details></section>
 <section class="section reference-section" id="references">
 <p class="kicker">REFERENCES</p>
@@ -297,12 +332,7 @@ try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@1
 
     document.querySelectorAll('.diagram-card').forEach(card => {
         const buttons = card.querySelector('.diagram-buttons');
-        const guide = document.createElement('p');
-        guide.className = 'feature-guide';
-        guide.textContent =
-            '아래 버튼이나 구조도 노드를 선택하면 기능별 시연 및 구현 화면을 확인할 수 있습니다.';
 
-        buttons.before(guide);
 
         const active = buttons.querySelector('[aria-pressed="true"]');
         const first = buttons.querySelector('[data-node]');
