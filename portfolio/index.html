@@ -73,7 +73,6 @@ main > section > p { max-width: 66ch; }
 }
 @media (max-width: 480px) {
     .reference-grid { gap: 24px; }
-    .feature-preview { margin-inline: 0; }
 }
 .gif-preview {
     position: relative;
@@ -102,10 +101,6 @@ main > section > p { max-width: 66ch; }
 .gif-toggle:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -4px;
-}
-.feature-preview .gif-preview img {
-    width: 100%;
-    margin: 0;
 }
 </style></head>
 <body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
@@ -229,7 +224,7 @@ const evidenceData = {"control": [{"id": "PC", "label": "PC 제어", "image": nu
 const dialog=document.createElement('dialog');dialog.className='lightbox';document.body.append(dialog);
 function enlarge(img){dialog.replaceChildren();const copy=new Image();copy.src=img.currentSrc||img.src;copy.alt=img.alt;const close=document.createElement('button');close.textContent='닫기';close.onclick=()=>dialog.close();dialog.append(copy,close);dialog.showModal();}
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-function selectEvidence(card,id){const n=evidenceData[card.dataset.diagram].find(x=>x.id===id);if(!n)return;card.querySelectorAll('button[data-node]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.node===id)));card.querySelectorAll('g.node[data-evidence-id]').forEach(node=>node.setAttribute('aria-pressed', String(node.dataset.evidenceId === id)));const panel=card.querySelector('.node-detail');panel.replaceChildren();const h=document.createElement('strong');h.textContent=n.label;const p=document.createElement('p');p.textContent=n.description;panel.append(h,p);if(n.link){const a=document.createElement('a');a.className='related-demo';a.href='#'+n.link;a.textContent='관련 시연 보기';panel.append(a);}const photos=n.photos||(n.image?[{image:n.image,caption:n.label,source:''}]:[]);for(const photo of photos){const fig=document.createElement('figure');fig.className='node-photo';const im=new Image();im.src=photo.image;im.alt=photo.caption;im.loading='lazy';im.tabIndex=0;im.onclick=()=>enlarge(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(im)}};const cap=document.createElement('figcaption');cap.textContent=photo.caption;fig.append(im,cap);panel.append(fig);}}
+function selectEvidence(card,id){const n=evidenceData[card.dataset.diagram].find(x=>x.id===id);if(!n)return;card.querySelectorAll('button[data-node]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.node===id)));card.querySelectorAll('g.node[data-evidence-id]').forEach(node=>node.setAttribute('aria-pressed', String(node.dataset.evidenceId === id)));const panel=card.querySelector('.node-detail');panel.replaceChildren();const h=document.createElement('strong');h.textContent=n.label;const p=document.createElement('p');p.textContent=n.description;panel.append(h,p);if(n.link){const a=document.createElement('a');a.className='related-demo';a.href='#'+n.link;a.textContent='본문에서 시연 보기';panel.append(a);}const photos=n.photos||(n.image?[{image:n.image,caption:n.label,source:''}]:[]);for(const photo of photos){const fig=document.createElement('figure');fig.className='node-photo';const im=new Image();im.src=photo.image;im.alt=photo.caption;im.loading='lazy';im.tabIndex=0;im.onclick=()=>enlarge(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(im)}};const cap=document.createElement('figcaption');cap.textContent=photo.caption;fig.append(im,cap);panel.append(fig);}}
 document.querySelectorAll('.diagram-card').forEach(card=>{card.querySelectorAll('button[data-node]').forEach(b=>b.onclick=()=>selectEvidence(card,b.dataset.node));selectEvidence(card,evidenceData[card.dataset.diagram][0].id);});
 </script><script type="module">
 try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'base',themeVariables:{primaryColor:'#eee9e1',primaryTextColor:'#302b26',primaryBorderColor:'#c0b7a8',lineColor:'#98502f',fontFamily:'Arial, sans-serif'}});await mermaid.run({querySelector:'.mermaid'});document.querySelectorAll('.diagram-card').forEach(card=>{const ids=evidenceData[card.dataset.diagram].map(n=>n.id);card.querySelectorAll('g.node').forEach(node=>{const id=ids.find(v=>node.getAttribute('data-id')===v||node.id.startsWith('flowchart-'+v+'-'));if(id){node.setAttribute('tabindex','0');node.setAttribute('role','button');node.dataset.evidenceId=id;node.setAttribute('aria-pressed',String(card.querySelector('button[data-node][aria-pressed="true"]')?.dataset.node===id));node.addEventListener('click',()=>selectEvidence(card,id));node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectEvidence(card,id)}})}})});}catch(e){document.querySelectorAll('.mermaid').forEach(el=>{el.hidden=true});document.querySelectorAll('.diagram-hint').forEach(el=>el.textContent='아래 구성 요소를 선택해 기능과 관련 시연을 확인할 수 있습니다.');}
@@ -271,14 +266,6 @@ try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@1
     font-size: 13px;
     color: #57554f;
 }
-.feature-preview img {
-    display: block;
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    margin: 16px auto;
-    border-radius: 6px;
-}
 </style>
 <script>
 (() => {
@@ -294,35 +281,6 @@ try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@1
 
         const panel = card.querySelector('.node-detail');
 
-        if (item.link) {
-            const source = document.getElementById(item.link)
-                ?.querySelector('img[data-gif]');
-
-            if (source) {
-                const figure = document.createElement('figure');
-                figure.className = 'feature-preview';
-
-                const img = new Image();
-                img.alt = source.alt;
-                img.loading = 'lazy';
-                img.width = Number(source.getAttribute('width'));
-                img.height = Number(source.getAttribute('height'));
-                img.src = source.dataset.poster;
-                img.dataset.gif = source.dataset.gif;
-                img.tabIndex = 0;
-                img.onclick = () => enlarge(img);
-                img.onkeydown = event => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        enlarge(img);
-                    }
-                };
-
-                figure.append(img);
-                enableGifPlayback(img);
-                panel.append(figure);
-            }
-        }
 
         const nav = document.createElement('div');
         nav.className = 'feature-nav';
