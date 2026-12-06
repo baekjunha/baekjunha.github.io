@@ -24,6 +24,38 @@
 .node-detail .node-photo figcaption{text-align:center}
 .related-demo{display:inline-block;color:var(--accent);font-size:13px;margin:4px 0 8px;text-decoration:underline;text-underline-offset:3px}
 .credits a{color:var(--accent)}
+.gif-preview {
+    position: relative;
+    margin-inline: auto;
+}
+.gif-preview img {
+    display: block;
+    margin-block: 0;
+}
+.gif-toggle {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    background: var(--board);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+}
+.gif-toggle:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+.feature-preview .gif-preview img {
+    width: 100%;
+    margin: 0;
+}
 </style></head>
 <body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
 <div class="layout"><nav aria-label="포트폴리오 목차" class="page-index"><span class="index-title">INDEX</span><div class="index-links"><a aria-current="location" class="active" href="#profile">프로필</a><a href="#vpsync">01. VPSync</a><a href="#control">촬영 제어</a><a href="#review">ReviewPad</a><a href="#rokoko">모션캡처</a><a href="#vp-shoot">02. 카메라 트래킹</a><a href="#references">참고자료</a><a href="#contact">Contact</a></div></nav>
@@ -41,7 +73,7 @@
  CTRL --&gt; REVIEW["Review 캡처 · Shot/Frame"]
  REVIEW --&gt; API["Review API · SQL"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="PC" type="button">PC 제어</button><button aria-pressed="false" data-node="IPAD" type="button">iPad 입력</button><button aria-pressed="false" data-node="CTRL" type="button">Session Controller</button><button aria-pressed="false" data-node="SEQ" type="button">Sequencer</button><button aria-pressed="false" data-node="CAM" type="button">카메라·조명</button><button aria-pressed="false" data-node="OUT" type="button">콘텐츠</button><button aria-pressed="false" data-node="REVIEW" type="button">Review 기록</button><button aria-pressed="false" data-node="API" type="button">API · SQL</button></div><div aria-live="polite" class="node-detail"></div></div>
 <figure class="evidence" id="demo-pc-ipad"><img alt="PC의 VPSync 화면과 iPad Remote Control Web App 비교" data-gif="media/VPSync_PC_iPad_full_web.gif" height="459" loading="lazy" src="media/VPSync_PC_iPad_full_web.png" style="max-width:1400px;margin-inline:auto" width="1400"/><figcaption><strong>PC와 iPad 조작 환경 </strong>Unreal 실행 화면과 웹 기반 Remote Control 인터페이스를 함께 비교합니다.</figcaption></figure>
-<div class="grid"><figure class="evidence" id="demo-camera-controls"><img alt="일시정지 상태의 카메라 조명 파라미터 표시" data-gif="media/VPSync_1118_web.gif" height="520" loading="lazy" src="media/VPSync_1118_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>카메라·조명 제어 </strong>렌즈 초점거리(Focal Length), 조리개, 초점 거리(Focus Distance), 조명 강도를 조절하는 화면.</figcaption></figure><figure class="evidence" id="demo-content"><img alt="VPSync 숲 환경과 Unreal 에디터 뷰포트" data-gif="media/Paik_Sep_Project_5s_to_12s_web.gif" height="524" loading="lazy" src="media/Paik_Sep_Project_5s_to_12s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 촬영 환경 </strong>Unreal에서 구성한 샷의 배경과 촬영 환경.</figcaption></figure></div>
+<div class="grid"><figure class="evidence" id="demo-camera-controls"><img alt="VPSync의 샷 목록과 현재 샷 화면" data-gif="media/VPSync_1118_web.gif" height="520" loading="lazy" src="media/VPSync_1118_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>웹 서버를 통한 샷 전환 </strong>웹 서버를 통해 다른 샷을 선택하면 Unreal 실행 화면이 해당 샷으로 전환됩니다.</figcaption></figure><figure class="evidence" id="demo-content"><img alt="VPSync 숲 환경과 Unreal 에디터 뷰포트" data-gif="media/Paik_Sep_Project_5s_to_12s_web.gif" height="524" loading="lazy" src="media/Paik_Sep_Project_5s_to_12s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>가상 촬영 환경 </strong>Unreal에서 구성한 샷의 배경과 촬영 환경.</figcaption></figure></div>
 <h3 id="review">01-2. ReviewPad · 촬영 검토 기록</h3><p>촬영 검토 시 화면에 남긴 필기와 샷 이름, 재생 위치를 저장하고 다시 불러올 수 있도록 구현했습니다. 샷 내부 프레임을 전체 타임라인의 위치로 변환해 검토 시점으로 이동합니다.</p><figure class="evidence" id="demo-reviewpad"><img alt="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-gif="media/VPSync_reviewpad_full_web.gif" height="306" loading="lazy" src="media/VPSync_reviewpad_full_web.png" style="max-width:1200px;margin-inline:auto" width="1200"/><figcaption><strong>촬영 화면과 ReviewPad </strong>PC 실행 화면과 외부 검토 인터페이스의 비교.</figcaption></figure><p class="muted">관련 기술: Remote Control · HTTP · 검토 데이터 저장 · Sequencer 프레임 위치 계산</p>
 <h3 id="rokoko">01-3. Rokoko 모션캡처와 캐릭터 적용</h3><p>센서 슈트로 기록한 동작을 FBX로 내보내고, IK Retargeter로 Unreal 캐릭터에 적용했습니다. VPSync에 활용한 캐릭터 애니메이션 제작 과정입니다.</p><div class="diagram-card" data-diagram="rokoko"><h4>모션캡처 제작 파이프라인</h4><p class="diagram-hint">구성 요소를 선택하면 해당 기능과 관련 시연 또는 구현 화면을 확인할 수 있습니다.</p><pre class="mermaid">flowchart LR
  SUIT["Rokoko Suit"] --&gt; CAP["동작 녹화"] --&gt; FBX["FBX Export"] --&gt; IK["IK Retarget"] --&gt; SHOT["Sequencer · SH020"]</pre><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="false" data-node="SUIT" type="button">Rokoko Suit</button><button aria-pressed="false" data-node="CAP" type="button">동작 녹화</button><button aria-pressed="false" data-node="FBX" type="button">FBX Export</button><button aria-pressed="false" data-node="IK" type="button">IK Retarget</button><button aria-pressed="false" data-node="SHOT" type="button">Sequencer</button></div><div aria-live="polite" class="node-detail"></div></div>
@@ -72,20 +104,60 @@
 <section class="section" id="contact"><h2>Contact</h2><div class="contact-links"><a href="https://github.com/baekjunha">GitHub ↗</a><a href="https://baekjunha.github.io/">기술 블로그 ↗</a><a href="mailto:baekjunha00@gmail.com">baekjunha00@gmail.com</a></div></section></main></div>
 <footer class="site-footer"><span>백준하 · Unreal Engine Portfolio</span><a href="#profile">맨 위로 ↑</a></footer>
 <script>
-// A PNG is the default. Original animated files can be added beside it without changing HTML.
-// With reduced motion enabled, retain the stills.
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
- document.querySelectorAll('img[data-gif]').forEach(img=>{
-  const activate=()=>{const probe=new Image();probe.onload=()=>{img.src=img.dataset.gif;const label=img.closest('figure').querySelector('.media-type');if(label)label.textContent='';};probe.src=img.dataset.gif;};
-  if('IntersectionObserver' in window){const o=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){o.disconnect();activate();}},{rootMargin:'180px'});o.observe(img);}else activate();
- });
+function enableGifPlayback(img) {
+    const poster = img.getAttribute('src');
+    img.dataset.poster = poster;
+    const preview = document.createElement('div');
+    preview.className = 'gif-preview';
+    preview.style.maxWidth = img.style.maxWidth;
+    img.before(preview);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'gif-toggle';
+    button.setAttribute('aria-live', 'polite');
+    preview.append(img, button);
+
+    function setLabel(icon, label) {
+        button.textContent = icon + label;
+        button.setAttribute('aria-label', label + ' · ' + img.alt);
+    }
+
+    let playing = false;
+    setLabel('▶ ', 'GIF 재생');
+    button.addEventListener('click', () => {
+        if (button.getAttribute('aria-busy') === 'true') return;
+        if (playing) {
+            img.src = poster;
+            playing = false;
+            setLabel('▶ ', 'GIF 재생');
+            return;
+        }
+
+        const animation = new Image();
+        button.setAttribute('aria-busy', 'true');
+        setLabel('', 'GIF 불러오는 중…');
+        animation.onload = () => {
+            img.src = animation.src;
+            playing = true;
+            button.removeAttribute('aria-busy');
+            setLabel('■ ', 'GIF 정지');
+        };
+        animation.onerror = () => {
+            button.removeAttribute('aria-busy');
+            setLabel('↻ ', 'GIF 로드 실패 · 다시 시도');
+        };
+        animation.src = img.dataset.gif;
+    });
 }
+
+document.querySelectorAll('.evidence img[data-gif]').forEach(enableGifPlayback);
 const links=[...document.querySelectorAll('.index-links a')];const targets=links.map(a=>document.querySelector(a.hash));
 function highlight(link){links.forEach(a=>{a.classList.toggle('active',a===link);if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 let ticking=false;function update(){let current=links[0];for(let i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<=Math.min(160,innerHeight/3))current=links[i];}if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);highlight(current);ticking=false;}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);addEventListener('hashchange',()=>{const link=links.find(a=>a.hash===location.hash);if(link)highlight(link);});update();
 </script><script>
-const evidenceData = {"control": [{"id": "PC", "label": "PC 제어", "image": null, "description": "UMG 인터페이스에서 샷 선택, 재생 상태, 카메라·조명 파라미터를 관리합니다.", "link": "demo-timeline"}, {"id": "IPAD", "label": "iPad 입력", "image": null, "description": "Remote Control Web App을 통해 iPad에서 Unreal의 콘텐츠와 카메라 설정을 제어합니다.", "link": "demo-pc-ipad"}, {"id": "CTRL", "label": "Session Controller", "image": null, "description": "Master Sequence의 현재 프레임과 샷 시작 프레임을 기준으로 샷 내부의 상대 진행률을 계산합니다.", "photos": [{"image": "media/notion-controller.png", "caption": "Shot 상대 진행률 계산 Blueprint"}]}, {"id": "SEQ", "label": "Sequencer", "image": null, "description": "Master Sequence의 Shot Track에 장면을 배치하고 선택한 샷의 재생 구간을 제어합니다.", "photos": [{"image": "media/master-sequence.png", "caption": "Master Sequence의 Shot Track 구성"}]}, {"id": "CAM", "label": "카메라·조명", "image": null, "description": "PC 또는 iPad의 입력으로 초점거리, 조리개, 초점 거리 및 조명 강도를 조절합니다.", "link": "demo-camera-controls"}, {"id": "OUT", "label": "콘텐츠", "image": null, "description": "Unreal Engine에서 구성한 캐릭터와 배경을 샷 단위로 재생합니다.", "link": "demo-content"}, {"id": "REVIEW", "label": "Review 기록", "image": null, "description": "검토 이미지와 필기, 샷 이름 및 상대 프레임을 저장하고 불러옵니다.", "photos": [{"image": "media/reviewpad-archive.png", "caption": "ReviewPad에서 복원한 검토 이미지와 필기"}], "link": "demo-reviewpad"}, {"id": "API", "label": "API · SQL", "image": null, "description": "샷 이름과 프레임, 필기 데이터를 SQL에 저장하고 HTTP API로 검토 인터페이스에 전달합니다.", "photos": [{"image": "media/notion-sql-record.png", "caption": "SQL에 저장된 검토 기록"}]}], "rokoko": [{"id": "SUIT", "label": "Rokoko Suit", "image": null, "description": "Rokoko 센서 슈트를 이용해 캐릭터에 적용할 동작을 기록합니다.", "photos": [{"image": "media/capture-suit-hd.png", "caption": "Rokoko 슈트 및 모션캡처 환경"}]}, {"id": "CAP", "label": "동작 녹화", "image": null, "description": "실제 수행 동작과 캐릭터 애니메이션을 비교해 모션 적용 결과를 확인합니다.", "link": "demo-mocap"}, {"id": "FBX", "label": "FBX Export", "image": null, "description": "녹화된 모션 데이터를 FBX 형식으로 내보내 Unreal Engine으로 전달합니다."}, {"id": "IK", "label": "IK Retarget", "image": null, "description": "IK Retargeter를 이용해 소스 캐릭터의 동작을 대상 캐릭터에 전달합니다.", "link": "demo-retarget"}, {"id": "SHOT", "label": "Sequencer", "image": null, "description": "리타기팅한 캐릭터 애니메이션을 SH020의 Animation Track에 적용합니다.", "link": "demo-timeline"}], "vp-shoot": [{"id": "MARS", "label": "실물 카메라 환경", "image": null, "description": "실제 카메라와 트래킹 장비의 움직임을 Unreal 카메라에 연동하는 환경입니다.", "photos": [{"image": "media/tracking-camera-hd.png", "caption": "실제 촬영 카메라 및 모니터"}]}, {"id": "LL", "label": "Live Link", "image": null, "description": "Live Link에서 VIVE Mars의 Rover1 데이터를 수신합니다.", "photos": [{"image": "media/notion-live-link.png", "caption": "Live Link Source 및 Rover1 수신 상태"}]}, {"id": "OFFSET", "label": "좌표·회전 보정", "image": null, "description": "Transform Axis Switch를 활용해 트래킹 데이터의 좌표와 초기 위치를 보정합니다.", "photos": [{"image": "media/notion-offset.png", "caption": "Transform Axis Switch 및 Offset Position 설정"}]}, {"id": "CC", "label": "Live Link Controller", "image": null, "description": "Live Link Component Controller로 Rover1의 위치와 회전을 가상 카메라에 적용합니다.", "photos": [{"image": "media/notion-live-controller.png", "caption": "Live Link Component Controller 설정"}]}, {"id": "CINE", "label": "CineCamera", "image": null, "description": "참호 환경에 배치한 CineCamera의 위치와 회전을 보정하고 가상 카메라 구도를 확인합니다.", "photos": [{"image": "media/cinecamera-aligned.png", "caption": "트래킹 보정 후 가상 카메라 구도 및 Transform"}], "link": "demo-cinecamera"}, {"id": "ICVFX", "label": "ICVFX 연결", "image": null, "description": "nDisplay의 ICVFX Camera에 외부 Cine Camera Actor를 연결합니다.", "photos": [{"image": "media/notion-icvfx.png", "caption": "External Cine Camera Actor 바인딩"}]}, {"id": "ND", "label": "nDisplay", "image": null, "description": "실물 출력 화면에 대응하는 Plane을 구성하고 Viewport의 Mesh Projection Policy를 설정합니다.", "photos": [{"image": "media/notion-ndisplay-plane.png", "caption": "nDisplay Plane Transform 설정"}, {"image": "media/notion-ndisplay-viewport.png", "caption": "Viewport 및 투영 설정"}]}]};
+const evidenceData = {"control": [{"id": "PC", "label": "PC 제어", "image": null, "description": "UMG 인터페이스에서 샷 선택, 재생 상태, 카메라·조명 파라미터를 관리합니다.", "link": "demo-timeline"}, {"id": "IPAD", "label": "iPad 입력", "image": null, "description": "iPad의 Remote Control Web App에서 샷을 선택하고 재생을 제어합니다.", "link": "demo-pc-ipad"}, {"id": "CTRL", "label": "Session Controller", "image": null, "description": "Master Sequence의 현재 프레임과 샷 시작 프레임을 기준으로 샷 내부의 상대 진행률을 계산합니다.", "photos": [{"image": "media/notion-controller.png", "caption": "Shot 상대 진행률 계산 Blueprint"}]}, {"id": "SEQ", "label": "Sequencer", "image": null, "description": "Master Sequence의 Shot Track에 장면을 배치하고 선택한 샷의 재생 구간을 제어합니다.", "photos": [{"image": "media/master-sequence.png", "caption": "Master Sequence의 Shot Track 구성"}], "link": "demo-camera-controls"}, {"id": "CAM", "label": "카메라·조명", "image": null, "description": "활성 카메라의 렌즈 초점거리(Focal Length) 제어 로직입니다.", "photos": [{"image": "media/notion-focal.png", "caption": "렌즈 초점거리 제어 Blueprint"}]}, {"id": "OUT", "label": "콘텐츠", "image": null, "description": "Unreal Engine에서 구성한 캐릭터와 배경을 샷 단위로 재생합니다.", "link": "demo-content"}, {"id": "REVIEW", "label": "Review 기록", "image": null, "description": "검토 이미지와 필기, 샷 이름 및 상대 프레임을 저장하고 불러옵니다.", "photos": [{"image": "media/reviewpad-archive.png", "caption": "ReviewPad에서 복원한 검토 이미지와 필기"}], "link": "demo-reviewpad"}, {"id": "API", "label": "API · SQL", "image": null, "description": "샷 이름과 프레임, 필기 데이터를 SQL에 저장하고 HTTP API로 검토 인터페이스에 전달합니다.", "photos": [{"image": "media/notion-sql-record.png", "caption": "SQL에 저장된 검토 기록"}]}], "rokoko": [{"id": "SUIT", "label": "Rokoko Suit", "image": null, "description": "Rokoko 센서 슈트를 이용해 캐릭터에 적용할 동작을 기록합니다.", "photos": [{"image": "media/capture-suit-hd.png", "caption": "Rokoko 슈트 및 모션캡처 환경"}]}, {"id": "CAP", "label": "동작 녹화", "image": null, "description": "실제 수행 동작과 캐릭터 애니메이션을 비교해 모션 적용 결과를 확인합니다.", "link": "demo-mocap"}, {"id": "FBX", "label": "FBX Export", "image": null, "description": "녹화된 모션 데이터를 FBX 형식으로 내보내 Unreal Engine으로 전달합니다."}, {"id": "IK", "label": "IK Retarget", "image": null, "description": "IK Retargeter를 이용해 소스 캐릭터의 동작을 대상 캐릭터에 전달합니다.", "link": "demo-retarget"}, {"id": "SHOT", "label": "Sequencer", "image": null, "description": "리타기팅한 캐릭터 애니메이션을 SH020의 Animation Track에 적용합니다.", "link": "demo-timeline"}], "vp-shoot": [{"id": "MARS", "label": "실물 카메라 환경", "image": null, "description": "실제 카메라와 트래킹 장비의 움직임을 Unreal 카메라에 연동하는 환경입니다.", "photos": [{"image": "media/tracking-camera-hd.png", "caption": "실제 촬영 카메라 및 모니터"}]}, {"id": "LL", "label": "Live Link", "image": null, "description": "Live Link에서 VIVE Mars의 Rover1 데이터를 수신합니다.", "photos": [{"image": "media/notion-live-link.png", "caption": "Live Link Source 및 Rover1 수신 상태"}]}, {"id": "OFFSET", "label": "좌표·회전 보정", "image": null, "description": "Transform Axis Switch를 활용해 트래킹 데이터의 좌표와 초기 위치를 보정합니다.", "photos": [{"image": "media/notion-offset.png", "caption": "Transform Axis Switch 및 Offset Position 설정"}]}, {"id": "CC", "label": "Live Link Controller", "image": null, "description": "Live Link Component Controller로 Rover1의 위치와 회전을 가상 카메라에 적용합니다.", "photos": [{"image": "media/notion-live-controller.png", "caption": "Live Link Component Controller 설정"}]}, {"id": "CINE", "label": "CineCamera", "image": null, "description": "참호 환경에 배치한 CineCamera의 위치와 회전을 보정하고 가상 카메라 구도를 확인합니다.", "photos": [{"image": "media/cinecamera-aligned.png", "caption": "트래킹 보정 후 가상 카메라 구도 및 Transform"}], "link": "demo-cinecamera"}, {"id": "ICVFX", "label": "ICVFX 연결", "image": null, "description": "nDisplay의 ICVFX Camera에 외부 Cine Camera Actor를 연결합니다.", "photos": [{"image": "media/notion-icvfx.png", "caption": "External Cine Camera Actor 바인딩"}]}, {"id": "ND", "label": "nDisplay", "image": null, "description": "실물 출력 화면에 대응하는 Plane을 구성하고 Viewport의 Mesh Projection Policy를 설정합니다.", "photos": [{"image": "media/notion-ndisplay-plane.png", "caption": "nDisplay Plane Transform 설정"}, {"image": "media/notion-ndisplay-viewport.png", "caption": "Viewport 및 투영 설정"}]}]};
 const dialog=document.createElement('dialog');dialog.className='lightbox';document.body.append(dialog);
 function enlarge(img){dialog.replaceChildren();const copy=new Image();copy.src=img.currentSrc||img.src;copy.alt=img.alt;const close=document.createElement('button');close.textContent='닫기';close.onclick=()=>dialog.close();dialog.append(copy,close);dialog.showModal();}
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
@@ -165,20 +237,21 @@ try{const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@1
                 const img = new Image();
                 img.alt = source.alt;
                 img.loading = 'lazy';
-
-                const still = source.getAttribute('src');
-                img.src = matchMedia('(prefers-reduced-motion: reduce)').matches
-                    ? still : source.dataset.gif;
-
-                img.onerror = () => {
-                    img.onerror = null;
-                    img.src = still;
+                img.width = Number(source.getAttribute('width'));
+                img.height = Number(source.getAttribute('height'));
+                img.src = source.dataset.poster;
+                img.dataset.gif = source.dataset.gif;
+                img.tabIndex = 0;
+                img.onclick = () => enlarge(img);
+                img.onkeydown = event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        enlarge(img);
+                    }
                 };
 
-                img.onclick = () => enlarge(img);
-                img.style.cursor = 'zoom-in';
-
                 figure.append(img);
+                enableGifPlayback(img);
                 panel.append(figure);
             }
         }
