@@ -268,27 +268,13 @@ function scheduleGifPlayback() {
 }
 
 const profileGifs = [...document.querySelectorAll('#profile .evidence img[data-gif]')];
-let profileGifObserver;
-
 function updateProfileGifs() {
-    profileGifObserver?.disconnect();
     for (const img of profileGifs) {
         img.dataset.poster ||= img.getAttribute('src');
-        if (img.getAttribute('src') !== img.dataset.poster) img.src = img.dataset.poster;
+        img.loading = 'eager';
+        const src = reducedMotion.matches ? img.dataset.poster : img.dataset.gif;
+        if (img.getAttribute('src') !== src) img.src = src;
     }
-    if (reducedMotion.matches) return;
-    if (!('IntersectionObserver' in window)) {
-        for (const img of profileGifs) img.src = img.dataset.gif;
-        return;
-    }
-    profileGifObserver = new IntersectionObserver(entries => {
-        if (reducedMotion.matches) return;
-        for (const {target: img, isIntersecting} of entries) {
-            const src = isIntersecting ? img.dataset.gif : img.dataset.poster;
-            if (img.getAttribute('src') !== src) img.src = src;
-        }
-    });
-    for (const img of profileGifs) profileGifObserver.observe(img);
 }
 
 document.querySelectorAll('.section .evidence img[data-gif]').forEach(enableGifPlayback);
