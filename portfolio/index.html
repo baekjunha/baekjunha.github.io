@@ -14,7 +14,7 @@
 .reference-section{margin:24px 0 30px;padding:20px;border:1px solid var(--line);border-radius:8px;background:#fffdfa}
 .reference-section h2{margin:3px 0 9px;font-size:21px}
 .reference-section .reference-intro{font-size:14px;margin:0 0 16px;color:var(--muted)}
-.reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.reference-grid{display:grid;grid-template-columns:minmax(0, 560px);gap:18px}
 .reference-card{min-width:0;margin:0}.reference-card iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:6px;background:#302b26}
 .reference-card figcaption{font-size:13px;color:var(--muted);margin-top:8px}.reference-card figcaption strong{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}.reference-card a{display:inline-block;margin-top:7px;font-size:12px}.reference-note{font-size:12px;color:var(--muted);margin:14px 0 0}
 @media(max-width:680px){.reference-grid{grid-template-columns:1fr}.reference-section{padding:14px}}
@@ -106,7 +106,7 @@ main > section > p { max-width: 66ch; }
 <body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
 <div class="layout"><nav aria-label="포트폴리오 목차" class="page-index"><span class="index-title">INDEX</span><div class="index-links"><a aria-current="location" class="active" href="#profile">프로필</a><a href="#vpsync">01. VPSync</a><a href="#control">촬영 제어</a><a href="#review">ReviewPad</a><a href="#rokoko">모션캡처</a><a href="#vp-shoot">02. 카메라 트래킹</a><a href="#references">참고자료</a><a href="#contact">Contact</a></div></nav>
 <main><section class="hero" id="profile"><h1>백준하</h1><p class="roles">실시간 콘텐츠 제작 · 데이터 연동 · 촬영 환경 구축</p><p>Unreal Engine 5.7을 기반으로 실시간 콘텐츠 제어 시스템을 구현하고, 실제 카메라의 트래킹 데이터를 가상 촬영 환경에 연동했습니다.</p><div class="skills" id="skills"><div><strong>실시간 콘텐츠 및 제어</strong><span>Blueprint(동작 로직) · UMG(화면 UI) · Sequencer(샷 타임라인) · Remote Control(웹 제어)</span></div><div><strong>트래킹 및 라이브 환경</strong><span>Live Link(실시간 데이터 수신) · VIVE Mars(카메라 위치 추적 장비) · nDisplay(촬영용 화면 출력) · Switchboard(출력 실행 관리)</span></div><div><strong>캐릭터 모션</strong><span>Rokoko(동작 기록 센서 슈트) · FBX(동작을 옮기는 파일 형식) · IK Retarget(다른 캐릭터에 동작 옮기기)</span></div><div><strong>촬영 화면 구성</strong><span>CineCamera(가상 촬영 카메라) · 조명 · Niagara(시각 효과 도구)</span></div></div></section>
-<section class="section" id="vpsync"><p class="number">PROJECT 01</p><h2>VPSync</h2><p class="lead">Unreal Engine에서 여러 샷을 선택·재생하고 카메라와 조명을 조절하며, 촬영 검토 내용까지 저장하는 실시간 콘텐츠 제어 시스템입니다.</p><p>영화 「헤어질 결심」의 장면 연출에서 영감을 받아 장면을 구성했습니다.</p><div class="tags"><span class="tag">개인 프로젝트</span><span class="tag">UE 5.7</span><span class="tag">Blueprint</span><span class="tag">UMG</span><span class="tag">Sequencer</span></div>
+<section class="section" id="vpsync"><p class="number">PROJECT 01</p><h2>VPSync</h2><p class="lead">Unreal Engine에서 여러 샷을 선택·재생하고 카메라와 조명을 조절하며, 촬영 검토 내용까지 저장하는 실시간 콘텐츠 제어 시스템입니다.</p><div class="tags"><span class="tag">개인 프로젝트</span><span class="tag">UE 5.7</span><span class="tag">Blueprint</span><span class="tag">UMG</span><span class="tag">Sequencer</span></div>
 <figure class="evidence" id="demo-timeline"><img alt="VPSync 조작 화면과 Sequencer 타임라인" data-gif="media/VPSync_1119_9s_29s_web.gif" height="524" src="media/VPSync_1119_9s_29s_web.png" style="max-width:900px;margin-inline:auto" width="960"/><figcaption><strong>촬영 제어 인터페이스 및 타임라인 </strong>샷 목록, 재생 상태, 카메라·조명 파라미터와 검토 영역을 한 화면에서 확인합니다.</figcaption></figure>
 <div class="contribution"><h4>담당 역할 및 기여도</h4><dl><dt>직접 구현</dt><dd>Blueprint 제어 로직과 UMG 인터페이스를 구현했습니다. 샷 선택·재생, 카메라·조명 조절, ReviewPad 검토 기록의 저장·불러오기를 담당했습니다.</dd></dl></div>
 <h3 id="control">01-1. Sequencer와 PC·iPad 제어</h3><p>PC의 조작 화면과 iPad의 웹 인터페이스에서 샷을 선택하고 재생을 제어할 수 있도록 Sequencer와 Remote Control을 연동했습니다.</p><p class="result-note"><strong>샷 목록 자동 구성</strong> 전체 샷이 모인 타임라인에서 샷을 추가·삭제하고 에디터의 테스트 실행(PIE)을 다시 시작하자 버튼이 3개 → 4개 → 3개로 갱신됐습니다. 각 버튼은 해당 샷 구간을 재생합니다.</p><section class="diagram-card" data-diagram="control"><h4>VPSync 제어 시스템</h4><pre class="mermaid">flowchart TD
@@ -137,12 +137,8 @@ main > section > p { max-width: 66ch; }
 <section class="section reference-section" id="references">
 <p class="kicker">REFERENCES</p>
 <h2>참고자료</h2>
-<p class="reference-intro">VPSync의 장면 연출과 Unreal Engine 기반 콘텐츠 제작에 참고한 외부 영상입니다.</p>
+<p class="reference-intro">Unreal Engine에서 영화 스토리보드와 장면을 미리 구성할 때 참고한 영상입니다.</p>
 <div class="reference-grid">
-<figure class="reference-card">
-<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/fhVekEnShI0" title="헤어질 결심 — 장면 연출 레퍼런스"></iframe>
-<figcaption><strong>헤어질 결심 (2022)</strong>장면 구성 및 영화적 연출 레퍼런스.<br/><a href="https://www.youtube.com/watch?v=fhVekEnShI0" rel="noopener noreferrer" target="_blank">YouTube 원본 영상 보기 ↗</a></figcaption>
-</figure>
 <figure class="reference-card">
 <iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/mAMp6qCt7kc" title="Unreal Engine 영화 스토리보드 제작 참고 영상"></iframe>
 <figcaption><strong>Unreal Engine 제작 워크플로</strong>영화 스토리보드 및 프리비주얼라이제이션 참고 자료.<br/><a href="https://www.youtube.com/watch?v=mAMp6qCt7kc" rel="noopener noreferrer" target="_blank">YouTube 원본 영상 보기 ↗</a></figcaption>
