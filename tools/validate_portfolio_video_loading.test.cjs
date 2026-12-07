@@ -12,8 +12,8 @@ function openPage(reduced = false) {
   const videos = Array.from({ length: 3 }, () => {
     const events = {};
     const sources = [
-      { dataset: { src: 'demo.webm' } },
-      { dataset: { src: 'demo.mp4' } }
+      { src: 'demo.webm' },
+      { src: 'demo.mp4' }
     ];
     return {
       sources, dataset: {}, paused: true, loadCount: 0,
@@ -43,9 +43,9 @@ function openPage(reduced = false) {
   };
 }
 
-test('only the visible video receives sources and starts playing', () => {
+test('only the visible video starts loading and playing', () => {
   const page = openPage();
-  assert.equal(page.videos.every(v => v.loadCount === 0 && v.sources.every(s => !s.src)), true);
+  assert.equal(page.videos.every(v => v.loadCount === 0 && v.paused), true);
   page.intersect(0, true);
   assert.deepEqual(page.videos.map(v => v.loadCount), [1, 0, 0]);
   assert.deepEqual(page.videos[0].sources.map(s => s.src), ['demo.webm', 'demo.mp4']);

@@ -5,9 +5,6 @@
 
     function load(video) {
         if (video.dataset.loaded) return;
-        video.querySelectorAll('source[data-src]').forEach(source => {
-            source.src = source.dataset.src;
-        });
         video.dataset.loaded = 'true';
         video.load();
     }
