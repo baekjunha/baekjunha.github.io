@@ -187,7 +187,6 @@ main > section > p { max-width: 66ch; }
 <script>
 // Change GIF Graphic Control Extension frame delays without re-encoding pixels.
 const GIF_SPEED = 1.3;
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const gifSpeedCache = new Map();
 function retimeGif(bytes, speed) {
     const signature = String.fromCharCode(...bytes.subarray(0, 6));
@@ -247,7 +246,6 @@ function enableGifPlayback(img) {
     const poster = img.dataset.poster || img.getAttribute('src');
     const animation = img.dataset.gif;
     img.dataset.poster = poster;
-    img.loading = 'eager';
     const preview = document.createElement('div');
     preview.className = 'gif-preview';
     img.before(preview);
@@ -274,7 +272,7 @@ function enableGifPlayback(img) {
         setPlaying(false); label('↻ GIF 다시 시도');
     });
     button.addEventListener('click', () => setPlaying(!playing));
-    setPlaying(!motionPreference.matches);
+    setPlaying(false);
 }
 document.querySelectorAll('img[data-gif]').forEach(enableGifPlayback);
 const links=[...document.querySelectorAll('.index-links a')];const targets=links.map(a=>document.querySelector(a.hash));
