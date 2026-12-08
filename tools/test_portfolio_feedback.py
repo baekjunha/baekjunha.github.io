@@ -87,6 +87,35 @@ class PortfolioFeedbackTests(unittest.TestCase):
             (REPO_ROOT / "portfolio" / "media" / "rokoko-shot-animation.mp4").is_file()
         )
 
+    def test_balanced_vertical_spacing_contract(self):
+        style = re.search(
+            r'<style id="portfolio-readability-spacing">(.*?)</style>',
+            self.html,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(style)
+        css = re.sub(r"\s+", "", style.group(1))
+
+        self.assertIn("body{line-height:1.75}", css)
+        self.assertRegex(
+            css, r"\.hero>p,main>\.section>p\{[^}]*margin-bottom:16px"
+        )
+        self.assertRegex(
+            css, r"\.sectionh3\{[^}]*margin:28px012px!important"
+        )
+        self.assertRegex(css, r"\.contribution\{[^}]*margin:28px0")
+        self.assertRegex(css, r"\.diagram-card\{[^}]*padding:24px")
+
+        mobile = re.search(r"@media\(max-width:760px\)\{(.*)\}$", css)
+        self.assertIsNotNone(mobile)
+        self.assertIn("body{line-height:1.7}", mobile.group(1))
+        self.assertRegex(mobile.group(1), r"\.sectionh3\{[^}]*margin:24px010px")
+        self.assertRegex(mobile.group(1), r"\.diagram-card\{[^}]*padding:18px")
+
+        self.assertNotIn("font-size", css)
+        self.assertNotIn("color:", css)
+        self.assertNotIn("grid-template", css)
+
 
 if __name__ == "__main__":
     unittest.main()
