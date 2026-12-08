@@ -90,4 +90,3 @@
 - [ ] **Step 1: Run `python -m unittest tools.test_portfolio_feedback -v`.**
 - [ ] **Step 2: Run `git diff --check` and inspect the scoped diff.**
 - [ ] **Step 3: Serve locally and inspect the profile, VPSync, and Rokoko sections at desktop and mobile widths.**
-
