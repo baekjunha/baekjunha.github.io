@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>백준하 | Portfolio (test3)</title>
+<meta content="Unreal Engine 5.7 기반 실시간 콘텐츠 제작, 촬영 제어, 모션캡처 및 카메라 트래킹 포트폴리오" name="description"/>
+<style>
+@font-face{font-family:SUIT;src:url("../assets/fonts/suit/SUIT-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:SUIT;src:url("../assets/fonts/suit/SUIT-SemiBold.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:SUIT;src:url("../assets/fonts/suit/SUIT-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+:root{--paper:#f8f7f4;--ink:#20201e;--muted:#57554f;--line:#dfddd6;--accent:#98502f;--board:#302b26}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}.site-header,.layout,.site-footer{max-width:1200px;margin:auto;padding-inline:32px}.site-header,.site-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-block:22px;font-size:14px;border-bottom:1px solid var(--line)}.site-footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted)}.site-header a,.site-footer a{text-decoration:none}.brand{font-weight:750;letter-spacing:-.03em}.header-links{display:flex;gap:16px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:50px;align-items:start}.page-index{grid-column:2;grid-row:1;position:sticky;top:24px;margin-top:42px;padding:18px;background:var(--board);color:#f8f7f4;border-radius:10px}.index-title{display:block;margin:0 0 10px 10px;font-size:12px;font-weight:700;letter-spacing:.08em}.index-links{display:flex;flex-direction:column;gap:4px}.index-links a{display:block;padding:8px 10px;border-radius:4px;color:#ede5dc;font-size:14px;text-decoration:none}.index-links a.active,.index-links a:hover{background:#50433a;color:#fff}.index-links a.active{box-shadow:inset 3px 0 #d39c77}main{grid-column:1;grid-row:1;min-width:0}section,[id]{scroll-margin-top:24px}.hero{padding:56px 0 38px}.eyebrow,.number,.kicker{color:var(--accent);font-size:13px;font-weight:750;letter-spacing:.07em}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.12;letter-spacing:-.06em;margin:8px 0 18px}.hero .roles{font-size:clamp(18px,2.5vw,24px);font-weight:650;letter-spacing:-.035em;margin:0 0 12px}.hero p{margin:0 0 10px}.muted,.tools{color:var(--muted)}.section{padding:36px 0 46px;border-top:1px solid var(--line)}h2{font-size:clamp(26px,4vw,38px);line-height:1.25;letter-spacing:-.045em;margin:5px 0 13px}h3{font-size:21px;letter-spacing:-.035em;margin:30px 0 8px}h4{font-size:16px;margin:0 0 6px}p{margin:0 0 12px}.lead{font-size:17px}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 20px}.tag{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:3px 8px;color:var(--muted)}.evidence{margin:18px 0 25px;min-width:0}.evidence :is(img,video){display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:7px;background:#eeeae3}.evidence figcaption{font-size:13px;color:var(--muted);margin-top:8px}.evidence figcaption strong{display:block;color:var(--ink);font-size:15px}.media-type{font-size:11px;color:var(--muted);font-weight:400;margin-left:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid .evidence{margin:8px 0 15px}.contribution{border:1px solid var(--line);padding:20px;border-radius:8px;margin:20px 0;background:#fffdfa}.contribution dl{margin:0}.contribution dt{font-weight:700;margin-top:10px}.contribution dd{margin:2px 0 0;color:var(--muted);font-size:14px}.flow{display:flex;align-items:stretch;gap:7px;flex-wrap:wrap;margin:16px 0 20px}.flow span{flex:1 1 110px;min-width:0;border:1px solid var(--line);padding:12px 9px;border-radius:5px;text-align:center;font-size:13px;background:#fffdfa}.flow b{align-self:center;color:var(--accent)}.bridge{padding:22px 20px;border-left:3px solid var(--accent);background:#efece6;margin:0 0 32px}.bridge p:last-child{margin:0}.contact-links{display:flex;flex-wrap:wrap;gap:8px 22px}.contact-links a,.section a{color:var(--accent)}.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.skills > div{padding:12px 0;border-bottom:1px solid var(--line)}.skills strong{display:block}.skills span{font-size:13px;color:var(--muted)}@media(max-width:1050px){.layout{display:block}.page-index{position:static;overflow:auto;margin-top:16px;padding:8px}.index-title{display:none}.index-links{flex-direction:row;width:max-content}.index-links a{white-space:nowrap}.index-links a.active{box-shadow:inset 0 -3px #d39c77}}@media(max-width:680px){.site-header,.layout,.site-footer{padding-inline:20px}.hero{padding:38px 0 28px}.section{padding:30px 0}.grid,.skills{grid-template-columns:1fr}.flow b{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.node-photo{margin:12px 0 18px}.node-photo figcaption{font-size:13px;font-weight:650;color:var(--ink)}.node-photo small{margin-top:2px}.node-photo img{max-height:540px;object-fit:contain;background:#eeeae3}.node-photo img:focus-visible{outline:3px solid var(--accent)}
+</style><style>
+.diagram-card{border:1px solid var(--line);border-radius:10px;background:#fffdfa;margin:22px 0;padding:16px;overflow:hidden}.diagram-hint{font-size:13px;color:var(--muted)}.mermaid{display:block;white-space:pre-wrap;overflow:auto;text-align:center;font-size:12px}.mermaid svg{height:auto;max-width:100%;margin:auto}.mermaid g.node{cursor:pointer}.diagram-buttons{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.diagram-buttons button{background:#f8f7f4;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}.diagram-buttons button[aria-pressed=true]{background:var(--board);color:white}.node-detail{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:14px}.node-detail img{display:block;width:100%;height:auto;border-radius:6px;cursor:zoom-in;margin:8px 0}.node-detail small{color:var(--muted);display:block}.credits{margin:22px 0;border-top:1px solid var(--line);padding-top:12px}.credits summary{cursor:pointer;font-weight:650}.credits p{margin-top:10px;font-size:14px}.lightbox{border:0;padding:12px;max-width:95vw;background:#20201e;color:white;border-radius:8px}.lightbox::backdrop{background:#000b}.lightbox img{max-width:88vw;max-height:82vh;object-fit:contain;display:block}.lightbox button{display:block;margin:8px 0 0 auto;padding:6px 12px}.diagram-card button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+</style><style>
+.node-detail .node-photo img{display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:8px auto;background:transparent;object-fit:contain}
+.node-detail .node-photo figcaption{text-align:center}
+.diagram-card .diagram-hint {
+    margin: 18px 0 12px;
+    padding: 14px 18px;
+    border-inline-start: 4px solid var(--accent);
+    border-radius: 6px;
+    background: #f4e8dd;
+    color: var(--ink);
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 750;
+    line-height: 1.5;
+}
+.credits a{color:var(--accent)}
+/* Keep reading width independent of the space available for demonstrations. */
+:root { --muted: #45433e; }
+body { font-size: 17px; line-height: 1.75; }
+main > section > p { max-width: 66ch; }
+.section { padding-block: clamp(38px, 6vw, 72px); }
+.section h3 { margin-block: 42px 12px; font-size: clamp(21px, 3vw, 25px); line-height: 1.35; }
+.evidence { margin-block: 24px 32px; }
+.evidence figcaption, .reference-card figcaption { font-size: 15px; }
+.evidence figcaption strong { font-size: 17px; }
+.contribution dd, .credits p, .skills span { font-size: 15px; }
+.result-note {
+    padding-inline-start: 16px;
+    border-inline-start: 2px solid var(--accent);
+}
+.result-note strong { display: block; }
+.hero .skills { grid-template-columns: 1fr; gap: 0; margin-top: 18px; }
+.hero .skills > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 6px 24px;
+    padding-block: 18px;
+}
+.hero .skills > div:last-child { border-bottom: 0; }
+.hero .skills > div > span { grid-column: 1; }
+.hero .skills .evidence { grid-area: 1 / 2 / span 2; margin: 0; width: 100%; max-width: 640px; }
+@media (max-width: 680px) {
+    .hero .skills > div { grid-template-columns: 1fr; grid-template-rows: auto; gap: 8px; }
+    .hero .skills .evidence { grid-area: auto; max-width: none; }
+}
+.contribution {
+    padding: 14px 0;
+    border-width: 1px 0;
+    border-radius: 0;
+    background: transparent;
+}
+.diagram-card {
+    margin-block: 30px;
+    padding: 18px 0 20px;
+    border-width: 1px 0;
+    border-radius: 0;
+    background: transparent;
+}
+.diagram-card > h4 { margin: 0 0 14px; font-size: 17px; }
+.diagram-card .mermaid { margin: 0 0 14px; }
+.diagram-card g.node[aria-pressed="true"] > :is(rect, polygon, path),
+.diagram-card g.node[aria-pressed="true"] .label-container {
+    stroke: var(--board) !important;
+    stroke-width: 2.5px !important;
+}
+.reference-section {
+    padding-inline: 0;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: transparent;
+}
+.diagram-card .diagram-buttons button { font-size: 14px; }
+.diagram-card .node-detail { font-size: 15px; }
+@media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; gap: 22px; }
+    .index-links { flex-wrap: wrap; width: auto; }
+}
+@media (max-width: 480px) {
+    .reference-grid { gap: 24px; }
+}
+</style><style id="portfolio-final-wide">
+.site-header,.layout,.site-footer { max-width:1600px; }
+.hero .skills > div { grid-template-columns:minmax(0,1fr) minmax(0,3fr); }
+.hero .skills .evidence { max-width:1000px; justify-self:end; }
+.evidence video[data-preview] { max-width:100%; object-fit:contain; }
+@media(max-width:900px){
+ .hero .skills > div { grid-template-columns:1fr; grid-template-rows:auto; gap:8px; }
+ .hero .skills .evidence { grid-area:auto; max-width:none; }
+}
+</style>
+<script src="../video-previews.js" defer></script>
+<style id="portfolio-single-evidence-v1">
+.diagram-card .evidence-layout {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2.5vw,32px);align-items:start}
+.diagram-card .evidence-left,.diagram-card .node-detail {min-width:0}
+.diagram-card .node-detail {margin:0;padding:0 0 0 22px;border-top:0;border-left:1px solid var(--line)}
+.diagram-card .node-detail>strong {display:block;font-size:19px;color:var(--accent);margin:0 0 6px}
+.diagram-card .node-detail>p {margin:0 0 14px;line-height:1.65}
+.diagram-card .diagram-hint {font-size:13px;font-weight:500;margin:8px 0;padding:0;border:0;background:transparent;color:var(--muted)}
+.diagram-card .diagram-buttons {margin:8px 0 0;gap:6px}
+.diagram-card .diagram-buttons button {font-size:13px;padding:6px 9px}
+.diagram-card .diagram-buttons button[aria-pressed=true] {background:var(--board);border-color:var(--board);color:#fff}
+.diagram-card .mermaid svg {width:100%;max-width:100%!important;height:auto}
+.diagram-card .node-detail .single-stage {width:100%;min-width:0;aspect-ratio:16/9;display:grid;place-items:center;background:#eeeae3;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.diagram-card .node-detail .single-stage :is(img,video) {display:block;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;border-radius:0;object-fit:contain;background:transparent}
+.diagram-card .node-detail .single-stage video {background:#20201e}
+.diagram-card .node-detail .single-stage img {cursor:zoom-in}
+.diagram-card .node-detail .evidence,.diagram-card .node-detail .node-photo {margin:0}
+.diagram-card .node-detail figcaption {margin:7px 0 0;font-size:13px;color:var(--muted);text-align:left;line-height:1.5}
+.diagram-card .node-detail figcaption strong {font-size:13px;display:inline}
+.diagram-card .node-detail .media-switch {display:flex;gap:8px;align-items:center;justify-content:center;margin:10px 0 0;font-size:13px}
+.diagram-card .node-detail .media-switch button {border:1px solid var(--line);border-radius:5px;background:var(--paper);padding:5px 10px;cursor:pointer;color:var(--ink);font:inherit}
+.diagram-card .node-detail .media-switch button:disabled {opacity:.35;cursor:default}
+.hero .skills > div {display:block;padding-block:12px}
+.hero .skills > div > span {display:block}
+@media(max-width:760px){.diagram-card .evidence-layout {grid-template-columns:minmax(0,1fr);gap:18px}.diagram-card .node-detail {padding:15px 0 0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<style id="portfolio-compact-v2">
+/* Dense, readable evidence cards. No forced 16:9 frame. */
+.diagram-card {margin-block:16px!important;padding:12px 0 14px!important;overflow:visible!important}
+.diagram-card > h4 {margin:0 0 10px;font-size:17px}
+.diagram-card .evidence-layout {grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:clamp(12px,2vw,24px);align-items:start}
+.diagram-card .evidence-left {min-width:0}
+.diagram-card .node-detail {padding:0 0 0 14px;min-width:0}
+.diagram-card .node-detail>strong {font-size:18px;margin-bottom:3px}
+.diagram-card .node-detail>p {margin:0 0 8px;line-height:1.5;max-width:none}
+.diagram-card .compact-diagram {display:block;width:100%;height:auto;max-width:410px;margin:0 auto;overflow:visible}
+.diagram-card[data-diagram="rokoko"] .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .compact-diagram {max-width:244px}
+.compact-diagram .edge {fill:none;stroke:var(--accent,#98502f);stroke-width:1.1;stroke-linejoin:miter;stroke-linecap:square}
+.compact-diagram .node {cursor:pointer;outline:none}
+.compact-diagram .node rect {fill:#eee9e1;stroke:#c0b7a8;stroke-width:1;rx:3}
+.compact-diagram .node text {fill:var(--ink,#20201e);font-family:inherit;font-size:12px;pointer-events:none}
+.compact-diagram .node:hover rect,.compact-diagram .node:focus-visible rect,.compact-diagram .node[aria-pressed="true"] rect {stroke:#98502f!important;stroke-width:2!important;fill:#f4e8dd}
+.diagram-card .diagram-hint {font-size:12px!important;line-height:1.4;margin:6px 0!important;padding:0!important;background:none!important;border:0!important}
+.diagram-card .diagram-buttons {margin:4px 0 0;gap:5px}
+.diagram-card.diagram-ready .diagram-buttons button:not([data-node="ALL"]) {display:none}
+.diagram-card .diagram-buttons button[data-node="ALL"] {font-size:13px;padding:5px 9px}
+.diagram-card .node-detail .single-stage {display:block;aspect-ratio:auto;min-height:0;width:100%;background:transparent;border:0;border-radius:5px;overflow:hidden}
+.diagram-card .node-detail .single-stage :is(img,video) {display:block;width:100%;height:auto;max-width:100%;max-height:520px;object-fit:contain;margin:0;border-radius:5px}
+.diagram-card .node-detail .single-stage video {background:transparent}
+.diagram-card .node-detail figcaption {margin:4px 0 0;font-size:12px;line-height:1.45}
+.diagram-card .node-detail .media-switch {margin-top:6px;font-size:12px}
+.section {padding-block:28px 36px!important}
+.section h3 {margin:22px 0 6px!important;line-height:1.3}
+main > .section > p {max-width:none;margin-bottom:7px;line-height:1.55}
+#review,#rokoko {margin-top:18px!important}
+.section .muted {margin-top:3px}
+.section .evidence {margin-block:12px 16px}
+.section .contribution,.section .credits {margin-block:12px;padding-block:10px}
+@media(max-width:760px){.diagram-card .evidence-layout {grid-template-columns:minmax(0,1fr);gap:12px}.diagram-card .node-detail {padding:10px 0 0;border-left:0;border-top:1px solid var(--line)}.diagram-card .compact-diagram {max-width:min(100%,410px)}.diagram-card[data-diagram="rokoko"] .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .compact-diagram {max-width:244px}.section {padding-block:24px 28px!important}}
+</style>
+<style id="portfolio-evidence-v3">
+.diagram-card .evidence-layout{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(14px,2vw,26px)}
+.diagram-card .evidence-left{align-self:center}
+.diagram-card .compact-diagram{max-width:520px;width:100%;height:auto}
+.diagram-card[data-diagram="rokoko"] .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .compact-diagram{max-width:284px}
+.compact-diagram .node[aria-pressed="true"] rect,.compact-diagram .node:focus-visible rect{stroke:#ff6a00!important;stroke-width:2.5!important;fill:#fff0e5!important}
+.diagram-card .node-detail{align-self:start;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:0}
+.diagram-card .node-detail>strong{min-height:1.5em;margin:0 0 4px}
+.diagram-card .node-detail>p{height:3em;line-height:1.5;margin:0 0 8px;overflow:auto}
+.diagram-card .node-detail .single-stage{display:grid;place-items:center;width:100%;height:clamp(210px,26vw,365px);aspect-ratio:auto;background:transparent;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.diagram-card .node-detail .single-stage :is(img,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:0;background:transparent;border:0;border-radius:0}
+.diagram-card .node-detail .single-stage video{background:#20201e}
+.diagram-card .node-detail .media-slot{min-width:0}
+.diagram-card .node-detail .media-slot figure{margin:0}
+.diagram-card .node-detail .media-slot figcaption{height:2.9em;overflow:auto;margin:5px 0 0;line-height:1.45;text-align:left}
+.diagram-card .node-detail .media-switch{height:32px;margin:4px 0 0;justify-content:center}
+.diagram-card .node-detail .media-switch[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.diagram-card .no-evidence{font-size:13px;color:var(--muted);text-align:center;padding:16px;max-width:100%}
+@media(max-width:760px){.diagram-card .evidence-layout{grid-template-columns:minmax(0,1fr);gap:12px}.diagram-card .compact-diagram{max-width:520px}.diagram-card[data-diagram="rokoko"] .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .compact-diagram{max-width:284px}.diagram-card .node-detail>p{height:4.5em}.diagram-card .node-detail .single-stage{height:auto;aspect-ratio:16/9}.diagram-card .node-detail .single-stage :is(img,video){min-height:0}}
+</style>
+<style id="portfolio-evidence-v4">
+/* The large default stage uses its available width; its height does not change with media. */
+.diagram-card .evidence-layout{container-type:inline-size;--stage-height:clamp(300px,32vw,550px);display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,2vw,28px);align-items:start}
+@supports(height:1cqw){.diagram-card .evidence-layout{--stage-height:clamp(250px,32cqw,550px)}}
+.diagram-card .evidence-left{align-self:start;display:flex;flex-direction:column;min-width:0;padding-top:0}
+.diagram-card .evidence-left .compact-diagram,.diagram-card[data-diagram] .evidence-left .compact-diagram{display:block;width:100%;height:var(--stage-height);max-width:none;max-height:none;margin:0 auto;overflow:visible}
+.diagram-card .compact-diagram .node text{font-size:13px}
+.diagram-card .node-detail{display:grid;align-self:start;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:0;padding-left:clamp(12px,1.4vw,22px)}
+.diagram-card .node-detail>strong{font-size:20px;line-height:1.4;min-height:1.4em;margin:0 0 4px}
+.diagram-card .node-detail>p{height:3em;line-height:1.5;margin:0 0 8px;overflow:auto}
+.diagram-card .node-detail .single-stage{display:grid;place-items:center;width:100%;height:var(--stage-height);aspect-ratio:auto;background:transparent;border:1px solid var(--line);border-radius:5px;overflow:hidden;min-width:0;min-height:0}
+.diagram-card .node-detail .single-stage :is(img,video),.diagram-card .node-detail .single-stage .node-photo img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;margin:0;border:0;border-radius:0;background:transparent}
+.diagram-card .node-detail .single-stage video{background:#20201e}
+.diagram-card .node-detail .single-stage img{cursor:zoom-in}
+.diagram-card .node-detail .media-slot{min-width:0}
+.diagram-card .node-detail .media-slot figure{margin:0;min-width:0}
+.diagram-card .node-detail .media-slot figcaption{height:2.9em;line-height:1.45;margin:5px 0 0;overflow:auto;text-align:left}
+.diagram-card .node-detail .media-switch{height:32px;margin:4px 0 0;justify-content:center}
+.diagram-card .node-detail .media-switch[aria-hidden=true]{visibility:hidden;pointer-events:none}
+.diagram-card .no-evidence{text-align:center;padding:20px;font-size:14px;color:var(--muted)}
+.compact-diagram .node[aria-pressed=true] rect,.compact-diagram .node:focus-visible rect{stroke:#ff6a00!important;stroke-width:2.5!important;fill:#fff0e5!important}
+@media(max-width:760px){.diagram-card .evidence-layout{grid-template-columns:minmax(0,1fr);gap:14px;--stage-height:auto}.diagram-card[data-diagram] .evidence-left .compact-diagram{height:auto;width:100%;max-width:480px}.diagram-card[data-diagram="rokoko"] .evidence-left .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .evidence-left .compact-diagram{max-width:320px}.diagram-card .node-detail{padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}.diagram-card .node-detail>p{height:auto;min-height:0;overflow:visible}.diagram-card .node-detail .single-stage{height:auto;aspect-ratio:16/9}.diagram-card .node-detail .media-slot figcaption{height:auto;min-height:2.9em;overflow:visible}}
+</style>
+
+
+<style id="portfolio-evidence-v7">
+/* A single responsive grid. Media selection never changes the columns or height. */
+.site-header,.layout,.site-footer{max-width:1760px;width:100%;padding-inline:clamp(20px,2.2vw,36px)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 156px;column-gap:26px;align-items:start}
+.layout>main{grid-column:1;grid-row:1;display:block;width:100%;max-width:none;min-width:0;margin:0}
+.page-index{display:block!important;grid-column:2;grid-row:1;position:sticky;top:24px;align-self:start;margin-top:32px;padding:12px 10px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:calc(100vh - 48px)}
+.page-index .index-title{display:block;margin:0 8px 8px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:0}
+.page-index .index-links{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px;width:auto}
+.page-index .index-links a{display:block;padding:7px 8px;color:var(--muted);font-size:13px;line-height:1.4;border-radius:4px;white-space:nowrap;text-decoration:none;box-shadow:none}
+.page-index .index-links a[data-index-level="child"]{padding-left:18px;font-size:12px}
+.page-index .index-links a.active,.page-index .index-links a:hover{background:#f0e7dc;color:var(--ink)}
+.page-index .index-links a.active{box-shadow:inset 2px 0 #ff6a00;font-weight:650}
+.hero .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.hero .skills>div{display:block;padding:12px 0;border-top:1px solid var(--line);border-bottom:0}
+.hero .skills>div>span{display:block;line-height:1.55}
+.diagram-card .evidence-layout{container-type:inline-size;--stage-height:clamp(260px,32vw,540px);display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr);gap:18px;align-items:start}
+@supports(height:1cqw){.diagram-card .evidence-layout{--stage-height:clamp(240px,39cqw,540px)}}
+.diagram-card .evidence-left{align-self:start;display:flex;flex-direction:column;justify-content:center;min-width:0;height:calc(var(--stage-height) + 8.6rem)}
+.diagram-card[data-diagram] .evidence-left .compact-diagram{display:block;width:100%;height:var(--stage-height);max-width:none;max-height:none;flex:none;margin:0 auto;overflow:visible}
+.diagram-card .node-detail{align-self:start;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:30px 54px auto 32px;gap:0;min-width:0;padding:0 0 0 16px;border-left:1px solid var(--line);border-top:0}
+.diagram-card .node-detail>strong{display:block;height:1.5em;min-height:0;line-height:1.4;margin:0;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diagram-card .node-detail>p{height:100%;min-height:0;line-height:1.5;margin:0;overflow:auto;padding:3px 0 5px}
+.diagram-card .node-detail .media-slot{width:100%;height:calc(var(--stage-height) + 2.9em + 5px);min-height:0;min-width:0}
+.diagram-card .node-detail .media-slot figure{width:100%;margin:0;min-width:0}
+.diagram-card .node-detail .single-stage,.diagram-card .node-detail .single-stage:has(.no-evidence){display:grid;place-items:center;width:100%;height:var(--stage-height);max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;background:transparent;overflow:hidden;min-width:0;min-height:0}
+.diagram-card .node-detail .single-stage :is(img,video),.diagram-card .node-detail .single-stage .node-photo img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;margin:0;border:0;border-radius:4px;background:transparent}
+/* Explicit 100% box for video keeps native controls accessible, no crop. */
+.diagram-card .node-detail .single-stage video{width:100%;height:100%;background:transparent}
+.diagram-card .node-detail .media-slot figcaption{width:100%;height:2.9em;line-height:1.45;margin:5px 0 0;overflow:auto;text-align:left}
+.diagram-card .node-detail .media-switch{height:32px;margin:0;justify-content:center;align-items:center}
+.diagram-card .node-detail .media-switch[aria-hidden=true]{visibility:hidden;pointer-events:none}
+@media(max-width:1100px){.layout{display:block}.page-index{position:static;margin:16px 0 0;max-height:none;padding:8px}.page-index .index-title{display:none}.page-index .index-links{flex-direction:row;flex-wrap:wrap}.page-index .index-links a[data-index-level="child"]{padding-left:8px;font-size:13px}}
+@media(max-width:760px){.layout{padding-inline:18px}.hero .skills{grid-template-columns:1fr;gap:0}.hero .skills>div{padding:9px 0}.diagram-card .evidence-layout{grid-template-columns:minmax(0,1fr);gap:12px;--stage-height:clamp(210px,63cqw,450px)}.diagram-card .evidence-left{height:auto;justify-content:start}.diagram-card[data-diagram] .evidence-left .compact-diagram{width:100%;height:auto;max-width:440px}.diagram-card[data-diagram="rokoko"] .evidence-left .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .evidence-left .compact-diagram{max-width:290px}.diagram-card .node-detail{padding:10px 0 0;border-top:1px solid var(--line);border-left:0;grid-template-rows:30px 72px auto 32px}}
+</style>
+<style id="portfolio-evidence-v8">
+/* Type hierarchy only: keep the v7 evidence grid and stage dimensions. */
+body{font-size:18px;line-height:1.65}
+.hero .roles{font-size:clamp(21px,2.2vw,27px);line-height:1.4}
+.hero p,.section .lead{font-size:18px;line-height:1.65}
+.hero .skills strong{font-size:18px;line-height:1.4}
+.hero .skills > div > span{font-size:16px;line-height:1.55}
+.section h3{font-size:clamp(22px,2.2vw,26px);line-height:1.4}
+.diagram-card > h4,.contribution h4{font-size:20px;line-height:1.4}
+.contribution dd,.credits p,.reference-section .reference-intro,.reference-note,.reference-card a,.section .muted{font-size:16px;line-height:1.6}
+.tag,.number,.eyebrow,.kicker{font-size:14px;line-height:1.5}
+.site-header,.site-footer{font-size:15px}
+.page-index .index-title{font-size:14px;font-weight:700;line-height:1.4}
+.page-index .index-links a{font-size:15px;line-height:1.45;padding-block:8px}
+.page-index .index-links a[data-index-level="child"]{font-size:14px}
+.diagram-card .compact-diagram .node text{font-size:14px}
+.diagram-card .diagram-hint{font-size:15px!important;line-height:1.45;font-weight:500}
+.diagram-card .diagram-buttons button[data-node="ALL"],.diagram-card .media-switch,.diagram-card .media-switch button{font-size:15px;line-height:1.4}
+.diagram-card .node-detail{grid-template-rows:34px 64px auto 34px;font-size:17px}
+.diagram-card .node-detail>strong{font-size:22px;line-height:1.4;white-space:normal;height:auto}
+.diagram-card .node-detail>p{font-size:17px;line-height:1.5}
+.diagram-card .node-detail .media-slot{height:calc(var(--stage-height) + 51px)}
+.diagram-card .node-detail .media-slot figcaption{font-size:15px;height:46px;line-height:1.45;font-weight:500}
+.diagram-card .node-detail .media-slot figcaption strong{font-size:15px;font-weight:650}
+.diagram-card .node-detail .media-switch{height:34px}
+.diagram-card .evidence-left{height:calc(var(--stage-height) + 183px)}
+.diagram-card .no-evidence{font-size:16px}
+.evidence figcaption,.reference-card figcaption,.reference-card figcaption strong{font-size:16px;line-height:1.5}
+@media(max-width:1100px){.page-index .index-links a[data-index-level="child"]{font-size:14px}}
+@media(max-width:760px){body{font-size:17px}.diagram-card .evidence-left{height:auto}.diagram-card .node-detail{grid-template-rows:34px 88px auto 34px}.diagram-card .node-detail>strong{font-size:20px}.diagram-card .node-detail>p{font-size:16px}.diagram-card .node-detail .media-slot{height:calc(var(--stage-height) + 67px)}.diagram-card .node-detail .media-slot figcaption{height:62px}.diagram-card .diagram-hint{font-size:14px!important}}
+</style>
+<style id="portfolio-evidence-v9">
+/* Keep the v7 fixed stage. Give the interaction a visible entry point. */
+body{font-size:18px;line-height:1.65}
+.site-header,.site-footer{font-size:16px}
+.page-index .index-title{font-size:16px;font-weight:750}
+.page-index .index-links a,.page-index .index-links a[data-index-level="child"]{font-size:15px;line-height:1.45}
+.tag,.number,.eyebrow,.kicker{font-size:15px}
+.credits summary,.credits p,.contribution dd,.reference-note,.reference-card a,.section .muted{font-size:17px;line-height:1.6}
+.diagram-card>h4{font-size:22px;line-height:1.4;margin-bottom:16px}
+.diagram-card .evidence-left{justify-content:flex-start;height:calc(var(--stage-height) + 190px)}
+.diagram-card .diagram-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 14px}
+.diagram-card .diagram-tools .diagram-hint{font-size:17px!important;font-weight:650!important;line-height:1.45!important;margin:0!important;padding:0!important;color:var(--ink);border:0!important;background:transparent!important;flex:1 1 155px}
+.diagram-card .diagram-tools .diagram-buttons{margin:0;gap:7px;flex-wrap:wrap}
+.diagram-card .diagram-tools .diagram-buttons button{font-size:16px;line-height:1.4;min-height:42px;padding:8px 12px}
+.diagram-card .diagram-tools .diagram-buttons button[data-node="ALL"]{font-size:16px;font-weight:700;min-height:44px;padding:9px 14px;border:1px solid #98502f;color:#713b25;background:#f4e8dd;border-radius:6px}
+.diagram-card .diagram-tools .diagram-buttons button[data-node="ALL"][aria-pressed="true"]{background:var(--board);color:#fff;border-color:var(--board)}
+.diagram-card[data-diagram] .evidence-left .compact-diagram{height:var(--stage-height);width:100%;max-width:none;margin:0 auto;overflow:visible}
+.diagram-card .compact-diagram g.node text{font-size:17px;font-weight:550;fill:var(--ink);pointer-events:none}
+.diagram-card .compact-diagram g.node rect{stroke-width:1.2}
+.diagram-card .compact-diagram g.node[aria-pressed="true"]>rect,.diagram-card .compact-diagram g.node:focus-visible>rect{stroke:#ff6a00!important;stroke-width:2.8!important;fill:#fff0e5!important}
+.diagram-card .compact-diagram g.node:hover>rect{stroke:#98502f;stroke-width:2}
+.diagram-card .node-detail{grid-template-rows:36px 66px auto 44px;font-size:18px}
+.diagram-card .node-detail>strong{font-size:23px;line-height:1.4;overflow:visible}
+.diagram-card .node-detail>p{font-size:18px;line-height:1.5}
+.diagram-card .node-detail .media-slot{height:calc(var(--stage-height) + 54px)}
+.diagram-card .node-detail .media-slot figcaption,.diagram-card .node-detail .media-slot figcaption strong{font-size:16px;line-height:1.45;font-weight:500}
+.diagram-card .node-detail .media-slot figcaption{height:49px}
+.diagram-card .node-detail .media-switch{height:44px;font-size:16px;gap:12px}
+.diagram-card .node-detail .media-switch button{font-size:16px;min-height:40px;padding:6px 13px}
+.diagram-card .no-evidence{font-size:17px;line-height:1.5}
+.evidence figcaption,.reference-card figcaption,.reference-card figcaption strong{font-size:17px;line-height:1.5}
+.lightbox button{font-size:16px;min-height:42px}
+@media(max-width:900px){.diagram-card .evidence-layout{grid-template-columns:minmax(0,1fr);gap:14px;--stage-height:clamp(240px,63cqw,460px)}.diagram-card .evidence-left{height:auto}.diagram-card[data-diagram] .evidence-left .compact-diagram{height:auto;max-width:480px}.diagram-card[data-diagram="rokoko"] .evidence-left .compact-diagram,.diagram-card[data-diagram="vp-shoot"] .evidence-left .compact-diagram{max-width:330px}.diagram-card .node-detail{padding:12px 0 0;border-top:1px solid var(--line);border-left:0;grid-template-rows:36px 88px auto 44px}.diagram-card .node-detail>strong{font-size:21px}.diagram-card .node-detail>p{font-size:17px}.diagram-card .node-detail .media-slot{height:calc(var(--stage-height) + 74px)}.diagram-card .node-detail .media-slot figcaption{height:69px}.diagram-card .diagram-tools .diagram-hint{font-size:16px!important}}
+</style>
+<style id="portfolio-autoflow-v10">
+.diagram-card .auto-flow-controls{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-height:44px;flex-wrap:wrap}
+.diagram-card .auto-flow-controls button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fffdfa;color:var(--ink);cursor:pointer}
+.diagram-card .auto-flow-controls button:hover{border-color:#98502f}
+.diagram-card .auto-flow-controls .auto-flow-status{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:7ch}
+.diagram-card .evidence-left{height:calc(var(--stage-height) + 246px)}
+@media(max-width:900px){.diagram-card .evidence-left{height:auto}}
+</style>
+<style id="portfolio-navigation-v11">
+.hero .skills{align-items:start}
+.hero .skills>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(3em,auto) auto;gap:6px}
+.hero .skills .profile-preview{grid-area:auto;width:100%;max-width:none;margin:6px 0 0;min-width:0}
+.hero .skills .profile-preview video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#20201e;border:0;border-radius:6px}
+.keyboard-section-guide{border-top:1px solid var(--line);margin:12px 4px 0;padding:12px 0 2px;color:var(--ink);font-size:15px;line-height:1.5}
+.keyboard-section-guide>strong{display:block;margin-bottom:7px;font-size:15px;font-weight:700}
+.keyboard-section-guide>span{display:flex;align-items:center;gap:7px;white-space:nowrap;margin:5px 0}
+.keyboard-section-guide kbd{font:inherit;font-size:17px;font-weight:700;display:inline-grid;place-items:center;min-width:26px;height:28px;border:1px solid #a69c8f;border-radius:4px;background:#fffdfa;color:var(--ink)}
+@media(max-width:1100px){.keyboard-section-guide{display:none}}
+@media(max-width:760px){.hero .skills>div{grid-template-rows:auto auto auto}.hero .skills .profile-preview{max-width:none;margin-bottom:8px}}
+</style>
+<style id="portfolio-readability-spacing">
+body{line-height:1.75}
+.hero>p,main>.section>p{margin-bottom:16px;line-height:1.75}
+.section{padding-block:44px 54px}
+.section h2{margin-bottom:18px}
+.section h3{margin:48px 0 16px!important}
+.contribution{margin:28px 0;padding-block:24px}
+.contribution+h3{margin-top:56px!important}
+.diagram-card{margin-block:28px;padding:24px}
+.diagram-card>h4{margin-bottom:18px}
+.diagram-card .diagram-tools{margin-bottom:18px}
+.diagram-card .node-detail>p{line-height:1.65;margin-bottom:14px}
+.evidence{margin-block:22px 30px}
+@media(max-width:760px){
+ body{line-height:1.7}
+ .hero>p,main>.section>p{margin-bottom:14px;line-height:1.7}
+ .section{padding-block:34px 40px!important}
+ .section h2{margin-bottom:15px}
+ .section h3{margin:36px 0 12px!important}
+ .contribution{margin:22px 0;padding-block:20px}
+ .contribution+h3{margin-top:44px!important}
+ .diagram-card{margin-block:24px;padding:18px}
+ .diagram-card>h4{margin-bottom:15px}
+ .diagram-card .diagram-tools{margin-bottom:14px}
+ .diagram-card .node-detail>p{line-height:1.6;margin-bottom:12px}
+ .evidence{margin-block:18px 24px}
+}
+</style>
+<style id="portfolio-project-structure-v12">
+body{font-family:SUIT,"Noto Sans KR","Malgun Gothic",Arial,sans-serif}
+.compact-diagram,.compact-diagram text{font-family:SUIT,"Noto Sans KR",sans-serif!important}
+.page-index .index-links{gap:5px}
+.page-index .index-primary{font-weight:650}
+.page-index .index-group{padding:7px 0;border-block:1px solid var(--line)}
+.page-index .index-group+.index-group{border-top:0}
+.page-index .index-project{padding-block:8px}
+.page-index .index-project span{display:block;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.2}
+.page-index .index-project strong{display:block;margin-top:3px;color:var(--ink);font-size:15px;line-height:1.35}
+.page-index .index-children{display:grid;gap:1px;margin-top:2px}
+.page-index .index-links .index-child{padding:6px 8px 6px 20px;color:var(--muted);font-size:14px;white-space:normal}
+.page-index .index-group:has(.index-child.active) .index-project{background:#f6eee5;color:var(--ink)}
+.project-chapter{padding-top:60px;border-top:3px solid var(--ink)}
+.project-chapter+.project-chapter{margin-top:58px}
+.project-intro{padding-bottom:34px}
+.project-intro .number{margin-bottom:6px}
+.project-intro h2{font-size:clamp(35px,4.4vw,50px);margin-top:0}
+.project-intro .lead{max-width:920px}
+.project-intro .contribution{margin-bottom:0}
+.portfolio-positioning{max-width:34ch}
+.portfolio-summary{max-width:72ch;color:var(--muted)}
+.project-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 16px}
+.project-summary>div{padding:16px;border:1px solid var(--line);border-radius:7px;background:#fffdfa}
+.project-summary dt{margin:0 0 8px;color:var(--accent);font-size:14px;font-weight:750;letter-spacing:.04em}
+.project-summary dd{margin:0;color:var(--ink);font-size:16px;line-height:1.65}
+.verification-scope{max-width:86ch;margin:0;padding:14px 16px;border-left:3px solid var(--accent);background:#efece6;color:var(--muted);font-size:15px;line-height:1.65}
+.verification-scope strong{display:block;margin-bottom:3px;color:var(--ink)}
+.project-detail-divider{display:flex;align-items:center;gap:16px;margin:42px 0 10px;color:var(--accent);font-size:20px;font-weight:750;letter-spacing:-.02em}
+.project-detail-divider::after{content:"";flex:1;height:2px;background:#cda58f}
+.diagram-card>h4{padding-left:12px;border-left:3px solid var(--accent);font-size:clamp(24px,2.2vw,28px);font-weight:750}
+.diagram-card .diagram-tools .diagram-buttons button[data-node="ALL"],.diagram-card .diagram-tools .diagram-buttons button[data-node="ALL"][aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.diagram-card .diagram-tools .diagram-buttons button[data-node="ALL"]:hover{background:#7d4028;border-color:#7d4028}
+@media(max-width:1100px){
+ .page-index{position:static;margin:16px 0 0;padding:8px;max-height:none;overflow-x:auto;overscroll-behavior-inline:contain}
+ .page-index .index-links{display:flex;flex-direction:row;flex-wrap:nowrap;width:max-content;gap:4px}
+ .page-index .index-primary,.page-index .index-project{display:block;white-space:nowrap}
+ .page-index .index-group{display:contents}
+ .page-index .index-project span,.page-index .index-children,.page-index .index-child{display:none}
+ .keyboard-section-guide{display:none}
+ .project-summary{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .project-chapter{padding-top:42px}
+ .project-chapter+.project-chapter{margin-top:40px}
+ .project-intro{padding-bottom:26px}
+}
+</style>
+<style id="portfolio-typography-v13">
+/* Improve readability without changing content or media dimensions. */
+body{font-size:19px;line-height:1.75}
+.hero p,.section .lead{font-size:20px;line-height:1.65}
+.hero .skills>div>span{font-size:17px;line-height:1.6}
+.section h3{font-size:clamp(24px,2.4vw,28px);line-height:1.4}
+.project-summary dt{font-size:16px;font-weight:750;letter-spacing:0}
+.project-summary dd{font-size:18px;line-height:1.65}
+.verification-scope{font-size:17px;line-height:1.65}
+.diagram-card .node-detail{font-size:19px;grid-template-rows:44px 104px auto 44px}
+.diagram-card .node-detail>strong{font-size:23px;line-height:1.4;min-width:0;height:auto}
+.diagram-card .node-detail>p{font-size:19px;line-height:1.55;box-sizing:border-box;margin:0;padding:3px 0 5px;overflow:auto}
+.diagram-card .node-detail .media-slot{height:calc(var(--stage-height) + 65px)}
+.diagram-card .node-detail .media-slot figcaption,.diagram-card .node-detail .media-slot figcaption strong{font-size:17px;line-height:1.45}
+.diagram-card .node-detail .media-slot figcaption{height:60px}
+.diagram-card:not([data-diagram="control"]) .compact-diagram g.node text{font-size:18px}
+.diagram-card .evidence-left{height:calc(var(--stage-height) + 246px)}
+.page-index .index-project strong{white-space:normal;overflow-wrap:normal}
+@media(max-width:1100px){.page-index .index-project strong{white-space:nowrap}}
+@media(max-width:900px){
+ .diagram-card .evidence-left{height:auto}
+ .diagram-card .node-detail{grid-template-rows:minmax(36px,auto) minmax(100px,auto) auto 44px}
+ .diagram-card .node-detail>strong{font-size:22px}
+ .diagram-card .node-detail>p{height:auto;overflow:visible}
+ .diagram-card .node-detail .media-slot{height:auto;min-height:calc(var(--stage-height) + 65px)}
+ .diagram-card .node-detail .media-slot figcaption{height:auto;min-height:60px;overflow:visible}
+}
+@media(max-width:760px){
+ body{font-size:18px;line-height:1.7}
+ .hero p,.section .lead{font-size:19px}
+ .project-summary dd{font-size:18px}
+ .diagram-card .node-detail>p{font-size:18px}
+}
+</style>
+<!-- portfolio comparison draft: generated by create_portfolio_tests.py -->
+
+<style id="portfolio-test-review">
+.review-feature{margin:16px 0 30px;padding:clamp(16px,2.5vw,28px);border:1px solid var(--line);border-radius:10px;background:#fffdfa;min-width:0}
+.review-feature p{margin:0 0 14px;line-height:1.65}
+.review-feature h4{font-size:clamp(20px,2.2vw,24px);margin:22px 0 10px;line-height:1.4;color:var(--ink)}
+.review-feature .review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.review-feature .review-cell{border:1px solid var(--line);border-radius:7px;padding:14px;min-width:0}
+.review-feature .review-cell strong{display:block;margin-bottom:6px;color:var(--accent);font-size:17px}
+.review-feature .review-cell p{margin:0;font-size:17px}
+.review-feature .review-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px;list-style:none;padding:0;counter-reset:review}
+.review-feature .review-flow li{counter-increment:review;min-width:0;border-top:3px solid var(--accent);padding:10px 8px;background:#f4f0eb;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.review-feature .review-flow li::before{content:counter(review,decimal-leading-zero);display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:3px}
+.review-feature .review-flow strong{display:block;margin-bottom:4px}
+.review-feature figure{margin:12px 0 0;min-width:0}
+.review-feature figure img,.review-feature figure video{display:block;width:100%;height:auto;max-width:100%;border:1px solid var(--line);border-radius:6px;object-fit:contain;background:#f0ede8}
+.review-feature figure video{aspect-ratio:1200/306;background:#20201e}
+.review-feature figure figcaption{font-size:16px;line-height:1.5;margin:6px 0 0;color:var(--muted)}
+.review-feature .review-case{padding:16px;margin:16px 0;background:#f0e7dc;border-left:3px solid var(--accent)}
+.review-feature .review-case strong{display:block;font-size:18px;margin-bottom:8px}
+.review-feature .review-equation{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:clamp(20px,3vw,30px);font-weight:750;font-variant-numeric:tabular-nums;margin:10px 0}
+.review-feature .review-equation span{color:var(--accent)}
+.review-feature .review-note{font-size:15px;color:var(--muted);margin:0}
+.review-feature .review-evidence{align-items:start}
+.review-feature .review-evidence img{max-height:340px;object-fit:contain}
+@media(max-width:760px){.review-feature .review-grid{grid-template-columns:1fr}.review-feature .review-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.review-feature .review-flow{grid-template-columns:1fr}}
+</style>
+
+</head>
+<body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
+<div class="layout"><nav aria-label="포트폴리오 목차" class="page-index"><span class="index-title">목차</span><div class="index-links"><a aria-current="location" class="index-primary active" href="#profile">프로필</a><div class="index-group"><a class="index-project" href="#vpsync"><span>PROJECT 01</span><strong>촬영 제어 시스템</strong></a><div class="index-children"><a class="index-child" href="#review" data-index-level="child">ReviewPad</a><a class="index-child" href="#control" data-index-level="child">촬영 제어</a><a class="index-child" href="#rokoko" data-index-level="child">모션캡처</a></div></div><div class="index-group"><a class="index-project" href="#vp-shoot"><span>PROJECT 02</span><strong>카메라 트래킹</strong></a><div class="index-children"><a class="index-child" href="#vp-tracking" data-index-level="child">트래킹 연동</a><a class="index-child" href="#vp-environment" data-index-level="child">촬영 환경</a></div></div><a class="index-primary" href="#contact">연락처</a></div><div class="keyboard-section-guide" aria-label="키보드 방향키로 섹션 이동"><strong>키보드 이동</strong><span><kbd>↑</kbd> 이전 섹션</span><span><kbd>↓</kbd> 다음 섹션</span></div></nav>
+<main><section class="hero" id="profile"><h1>백준하</h1><p class="roles portfolio-positioning">Unreal Engine 기반 실시간 콘텐츠 제작</p><p class="portfolio-summary">Blueprint 기반 촬영 제어 시스템 구현, 실물 카메라 트래킹 연동, 모션캡처 데이터 적용.</p><div class="skills" id="skills"><div><strong>촬영 제어 시스템</strong><span>Blueprint · UMG · Sequencer · Remote Control</span><figure class="evidence profile-preview" id="profile-preview-demo-timeline"><video aria-label="PC의 촬영 제어 화면과 iPad Remote Control Web App 비교" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_PC_iPad_full_web.png" width="1400" height="459"><source src="../media/VPSync_PC_iPad_full_web.webm" type="video/webm"><source src="../media/VPSync_PC_iPad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></p></noscript></figure></div><div><strong>실시간 카메라 트래킹</strong><span>Live Link · VIVE Mars CamTrack · nDisplay · Switchboard</span><figure class="evidence profile-preview" id="profile-preview-demo-tracking"><video aria-label="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-preview loop muted playsinline controls preload="none" poster="../media/ViveMars_sync_clean_web.png" width="1280" height="354"><source src="../media/ViveMars_sync_clean_web.webm" type="video/webm"><source src="../media/ViveMars_sync_clean_web.mp4" type="video/mp4"><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></video><noscript><p><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></p></noscript></figure></div><div><strong>캐릭터 모션 적용</strong><span>Rokoko · FBX · IK Retargeter</span><figure class="evidence profile-preview" id="profile-preview-demo-mocap"><video aria-label="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-preview loop muted playsinline controls preload="none" poster="../media/Rokoko_sync_full_web.png" width="1440" height="381"><source src="../media/Rokoko_sync_full_web.webm" type="video/webm"><source src="../media/Rokoko_sync_full_web.mp4" type="video/mp4"><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></p></noscript></figure></div></div>
+</section>
+<section class="section project-chapter" id="vpsync"><div class="project-intro"><p class="number">PROJECT 01</p><h2>실시간 촬영 제어 시스템</h2><p class="lead">PC·iPad 기반 샷 재생, 카메라·조명 제어 및 촬영 검토 기록 관리 시스템.</p><div class="tags"><span class="tag">개인 프로젝트</span><span class="tag">UE 5.7</span><span class="tag">Blueprint</span><span class="tag">UMG</span><span class="tag">Sequencer</span></div>
+<dl class="project-summary" aria-label="실시간 촬영 제어 시스템 프로젝트 요약"><div class="summary-goal"><dt>구현 목표</dt><dd>촬영 장면을 제어하고 검토 시점을 다시 불러올 수 있는 환경 구성.</dd></div><div class="summary-work"><dt>직접 구현</dt><dd>Master Sequence 기반 샷 버튼 자동 생성, PC·iPad 제어 UI, 샷·프레임·필기 데이터 저장 및 복원.</dd></div><div class="summary-verification"><dt>검증 내용</dt><dd>샷 추가·삭제 후 PIE 재실행 시 버튼 갱신 및 구간 재생 확인. 저장된 샷·프레임·필기 복원 확인.</dd></div></dl>
+<p class="verification-scope"><strong>검증 환경</strong> Unreal Engine 5.7 · PIE · PC/iPad 연동</p></div>
+<div class="project-detail-divider"><span>구현 상세</span></div>
+<h3 id="review">ReviewPad · 촬영 검토 기록 및 복원</h3><div class="review-feature"><p>촬영 장면의 수정 사항을 이미지와 필기로 남기고, 저장한 검토 시점으로 돌아가는 기능.</p><figure class="evidence" id="review-feature-video"><video aria-label="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_reviewpad_full_web.png" width="1200" height="306"><source src="../media/VPSync_reviewpad_full_web.webm" type="video/webm"><source src="../media/VPSync_reviewpad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></p></noscript><figcaption>Unreal · iPad ReviewPad 비교</figcaption></figure><div class="review-case"><strong>검증 기록 · Review ID 8 · 2026.11.15</strong><p>SEQ_SH020의 저장된 검토 위치 복원.</p><div class="review-equation" aria-label="샷 시작 프레임 870 더하기 상대 프레임 80은 마스터 프레임 950"><span>870</span> + <span>80</span> = <span>950</span></div><p class="review-note">샷 시작 프레임 + 상대 프레임 = Master Frame. 11월 실습 기록이며 최신 버전의 동일 사례 재검증은 별도 확인 필요.</p></div><h4>저장·복원 흐름</h4><ol class="review-flow" aria-label="ReviewPad 저장 및 복원 흐름">
+<li><strong>캡처·필기</strong>촬영 화면과 검토 내용 기록</li>
+<li><strong>데이터 구성</strong>샷 ID·상대 프레임·필기 데이터</li>
+<li><strong>저장</strong>HTTP API · 서버 · SQL/PNG</li>
+<li><strong>조회</strong>Review ID로 저장 기록 요청</li>
+<li><strong>프레임 계산</strong>샷 시작 프레임 + 상대 프레임</li>
+<li><strong>위치 복원</strong>Sequencer에서 검토 시점으로 이동</li>
+</ol><div class="review-grid">
+<div class="review-cell"><strong>검토 기록 저장·조회</strong><p>샷·상대 프레임·필기 데이터를 기록하고 ASP.NET Core API와 SQL을 통해 조회.</p></div>
+<div class="review-cell"><strong>PIE 객체 참조</strong><p>Editor와 PIE의 객체 인스턴스를 구분해 실행 중인 PIE Controller로 필기 입력 전달.</p></div>
+</div><h4>검토 기록 증빙</h4><div class="review-grid review-evidence">
+<figure><img src="../media/reviewpad-archive.png" alt="ReviewPad 검토 이미지와 필기 복원 화면" loading="lazy"><figcaption>ReviewPad 검토 이미지 및 필기 복원</figcaption></figure>
+<figure><img src="../media/notion-sql-record.png" alt="SQL에 저장된 검토 기록" loading="lazy"><figcaption>SQL 저장 기록 · ShotName / DrawingData / Frame</figcaption></figure>
+</div></div>
+<h3 id="control">Sequencer와 PC·iPad 제어</h3><p>PC UMG와 iPad Remote Control을 통한 샷 선택·재생 제어.</p>
+
+
+<p class="result-note"><strong>샷 목록 자동 구성</strong> Master Sequence의 Shot Section을 기준으로 샷 선택 버튼과 재생 구간 구성.</p>
+<section class="diagram-card" data-diagram="control"><h4>실시간 촬영 제어 시스템</h4><div class="evidence-layout"><div class="evidence-left"><template class="mermaid-source"><pre class="mermaid">flowchart TD
+ PC["PC · UMG"] --&gt; CTRL["BP_VPSessionController"]
+ IPAD["iPad · Remote Control"] --&gt; CTRL
+ CTRL --&gt; SEQ["Master Sequencer"]
+ CTRL --&gt; CAM["Camera · Light"]
+ SEQ --&gt; OUT["실시간 콘텐츠"]
+ CAM --&gt; OUT
+ CTRL --&gt; REVIEW["Review 캡처 · Shot/Frame"]
+ REVIEW --&gt; API["Review API · SQL"]</pre></template><div class="diagram-tools"><p class="diagram-hint">구조도에서 항목을 선택하세요.</p><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="true" data-node="ALL" type="button">시연 영상 보기</button><button aria-pressed="false" data-node="PC" type="button">PC 제어</button><button aria-pressed="false" data-node="IPAD" type="button">iPad 입력</button><button aria-pressed="false" data-node="CTRL" type="button">샷 제어 로직</button><button aria-pressed="false" data-node="SEQ" type="button">Sequencer</button><button aria-pressed="false" data-node="CAM" type="button">카메라·조명</button><button aria-pressed="false" data-node="OUT" type="button">콘텐츠</button><button aria-pressed="false" data-node="REVIEW" type="button">Review 기록</button><button aria-pressed="false" data-node="API" type="button">서버와 데이터베이스</button></div></div><svg class="compact-diagram" viewBox="0 0 390 340" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" aria-label="클릭 가능한 시스템 구조도"><defs><marker id="compact-arrow-control" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="#98502f"/></marker></defs><path class="edge" d="M96 54 V71 H135 V88" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M303 54 V71 H255 V88" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 136 V156 H65 V176" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 136 V176" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 156 H325 V176" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M65 232 V257 H91 V282" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 232 V257 H169 V282" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M325 232 V282" marker-end="url(#compact-arrow-control)"/><g class="node" data-evidence-id="PC" role="button" tabindex="0" aria-pressed="false" aria-label="PC 제어"><rect x="24.00" y="6.00" width="144.00" height="48.00"/><text x="96.00" y="35.00" text-anchor="middle">PC · UMG</text></g><g class="node" data-evidence-id="IPAD" role="button" tabindex="0" aria-pressed="false" aria-label="iPad 입력"><rect x="220.00" y="6.00" width="166.00" height="48.00"/><text x="303.00" y="25.00" text-anchor="middle">iPad</text><text x="303.00" y="45.00" text-anchor="middle">Remote Control</text></g><g class="node" data-evidence-id="CTRL" role="button" tabindex="0" aria-pressed="false" aria-label="샷 제어 로직"><rect x="56.00" y="88.00" width="278.00" height="48.00"/><text x="195.00" y="117.00" text-anchor="middle">BP_VPSessionController</text></g><g class="node" data-evidence-id="SEQ" role="button" tabindex="0" aria-pressed="false" aria-label="Sequencer"><rect x="3.00" y="176.00" width="124.00" height="56.00"/><text x="65.00" y="199.00" text-anchor="middle">Master</text><text x="65.00" y="219.00" text-anchor="middle">Sequencer</text></g><g class="node" data-evidence-id="CAM" role="button" tabindex="0" aria-pressed="false" aria-label="카메라·조명"><rect x="133.00" y="176.00" width="124.00" height="56.00"/><text x="195.00" y="199.00" text-anchor="middle">Camera</text><text x="195.00" y="219.00" text-anchor="middle">· Light</text></g><g class="node" data-evidence-id="REVIEW" role="button" tabindex="0" aria-pressed="false" aria-label="Review 기록"><rect x="263.00" y="176.00" width="124.00" height="56.00"/><text x="325.00" y="199.00" text-anchor="middle">Review 캡처</text><text x="325.00" y="219.00" text-anchor="middle">Shot / Frame</text></g><g class="node" data-evidence-id="OUT" role="button" tabindex="0" aria-pressed="false" aria-label="콘텐츠"><rect x="49.00" y="282.00" width="162.00" height="50.00"/><text x="130.00" y="312.00" text-anchor="middle">실시간 콘텐츠</text></g><g class="node" data-evidence-id="API" role="button" tabindex="0" aria-pressed="false" aria-label="서버와 데이터베이스"><rect x="263.00" y="282.00" width="124.00" height="50.00"/><text x="325.00" y="302.00" text-anchor="middle">Review API</text><text x="325.00" y="322.00" text-anchor="middle">· SQL</text></g></svg></div><div aria-live="polite" class="node-detail"></div></div></section>
+
+
+<h3 id="rokoko">Rokoko 모션캡처와 캐릭터 적용</h3><p>Rokoko로 녹화한 동작을 FBX로 내보내고 IK Retargeting을 통해 캐릭터에 적용.</p><section class="diagram-card" data-diagram="rokoko"><h4>모션캡처 제작 파이프라인</h4><div class="evidence-layout"><div class="evidence-left"><template class="mermaid-source"><pre class="mermaid">flowchart TD
+ SUIT["Rokoko Suit"] --&gt; CAP["동작 녹화"] --&gt; IK["IK Retarget"] --&gt; SHOT["샷에 캐릭터 동작 배치"]</pre></template><div class="diagram-tools"><p class="diagram-hint">구조도에서 항목을 선택하세요.</p><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="true" data-node="ALL" type="button">시연 영상 보기</button><button aria-pressed="false" data-node="SUIT" type="button">Rokoko Suit</button><button aria-pressed="false" data-node="CAP" type="button">동작 녹화</button><button aria-pressed="false" data-node="IK" type="button">캐릭터에 동작 옮기기</button><button aria-pressed="false" data-node="SHOT" type="button">샷에 캐릭터 동작 배치</button></div></div><svg class="compact-diagram" viewBox="0 0 300 350" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" aria-label="클릭 가능한 시스템 구조도"><defs><marker id="compact-arrow-rokoko" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="#98502f"/></marker></defs><path class="edge" d="M150 48.00 V106.00" marker-end="url(#compact-arrow-rokoko)"/><path class="edge" d="M150 146.00 V204.00" marker-end="url(#compact-arrow-rokoko)"/><path class="edge" d="M150 244.00 V302.00" marker-end="url(#compact-arrow-rokoko)"/><g class="node" data-evidence-id="SUIT" role="button" tabindex="0" aria-pressed="false" aria-label="Rokoko Suit"><rect x="12.00" y="8.00" width="276.00" height="40.00"/><text x="150.00" y="33.00" text-anchor="middle">Rokoko Suit</text></g><g class="node" data-evidence-id="CAP" role="button" tabindex="0" aria-pressed="false" aria-label="동작 녹화"><rect x="12.00" y="106.00" width="276.00" height="40.00"/><text x="150.00" y="131.00" text-anchor="middle">동작 녹화</text></g><g class="node" data-evidence-id="IK" role="button" tabindex="0" aria-pressed="false" aria-label="캐릭터에 동작 옮기기"><rect x="12.00" y="204.00" width="276.00" height="40.00"/><text x="150.00" y="229.00" text-anchor="middle">IK Retarget</text></g><g class="node" data-evidence-id="SHOT" role="button" tabindex="0" aria-pressed="false" aria-label="샷에 캐릭터 동작 배치"><rect x="12.00" y="302.00" width="276.00" height="40.00"/><text x="150.00" y="327.00" text-anchor="middle">샷에 캐릭터 동작 배치</text></g></svg></div><div aria-live="polite" class="node-detail"></div></div></section>
+
+<details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/dd77fee6-0ad2-41ce-b32c-09300c24c9f3" rel="noopener noreferrer" target="_blank">Soul: City · Epic Games (Fab)</a> — 환경 메시 및 소품</p><p><a href="https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016" rel="noopener noreferrer" target="_blank">Game Animation Sample · Epic Games (Fab)</a> — UEFN Mannequin 및 샘플 애니메이션</p><p>직접 제작 범위: 장면 구성, 샷 및 애니메이션 배치, Blueprint 제어 로직, PC·iPad 인터페이스와 ReviewPad 저장·복원 시스템.</p></details></section>
+
+<section class="section project-chapter" id="vp-shoot"><div class="project-intro"><p class="number">PROJECT 02</p><h2>Real-time Camera Tracking</h2><p class="lead">VIVE Mars CamTrack 기반 실물·가상 카메라 연동 및 nDisplay 출력 환경 구성.</p><div class="tags"><span class="tag">VIVE Mars CamTrack</span><span class="tag">Live Link</span><span class="tag">nDisplay</span><span class="tag">Switchboard</span></div>
+<dl class="project-summary" aria-label="Real-time Camera Tracking 프로젝트 요약"><div class="summary-goal"><dt>구현 목표</dt><dd>실물 카메라의 위치·회전을 CineCamera에 반영하고 카메라 시점에 맞는 배경 투영.</dd></div><div class="summary-work"><dt>직접 수행</dt><dd>Live Link 연결, 위치·회전 보정, ICVFX Camera 바인딩, nDisplay Viewport 구성.</dd></div><div class="summary-verification"><dt>검증 내용</dt><dd>실물 카메라 모니터와 Unreal Viewport를 비교해 트래킹 반응 및 배경 투영 상태 확인.</dd></div></dl>
+</div>
+<div class="project-detail-divider"><span>구현 상세</span></div>
+<h3 id="vp-tracking">실시간 트래킹 데이터 연동</h3><section class="diagram-card" data-diagram="vp-shoot"><h4>실시간 카메라 트래킹</h4><div class="evidence-layout"><div class="evidence-left"><template class="mermaid-source"><pre class="mermaid">flowchart TD
+ MARS["VIVE Mars CamTrack"] --&gt; LL["Live Link"] --&gt; OFFSET["Transform 보정"] --&gt; CC["Live Link Controller"] --&gt; CINE["CineCamera"] --&gt; ICVFX["ICVFX Camera"] --&gt; ND["nDisplay Viewport"]</pre></template><div class="diagram-tools"><p class="diagram-hint">구조도에서 항목을 선택하세요.</p><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="true" data-node="ALL" type="button">시연 영상 보기</button><button aria-pressed="false" data-node="MARS" type="button">실물 카메라 환경</button><button aria-pressed="false" data-node="LL" type="button">Live Link</button><button aria-pressed="false" data-node="OFFSET" type="button">좌표·회전 보정</button><button aria-pressed="false" data-node="CC" type="button">Live Link Controller</button><button aria-pressed="false" data-node="CINE" type="button">CineCamera</button><button aria-pressed="false" data-node="ICVFX" type="button">ICVFX 연결</button><button aria-pressed="false" data-node="ND" type="button">nDisplay</button></div></div><svg class="compact-diagram" viewBox="0 0 300 350" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" aria-label="클릭 가능한 시스템 구조도"><defs><marker id="compact-arrow-vp-shoot" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="#98502f"/></marker></defs><path class="edge" d="M150 44.00 V57.67" marker-end="url(#compact-arrow-vp-shoot)"/><path class="edge" d="M150 93.67 V107.33" marker-end="url(#compact-arrow-vp-shoot)"/><path class="edge" d="M150 143.33 V157.00" marker-end="url(#compact-arrow-vp-shoot)"/><path class="edge" d="M150 193.00 V206.67" marker-end="url(#compact-arrow-vp-shoot)"/><path class="edge" d="M150 242.67 V256.33" marker-end="url(#compact-arrow-vp-shoot)"/><path class="edge" d="M150 292.33 V306.00" marker-end="url(#compact-arrow-vp-shoot)"/><g class="node" data-evidence-id="MARS" role="button" tabindex="0" aria-pressed="false" aria-label="실물 카메라 환경"><rect x="12.00" y="8.00" width="276.00" height="36.00"/><text x="150.00" y="31.00" text-anchor="middle">VIVE Mars CamTrack</text></g><g class="node" data-evidence-id="LL" role="button" tabindex="0" aria-pressed="false" aria-label="Live Link"><rect x="12.00" y="57.67" width="276.00" height="36.00"/><text x="150.00" y="80.67" text-anchor="middle">Live Link</text></g><g class="node" data-evidence-id="OFFSET" role="button" tabindex="0" aria-pressed="false" aria-label="좌표·회전 보정"><rect x="12.00" y="107.33" width="276.00" height="36.00"/><text x="150.00" y="130.33" text-anchor="middle">Transform 보정</text></g><g class="node" data-evidence-id="CC" role="button" tabindex="0" aria-pressed="false" aria-label="Live Link Controller"><rect x="12.00" y="157.00" width="276.00" height="36.00"/><text x="150.00" y="180.00" text-anchor="middle">Live Link Controller</text></g><g class="node" data-evidence-id="CINE" role="button" tabindex="0" aria-pressed="false" aria-label="CineCamera"><rect x="12.00" y="206.67" width="276.00" height="36.00"/><text x="150.00" y="229.67" text-anchor="middle">CineCamera</text></g><g class="node" data-evidence-id="ICVFX" role="button" tabindex="0" aria-pressed="false" aria-label="ICVFX 연결"><rect x="12.00" y="256.33" width="276.00" height="36.00"/><text x="150.00" y="279.33" text-anchor="middle">ICVFX Camera</text></g><g class="node" data-evidence-id="ND" role="button" tabindex="0" aria-pressed="false" aria-label="nDisplay"><rect x="12.00" y="306.00" width="276.00" height="36.00"/><text x="150.00" y="329.00" text-anchor="middle">nDisplay Viewport</text></g></svg></div><div aria-live="polite" class="node-detail"></div></div></section>
+<h3 id="vp-environment">촬영 환경 구성</h3><p>실물·가상 카메라 Transform 보정, ICVFX Camera 바인딩 및 nDisplay Viewport 투영 확인.</p><details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/f18c343f-b771-47b0-a02a-129771fd9804" rel="noopener noreferrer" target="_blank">Military Trench Megascans Sample · Quixel Megascans (Fab)</a></p><p><strong>직접 수행 범위</strong><br/>카메라 배치, 트래킹 연동 및 보정, nDisplay 구성, 촬영 구도 설정.</p></details></section>
+<section class="section" id="contact"><h2>Contact</h2><div class="contact-links"><a href="mailto:baekjunha00@gmail.com">baekjunha00@gmail.com</a></div></section></main></div>
+<footer class="site-footer"><span>백준하 · Unreal Engine Portfolio</span><a href="#profile">맨 위로 ↑</a></footer>
+<script>
+const links=[...document.querySelectorAll('.index-links a')];const targets=links.map(a=>document.querySelector(a.hash));
+function highlight(link){links.forEach(a=>{a.classList.toggle('active',a===link);if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+let ticking=false;function update(){let current=links[0];for(let i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<=Math.min(160,innerHeight/3))current=links[i];}if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);highlight(current);ticking=false;}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);addEventListener('hashchange',()=>{const link=links.find(a=>a.hash===location.hash);if(link)highlight(link);});update();
+</script><template id="single-media-demo-timeline"><figure class="evidence" id="demo-timeline"><video aria-label="실시간 촬영 제어 시스템 조작 화면과 Sequencer 타임라인" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_preview_1206.png" width="1280" height="720"><source src="../media/VPSync_preview_1206.webm" type="video/webm"><source src="../media/VPSync_preview_1206.mp4" type="video/mp4"><a href="../media/VPSync_preview_1206.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_preview_1206.mp4">영상 보기</a></p></noscript><figcaption>실시간 촬영 제어 시스템 조작 · Sequencer 타임라인</figcaption></figure></template>
+<template id="single-media-demo-tracking"><figure class="evidence" id="demo-tracking"><video aria-label="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-preview loop muted playsinline controls preload="none" poster="../media/ViveMars_sync_clean_web.png" width="1280" height="354"><source src="../media/ViveMars_sync_clean_web.webm" type="video/webm"><source src="../media/ViveMars_sync_clean_web.mp4" type="video/mp4"><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></video><noscript><p><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></p></noscript><figcaption>실물 카메라 · Unreal 화면 비교</figcaption></figure></template>
+<template id="single-media-demo-mocap"><figure class="evidence" id="demo-mocap"><video aria-label="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-preview loop muted playsinline controls preload="none" poster="../media/Rokoko_sync_full_web.png" width="1440" height="381"><source src="../media/Rokoko_sync_full_web.webm" type="video/webm"><source src="../media/Rokoko_sync_full_web.mp4" type="video/mp4"><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></p></noscript><figcaption>Rokoko 캡처 · Unreal 캐릭터 비교</figcaption></figure></template>
+<template id="single-media-demo-pc-ipad"><figure class="evidence" id="demo-pc-ipad"><video aria-label="PC의 촬영 제어 화면과 iPad Remote Control Web App 비교" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_PC_iPad_full_web.png" width="1400" height="459"><source src="../media/VPSync_PC_iPad_full_web.webm" type="video/webm"><source src="../media/VPSync_PC_iPad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></p></noscript><figcaption>PC·iPad 조작 화면 비교</figcaption></figure></template>
+<template id="single-media-demo-camera-controls"><figure class="evidence" id="demo-camera-controls"><video aria-label="촬영 제어 시스템의 샷 목록과 현재 샷 화면" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_1118_web.png" width="960" height="520"><source src="../media/VPSync_1118_web.webm" type="video/webm"><source src="../media/VPSync_1118_web.mp4" type="video/mp4"><a href="../media/VPSync_1118_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_1118_web.mp4">영상 보기</a></p></noscript><figcaption>웹 인터페이스를 통한 샷 전환</figcaption></figure></template>
+<template id="single-media-demo-content"><figure class="evidence" id="demo-content"><video aria-label="가상 촬영용 숲 환경과 Unreal 에디터 뷰포트" data-preview loop muted playsinline controls preload="none" poster="../media/Paik_Sep_Project_5s_to_12s_web.png" width="960" height="524"><source src="../media/Paik_Sep_Project_5s_to_12s_web.webm" type="video/webm"><source src="../media/Paik_Sep_Project_5s_to_12s_web.mp4" type="video/mp4"><a href="../media/Paik_Sep_Project_5s_to_12s_web.mp4">영상 보기</a></video><noscript><p><a href="../media/Paik_Sep_Project_5s_to_12s_web.mp4">영상 보기</a></p></noscript><figcaption>가상 촬영 환경</figcaption></figure></template>
+<template id="single-media-demo-reviewpad"><figure class="evidence" id="demo-reviewpad"><video aria-label="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_reviewpad_full_web.png" width="1200" height="306"><source src="../media/VPSync_reviewpad_full_web.webm" type="video/webm"><source src="../media/VPSync_reviewpad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></p></noscript><figcaption>Unreal · iPad ReviewPad 비교</figcaption></figure></template>
+<template id="single-media-demo-retarget"><figure class="evidence" id="demo-retarget"><video aria-label="Unreal IK Retargeter에서 소스와 대상 캐릭터를 비교하는 화면" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_full_web.png" width="960" height="524"><source src="../media/VPSync_full_web.webm" type="video/webm"><source src="../media/VPSync_full_web.mp4" type="video/mp4"><a href="../media/VPSync_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_full_web.mp4">영상 보기</a></p></noscript><figcaption>IK Retargeter 작업 화면</figcaption></figure></template>
+<template id="single-media-demo-shot-animation"><figure class="evidence" id="demo-shot-animation"><video aria-label="SH020 촬영 장면 타임라인에 캐릭터 동작을 배치하는 Unreal Editor 화면" data-preview muted playsinline controls preload="none" poster="../media/master-sequence.png" width="1920" height="1080"><source src="../media/rokoko-shot-animation.mp4" type="video/mp4"><a href="../media/rokoko-shot-animation.mp4">영상 보기</a></video><noscript><p><a href="../media/rokoko-shot-animation.mp4">영상 보기</a></p></noscript><figcaption>SH020 타임라인 · 캐릭터 동작 배치</figcaption></figure></template>
+<template id="single-media-demo-cinecamera"><figure class="evidence" id="demo-cinecamera"><video aria-label="참호 환경의 Unreal CineCamera와 트래킹 관련 설정" data-preview loop muted playsinline controls preload="none" poster="../media/ViveMars_25s_38s_web.png" width="960" height="524"><source src="../media/ViveMars_25s_38s_web.webm" type="video/webm"><source src="../media/ViveMars_25s_38s_web.mp4" type="video/mp4"><a href="../media/ViveMars_25s_38s_web.mp4">영상 보기</a></video><noscript><p><a href="../media/ViveMars_25s_38s_web.mp4">영상 보기</a></p></noscript><figcaption>CineCamera 위치·회전 및 설정</figcaption></figure></template>
+<script>
+const evidenceData = {"control":[{"id":"ALL","label":"실시간 촬영 제어 시스템 시연 영상","description":"조작 화면·샷 타임라인과 가상 촬영 환경 영상.","media":[{"video":"demo-timeline"},{"video":"demo-content"}]},{"id":"PC","label":"PC 제어","image":null,"description":"UMG에서 샷·재생 상태 및 카메라·조명 파라미터 제어.","media":[{"image":"../media/evidence-control-PC.jpg","caption":"UMG Operator UI"}]},{"id":"IPAD","label":"iPad 입력","image":null,"description":"Remote Control Web App을 통한 샷 선택 및 재생 제어.","media":[{"video":"demo-pc-ipad"}]},{"id":"CTRL","label":"샷 제어 로직","image":null,"description":"현재 프레임과 샷 구간을 기준으로 상대 진행률 계산.","photos":[{"image":"../media/notion-controller.png","caption":"Shot 상대 진행률 계산 Blueprint"}],"media":[{"image":"../media/notion-controller.png","caption":"샷 상대 진행률 계산 Blueprint"}]},{"id":"SEQ","label":"Sequencer","image":null,"description":"Master Sequence의 Shot Track 및 샷별 재생 구간 제어.","photos":[{"image":"../media/master-sequence.png","caption":"Master Sequence의 Shot Track 구성"}],"media":[{"image":"../media/evidence-control-SEQ.jpg","caption":"Master Sequence · Shot Track"}]},{"id":"CAM","label":"카메라·조명","image":null,"description":"Remote Control 초점거리 값 변경 감지.","media":[{"image":"../media/notion-focal.png","caption":"Focal Length 변경 감지 Blueprint"}]},{"id":"OUT","label":"콘텐츠","image":null,"description":"Focal Length·Aperture·Focus·조명값을 Remote Control에서 조절합니다.","media":[{"video":"demo-pc-ipad"}]},{"id":"REVIEW","label":"Review 기록","image":null,"description":"샷·상대 프레임·필기 데이터 저장 및 복원.","photos":[{"image":"../media/reviewpad-archive.png","caption":"ReviewPad에서 복원한 검토 이미지와 필기"}],"media":[{"video":"demo-camera-controls"},{"video":"demo-reviewpad"}]},{"id":"API","label":"서버와 데이터베이스","image":null,"description":"ASP.NET Core API를 통한 검토 기록 저장·조회 및 SQL 연동.","photos":[{"image":"../media/notion-sql-record.png","caption":"SQL에 저장된 검토 기록"}],"media":[{"image":"../media/notion-sql-record.png","caption":"SQL 저장 기록 · ShotName / DrawingData / Frame"}]}],"rokoko":[{"id":"ALL","label":"모션캡처 비교 영상","description":"Rokoko 착용자와 Unreal 캐릭터의 동작 비교.","media":[]},{"id":"SUIT","label":"Rokoko Suit","image":null,"description":"Rokoko 센서 슈트 기반 캡처 환경.","photos":[{"image":"../media/capture-suit-hd.png","caption":"Rokoko 슈트 및 모션캡처 환경"}],"media":[{"image":"../media/capture-suit-hd.png","caption":"Rokoko 센서 슈트 및 촬영 환경"}]},{"id":"CAP","label":"동작 녹화","image":null,"description":"실제 동작과 Unreal 캐릭터 적용 결과 비교.","media":[{"video":"demo-mocap"}]},{"id":"IK","label":"캐릭터에 동작 옮기기","image":null,"description":"캡처한 동작을 대상 캐릭터의 골격에 맞게 변환.","media":[{"video":"demo-retarget"}]},{"id":"SHOT","label":"샷에 캐릭터 동작 배치","image":null,"description":"SH020 Level Sequence에 리타기팅한 애니메이션 적용.","media":[{"video":"demo-shot-animation"}]}],"vp-shoot":[{"id":"ALL","label":"카메라 트래킹 비교 영상","description":"실제 카메라와 Unreal 카메라 화면 비교.","media":[{"video":"demo-tracking"}]},{"id":"MARS","label":"실물 카메라 환경","image":null,"description":"실물 카메라·모니터 및 트래킹 환경.","photos":[{"image":"../media/tracking-camera-hd.png","caption":"실제 촬영 카메라 및 모니터"}],"media":[{"image":"../media/tracking-camera-hd.png","caption":"실제 촬영 카메라와 모니터"}]},{"id":"LL","label":"Live Link","image":null,"description":"VIVE Mars Rover1 데이터 수신.","photos":[{"image":"../media/notion-live-link.png","caption":"Live Link Source 및 Rover1 수신 상태"}],"media":[{"image":"../media/notion-live-link.png","caption":"Live Link · Rover1 수신 상태"}]},{"id":"OFFSET","label":"좌표·회전 보정","image":null,"description":"실물·가상 카메라의 좌표축과 위치 오프셋 보정.","photos":[{"image":"../media/notion-offset.png","caption":"Transform Axis Switch 및 Offset Position 설정"}],"media":[{"image":"../media/notion-offset.png","caption":"Transform Axis Switch 및 Offset Position 설정"}]},{"id":"CC","label":"Live Link Controller","image":null,"description":"Rover1 Transform을 Live Link Component Controller로 전달.","photos":[{"image":"../media/notion-live-controller.png","caption":"Live Link Component Controller 설정"}],"media":[{"image":"../media/notion-live-controller.png","caption":"Rover1 · Live Link Component Controller"}]},{"id":"CINE","label":"CineCamera","image":null,"description":"참호 환경의 CineCamera Transform 및 설정 확인.","photos":[{"image":"../media/cinecamera-aligned.png","caption":"트래킹 보정 후 가상 카메라 구도 및 Transform"}],"media":[{"video":"demo-cinecamera"}]},{"id":"ICVFX","label":"ICVFX 연결","image":null,"description":"ICVFX Camera의 External Cine Camera Actor 선택.","photos":[{"image":"../media/notion-icvfx.png","caption":"External Cine Camera Actor 바인딩"}],"media":[{"image":"../media/notion-icvfx.png","caption":"External Cine Camera Actor 선택 화면"}]},{"id":"ND","label":"nDisplay","image":null,"description":"Viewport의 Mesh Projection Policy를 Plane으로 설정.","photos":[{"image":"../media/notion-ndisplay-plane.png","caption":"nDisplay Plane Transform 설정"},{"image":"../media/notion-ndisplay-viewport.png","caption":"Viewport 및 투영 설정"}],"media":[{"image":"../media/notion-ndisplay-viewport.png","caption":"Mesh Projection Policy 설정"}]}]};
+
+const dialog=document.createElement('dialog');dialog.className='lightbox';document.body.append(dialog);
+function enlarge(img){dialog.replaceChildren();const copy=new Image();copy.src=img.currentSrc||img.src;copy.alt=img.alt;const close=document.createElement('button');close.textContent='닫기';close.onclick=()=>dialog.close();dialog.append(copy,close);dialog.showModal();}
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+const mediaStates=new WeakMap();
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+function playIfVisible(video,state){if(state.visible&&!state.paused&&!document.hidden&&!motion.matches)video.play().catch(()=>{});}
+const mediaObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const entry of entries){const v=entry.target,s=mediaStates.get(v);if(!s)continue;s.visible=entry.isIntersecting;if(!s.visible||document.hidden)v.pause();else playIfVisible(v,s);}}, {threshold:.15}):null;
+function watchVideo(v){const s={visible:false,paused:false};mediaStates.set(v,s);v.addEventListener('pause',()=>{if(s.visible&&!document.hidden)s.paused=true;});v.addEventListener('play',()=>{s.paused=false;});if(mediaObserver)mediaObserver.observe(v);}
+document.addEventListener('visibilitychange',()=>{for(const v of document.querySelectorAll('.single-stage video')){const s=mediaStates.get(v);if(!s)continue;if(document.hidden)v.pause();else playIfVisible(v,s);}});
+function stopMedia(slot){for(const v of slot.querySelectorAll('video')){if(mediaObserver)mediaObserver.unobserve(v);mediaStates.delete(v);v.pause();}slot.replaceChildren();}
+function mediaFigure(entry){
+ const stage=document.createElement('div');stage.className='single-stage';
+ let fig;
+ if(entry.video){const template=document.getElementById('single-media-'+entry.video);fig=template.content.firstElementChild.cloneNode(true);const v=fig.querySelector('video');v.removeAttribute('data-preview');v.preload='none';fig.insertBefore(stage,v);stage.append(v);if(entry.related){const note=document.createElement('figcaption');note.textContent='해당 단계의 직접 증빙이 아닌 관련 시연 영상입니다.';const old=fig.querySelector('figcaption');if(old)old.replaceWith(note);else fig.append(note);}watchVideo(v);}
+ else {fig=document.createElement('figure');fig.className='node-photo';const im=new Image();im.src=entry.image;im.alt=entry.caption;im.loading='lazy';im.tabIndex=0;im.onclick=()=>enlarge(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(im);}};stage.append(im);const cap=document.createElement('figcaption');cap.textContent=entry.caption;fig.append(stage,cap);}
+ return fig;
+}
+
+function selectEvidence(card,id){
+ if(card.dataset.diagram==='rokoko' && id==='ALL')id='CAP';
+ const n=evidenceData[card.dataset.diagram].find(x=>x.id===id);if(!n)return;
+ card.querySelectorAll('button[data-node]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.node===id||(card.dataset.diagram==='rokoko'&&b.dataset.node==='ALL'&&id==='CAP'))));
+ card.querySelectorAll('g.node[data-evidence-id]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.evidenceId===id)));
+ const panel=card.querySelector('.node-detail');stopMedia(panel);
+ const h=document.createElement('strong');h.textContent=n.label;const p=document.createElement('p');p.textContent=n.description;panel.append(h,p);
+ const slot=document.createElement('div');slot.className='media-slot';panel.append(slot);
+ const media=n.media||[];let index=0;
+ function show(){stopMedia(slot);let fig;
+  if(media.length){fig=mediaFigure(media[index]);if(!fig.querySelector('figcaption')){const cap=document.createElement('figcaption');cap.textContent=fig.querySelector('video')?.getAttribute('aria-label')||n.label;fig.append(cap);}}
+  else {fig=document.createElement('figure');const stage=document.createElement('div');stage.className='single-stage';const note=document.createElement('span');note.className='no-evidence';note.textContent='이 항목에 직접 대응하는 시각 자료는 아직 등록되지 않았습니다.';stage.append(note);const cap=document.createElement('figcaption');cap.textContent='시연 영상은 구조도 위 버튼에서 확인할 수 있습니다.';fig.append(stage,cap);}
+  slot.append(fig);
+ }
+ const nav=document.createElement('div');nav.className='media-switch';const prev=document.createElement('button'),next=document.createElement('button'),count=document.createElement('span');prev.type=next.type='button';prev.textContent='이전 자료';next.textContent='다음 자료';count.setAttribute('aria-live','polite');
+ function sync(){const hidden=media.length<2;nav.setAttribute('aria-hidden',String(hidden));prev.disabled=hidden||index===0;next.disabled=hidden||index===media.length-1;count.textContent=media.length?`${index+1} / ${media.length}`:'';}
+ prev.onclick=()=>{if(index>0){index--;show();sync();}};next.onclick=()=>{if(index<media.length-1){index++;show();sync();}};nav.append(prev,count,next);panel.append(nav);show();sync();
+}
+document.querySelectorAll('.diagram-card').forEach(card=>{card.querySelectorAll('button[data-node]').forEach(b=>b.onclick=()=>selectEvidence(card,b.dataset.node));selectEvidence(card,'ALL');});
+
+</script><script id="compact-diagram-bind">
+document.querySelectorAll('.diagram-card').forEach(card=>{
+ const nodes=[...card.querySelectorAll('.compact-diagram g.node[data-evidence-id]')];
+ const items=evidenceData[card.dataset.diagram];
+ if(!items||nodes.length!==items.length-1||typeof selectEvidence!=='function')return;
+ nodes.forEach(node=>{const activate=()=>selectEvidence(card,node.dataset.evidenceId);node.addEventListener('click',activate);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}});});
+ card.classList.add('diagram-ready');
+});
+</script>
+<script id="portfolio-autoflow-v10-script">
+(() => {
+  'use strict';
+  const orders = {
+    control: ['PC','IPAD','CTRL','SEQ','CAM','OUT','REVIEW','API'],
+    rokoko: ['SUIT','CAP','IK','SHOT'],
+    'vp-shoot': ['MARS','LL','OFFSET','CC','CINE','ICVFX','ND']
+  };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const states = [];
+  let active = null, timer = null;
+  function stopTimer(){if(timer !== null){clearTimeout(timer);timer=null;}}
+  function selected(s){return s.card.querySelector('.compact-diagram g.node[aria-pressed="true"]')?.dataset.evidenceId;}
+  function sync(s){
+    const i=s.order.indexOf(selected(s));
+    s.button.textContent=s.enabled?'자동 순회 정지':'자동 순회 시작';
+    s.button.setAttribute('aria-pressed',String(s.enabled));
+    s.status.textContent=(i<0?'–':String(i+1))+' / '+s.order.length;
+  }
+  function pause(s){s.started=true;s.enabled=false;if(active===s){stopTimer();active=null;}sync(s);choose();}
+  function advance(s){
+    const index=s.order.indexOf(selected(s));
+    selectEvidence(s.card,s.order[(index+1)%s.order.length]);sync(s);
+  }
+  function visibility(s){
+    const r=s.card.getBoundingClientRect();
+    const h=window.innerHeight || document.documentElement.clientHeight;
+    return Math.max(0,Math.min(h,r.bottom)-Math.max(0,r.top))/Math.max(1,Math.min(h,r.height));
+  }
+  function schedule(){
+    stopTimer();if(!active||document.hidden)return;
+    const s=active;
+    timer=setTimeout(()=>{timer=null;if(active!==s||!s.enabled||document.hidden||visibility(s)<0.35){choose();return;}advance(s);schedule();},1000);
+  }
+  function choose(){
+    const visible=states.map(s=>({s,score:visibility(s)})).filter(x=>x.s.enabled&&x.score>=0.35).sort((a,b)=>b.score-a.score);
+    const next=document.hidden?null:visible[0]?.s||null;
+    if(next!==active){stopTimer();active=next;if(active){if(!active.started){active.started=true;selectEvidence(active.card,active.order[0]);sync(active);}else if(!active.order.includes(selected(active)))advance(active);schedule();}}
+    else if(active&&timer===null)schedule();
+  }
+  for(const card of document.querySelectorAll('.diagram-card[data-diagram]')){
+    const order=orders[card.dataset.diagram];
+    const tools=card.querySelector('.diagram-tools');
+    if(!order||!tools)continue;
+    const ids=[...card.querySelectorAll('.compact-diagram g.node[data-evidence-id]')].map(n=>n.dataset.evidenceId);
+    if(ids.length!==order.length||!order.every(id=>ids.includes(id)))continue;
+    const controls=document.createElement('div');controls.className='auto-flow-controls';
+    const button=document.createElement('button');button.type='button';
+    const status=document.createElement('span');status.className='auto-flow-status';
+    controls.append(button,status);tools.after(controls);
+    const s={card,order,enabled:false,started:false,button,status};states.push(s);sync(s);
+    button.addEventListener('click',()=>{
+      if(s.enabled){pause(s);return;}
+      s.enabled=true;sync(s);choose();
+    });
+    // A manual node/overview/media action always takes precedence over rotation.
+    card.addEventListener('click',e=>{
+      if(e.target.closest('.compact-diagram g.node,button[data-node],.media-switch button,.single-stage img,.single-stage video')){pause(s);queueMicrotask(()=>sync(s));}
+    },true);
+    card.addEventListener('keydown',e=>{
+      if((e.key==='Enter'||e.key===' ')&&e.target.closest('.compact-diagram g.node,button[data-node],.media-switch button,.single-stage img,.single-stage video')){pause(s);queueMicrotask(()=>sync(s));}
+    },true);
+    // Native video controls do not consistently bubble click events.
+    card.addEventListener('pointerdown',e=>{if(e.target.closest('.single-stage video'))pause(s);},true);
+  }
+  let raf=0;
+  function refresh(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;choose();});}
+  addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh);
+  document.addEventListener('visibilitychange',choose);
+  reduced.addEventListener('change',()=>{if(reduced.matches){for(const s of states){s.enabled=false;sync(s);}choose();}});
+  choose();
+})();
+</script>
+<script id="portfolio-navigation-v11-script">
+(() => {
+  'use strict';
+  const links=[...document.querySelectorAll('.page-index .index-links a[href^="#"]')];
+  const entries=links.map(link=>({link,target:document.getElementById(link.getAttribute('href').slice(1))})).filter(x=>x.target);
+  if(!entries.length)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let requested=null,requestedAt=0,requestedY=0;
+  const reset=()=>{requested=null;};
+  for(const event of ['wheel','touchstart','pointerdown','hashchange','resize'])addEventListener(event,reset,{passive:true});
+  function maxY(){return Math.max(0,document.documentElement.scrollHeight-window.innerHeight);}
+  function targetY(entry){const margin=parseFloat(getComputedStyle(entry.target).scrollMarginTop)||24;return Math.max(0,Math.min(maxY(),window.scrollY+entry.target.getBoundingClientRect().top-margin));}
+  function current(){
+    if(requested!==null&&(performance.now()-requestedAt<1100||Math.abs(window.scrollY-requestedY)<4))return requested;
+    requested=null;
+    if(maxY()>0&&window.scrollY>=maxY()-3)return entries.length-1;
+    let i=0;
+    for(let j=0;j<entries.length;j++)if(entries[j].target.getBoundingClientRect().top<=80)i=j;
+    return i;
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowUp','ArrowDown'].includes(e.key))return;
+    const t=e.target;
+    if(document.fullscreenElement||document.querySelector('dialog[open]')||(t instanceof Element&&(t.closest('input,textarea,select,video,audio,iframe,[role="slider"],[role="textbox"],dialog')||t.isContentEditable)))return;
+    const i=current(),next=Math.max(0,Math.min(entries.length-1,i+(e.key==='ArrowDown'?1:-1)));
+    e.preventDefault();
+    if(next===i)return;
+    requested=next;requestedAt=performance.now();requestedY=targetY(entries[next]);
+    window.scrollTo({top:requestedY,behavior:reduce.matches?'instant':'smooth'});
+  });
+})();
+</script>
+</body></html>
