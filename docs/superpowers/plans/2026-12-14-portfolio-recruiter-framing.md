@@ -135,4 +135,3 @@ Expected: all tests PASS.
 Run: `git diff --check` and `git diff -- portfolio/index.html tools/validate_portfolio_recruiter_view.test.cjs docs/superpowers/specs/2026-12-14-portfolio-recruiter-framing-design.md docs/superpowers/plans/2026-12-14-portfolio-recruiter-framing.md`
 
 Expected: no whitespace errors, no unrelated changes, and only the approved content and behavior changes.
-
