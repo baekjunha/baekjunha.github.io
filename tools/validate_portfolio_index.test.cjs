@@ -5,156 +5,94 @@ const { test } = require('node:test');
 const { runInNewContext } = require('node:vm');
 
 const html = readFileSync(join(__dirname, '../portfolio/index.html'), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const sectionTops = {
-  '#profile': 96,
-  '#skills': 380,
-  '#vpsync': 690,
-  '#vp-shoot': 1490,
-  '#rokoko': 2400,
-  '#contact': 2900
+const script = html.match(/<script>\s*(const links=\[\.\.\.document\.querySelectorAll\('\.index-links a'\)\][\s\S]*?)<\/script>/)[1];
+const positions = {
+  '#profile': 100,
+  '#vpsync': 800,
+  '#control': 1150,
+  '#review': 2200,
+  '#rokoko': 2600,
+  '#vp-shoot': 3300,
+  '#vp-tracking': 3650,
+  '#vp-environment': 4550,
+  '#contact': 5200
 };
-const pageHeight = 3100;
+const pageHeight = 5400;
 
-function openPage(hash, height) {
-  const maxScroll = pageHeight - height;
-  const anchorScroll = target => Math.min(sectionTops[target] - 24, maxScroll);
-  const windowEvents = new Map();
-  const documentEvents = new Map();
-  const observers = [];
-  const links = Object.keys(sectionTops).map((anchor, index) => {
-    const classes = new Set(index === 0 ? ['active'] : []);
-    const attributes = new Map(index === 0 ? [['aria-current', 'location']] : []);
+function openPage(height = 850) {
+  let scrollY = 0;
+  const events = new Map();
+  const location = { hash: '#profile' };
+  const links = Object.keys(positions).map(hash => {
+    const classes = new Set(hash === '#profile' ? ['active'] : []);
+    const attributes = new Map(hash === '#profile' ? [['aria-current', 'location']] : []);
     return {
-      hash: anchor,
+      hash,
       classList: {
-        add: name => classes.add(name),
-        remove: name => classes.delete(name),
-        contains: name => classes.has(name)
+        contains: name => classes.has(name),
+        toggle(name, force) {
+          if (force) classes.add(name);
+          else classes.delete(name);
+        }
       },
       getAttribute: name => attributes.get(name),
       setAttribute: (name, value) => attributes.set(name, value),
       removeAttribute: name => attributes.delete(name)
     };
   });
-  const window = {
-    location: { hash },
-    scrollY: anchorScroll(hash),
-    getComputedStyle: () => ({ scrollMarginTop: '24px' }),
-    addEventListener: (event, handler) => windowEvents.set(event, handler)
-  };
+  const targets = new Map(Object.entries(positions).map(([hash, top]) => [hash, {
+    getBoundingClientRect: () => ({ top: top - scrollY })
+  }]));
   const document = {
-    documentElement: { clientHeight: height, scrollHeight: pageHeight },
-    querySelectorAll: selector => {
-      assert.equal(selector, '.page-index a');
+    documentElement: { scrollHeight: pageHeight },
+    querySelectorAll(selector) {
+      assert.equal(selector, '.index-links a');
       return links;
     },
-    querySelector: selector => ({
-      getBoundingClientRect: () => {
-        const top = selector === 'footer' ? 3010 : sectionTops[selector];
-        return { top: top - window.scrollY, bottom: pageHeight - window.scrollY };
-      }
-    }),
-    addEventListener: (event, handler) => documentEvents.set(event, handler)
+    querySelector(selector) { return targets.get(selector); }
   };
-  document.scrollingElement = document.documentElement;
-  class IntersectionObserver {
-    constructor(callback) { observers.push(callback); }
-    observe() {}
-    disconnect() {}
-  }
-  window.IntersectionObserver = IntersectionObserver;
-  runInNewContext(script, { document, window, IntersectionObserver });
-
-  function scrollTo(position) {
-    window.scrollY = position;
-    windowEvents.get('scroll')?.();
-    observers.forEach(update => update());
-  }
-
-  function requestAnchor(target) {
-    const changesHash = window.location.hash !== target;
-    documentEvents.get('click')?.({
-      button: 0,
-      target: { closest: () => ({ hash: target }) }
-    });
-    window.location.hash = target;
-    windowEvents.get('popstate')?.({ type: 'popstate' });
-    if (changesHash) windowEvents.get('hashchange')?.({ type: 'hashchange' });
-  }
+  const context = {
+    document,
+    location,
+    addEventListener: (event, handler) => events.set(event, handler),
+    requestAnimationFrame(callback) { callback(); return 1; }
+  };
+  Object.defineProperty(context, 'scrollY', { get: () => scrollY });
+  Object.defineProperty(context, 'innerHeight', { get: () => height });
+  runInNewContext(script, context);
 
   return {
-    scrollTo,
-    requestAnchor,
-    restoreHistory(target) {
-      window.location.hash = target;
-      windowEvents.get('popstate')?.({ type: 'popstate' });
-      windowEvents.get('hashchange')?.({ type: 'hashchange' });
-    },
-    finishScroll: () => windowEvents.get('scrollend')?.(),
-    maxScroll,
-    activeSection() {
-      const active = links.filter(link => link.classList.contains('active'));
-      assert.equal(active.length, 1);
-      assert.equal(active[0].getAttribute('aria-current'), 'location');
-      return active[0].hash;
-    },
-    navigateTo(target) {
-      requestAnchor(target);
-      scrollTo(anchorScroll(target));
+    scrollTo(value) { scrollY = value; events.get('scroll')?.(); },
+    setHash(hash) { location.hash = hash; events.get('hashchange')?.(); },
+    active() {
+      const current = links.filter(link => link.classList.contains('active'));
+      assert.equal(current.length, 1);
+      assert.equal(current[0].getAttribute('aria-current'), 'location');
+      return current[0].hash;
     }
   };
 }
 
-test('initial Rokoko anchor stays active when a tall viewport clamps its scroll', () => {
-  const page = openPage('#rokoko', 1010);
-  assert.equal(page.activeSection(), '#rokoko');
+test('profile is active on the initial viewport', () => {
+  assert.equal(openPage().active(), '#profile');
 });
 
-test('explicit Rokoko and Contact navigation can share one clamped scroll position', () => {
-  const page = openPage('#contact', 1010);
-  page.navigateTo('#rokoko');
-  assert.equal(page.activeSection(), '#rokoko');
-  page.navigateTo('#contact');
-  assert.equal(page.activeSection(), '#contact');
+test('scrolling highlights the latest visible portfolio anchor', () => {
+  const page = openPage();
+  page.scrollTo(1200);
+  assert.equal(page.active(), '#control');
+  page.scrollTo(3400);
+  assert.equal(page.active(), '#vp-shoot');
 });
 
-test('manual scrolling reaches Contact with either a stale Profile or Rokoko fragment', () => {
-  for (const staleHash of ['#profile', '#rokoko']) {
-    const page = openPage(staleHash, 850);
-    page.scrollTo(1450);
-    assert.equal(page.activeSection(), '#vp-shoot', `mid-page with ${staleHash}`);
-    page.scrollTo(page.maxScroll - 30);
-    assert.equal(page.activeSection(), '#rokoko', `above the bottom with ${staleHash}`);
-    page.scrollTo(page.maxScroll);
-    assert.equal(page.activeSection(), '#contact', `at bottom with ${staleHash}`);
-  }
+test('the exact bottom of the page highlights Contact', () => {
+  const page = openPage();
+  page.scrollTo(pageHeight - 850);
+  assert.equal(page.active(), '#contact');
 });
 
-test('interrupted anchor scrolling returns the active state to the viewport', () => {
-  const page = openPage('#profile', 850);
-  page.requestAnchor('#rokoko');
-  page.scrollTo(1450);
-  assert.equal(page.activeSection(), '#rokoko');
-  page.finishScroll();
-  assert.equal(page.activeSection(), '#vp-shoot');
-});
-
-test('Back keeps Contact active when restoring a Profile entry at the same bottom offset', () => {
-  const page = openPage('#profile', 850);
-  page.scrollTo(page.maxScroll);
-  assert.equal(page.activeSection(), '#contact');
-  page.navigateTo('#contact');
-  assert.equal(page.activeSection(), '#contact');
-  page.restoreHistory('#profile');
-  assert.equal(page.activeSection(), '#contact');
-});
-
-test('clicking the current Rokoko hash still activates its clamped anchor', () => {
-  const page = openPage('#rokoko', 1010);
-  page.scrollTo(1450);
-  page.scrollTo(page.maxScroll);
-  assert.equal(page.activeSection(), '#contact');
-  page.navigateTo('#rokoko');
-  assert.equal(page.activeSection(), '#rokoko');
+test('hash navigation highlights the requested anchor immediately', () => {
+  const page = openPage();
+  page.setHash('#review');
+  assert.equal(page.active(), '#review');
 });
