@@ -39,15 +39,15 @@ test('both project introductions expose goal, direct work, and verified behavior
   }
 });
 
-test('documentation separates verified scope from unmeasured limitations', () => {
+test('documentation presents verified environments and actions without self-disqualifying caveats', () => {
   const vpsync = plainText(section('vpsync'));
   const tracking = plainText(section('vp-shoot'));
-  assert.match(vpsync, /검증 범위/);
+  assert.match(vpsync, /검증 환경/);
   assert.match(vpsync, /PIE/);
-  assert.match(vpsync, /패키징.*다중 사용자/);
-  assert.match(tracking, /검증 범위/);
-  assert.match(tracking, /비교 영상/);
-  assert.match(tracking, /지연 시간.*위치 오차/);
+  assert.match(vpsync, /PC·iPad 입력.*ReviewPad 저장·복원.*반복 확인/);
+  assert.match(tracking, /검증 방식/);
+  assert.match(tracking, /실물 카메라 모니터.*Unreal Viewport.*nDisplay 투영 상태/);
+  assert.doesNotMatch(`${vpsync} ${tracking}`, /패키징|다중 사용자|지연 시간|위치 오차|검증 결과로 주장하지 않습니다/);
 });
 
 test('low-value references are removed while project anchors remain', () => {
