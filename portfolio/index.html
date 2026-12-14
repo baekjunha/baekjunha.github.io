@@ -405,6 +405,40 @@ body{font-family:SUIT,"Noto Sans KR","Malgun Gothic",Arial,sans-serif}
  .project-intro{padding-bottom:26px}
 }
 </style>
+<style id="portfolio-typography-v13">
+/* Improve readability without changing content or media dimensions. */
+body{font-size:19px;line-height:1.75}
+.hero p,.section .lead{font-size:20px;line-height:1.65}
+.hero .skills>div>span{font-size:17px;line-height:1.6}
+.section h3{font-size:clamp(24px,2.4vw,28px);line-height:1.4}
+.project-summary dt{font-size:16px;font-weight:750;letter-spacing:0}
+.project-summary dd{font-size:18px;line-height:1.65}
+.verification-scope{font-size:17px;line-height:1.65}
+.diagram-card .node-detail{font-size:19px;grid-template-rows:44px 104px auto 44px}
+.diagram-card .node-detail>strong{font-size:23px;line-height:1.4;min-width:0;height:auto}
+.diagram-card .node-detail>p{font-size:19px;line-height:1.55;box-sizing:border-box;margin:0;padding:3px 0 5px;overflow:auto}
+.diagram-card .node-detail .media-slot{height:calc(var(--stage-height) + 65px)}
+.diagram-card .node-detail .media-slot figcaption,.diagram-card .node-detail .media-slot figcaption strong{font-size:17px;line-height:1.45}
+.diagram-card .node-detail .media-slot figcaption{height:60px}
+.diagram-card:not([data-diagram="control"]) .compact-diagram g.node text{font-size:18px}
+.diagram-card .evidence-left{height:calc(var(--stage-height) + 246px)}
+.page-index .index-project strong{white-space:normal;overflow-wrap:normal}
+@media(max-width:1100px){.page-index .index-project strong{white-space:nowrap}}
+@media(max-width:900px){
+ .diagram-card .evidence-left{height:auto}
+ .diagram-card .node-detail{grid-template-rows:minmax(36px,auto) minmax(100px,auto) auto 44px}
+ .diagram-card .node-detail>strong{font-size:22px}
+ .diagram-card .node-detail>p{height:auto;overflow:visible}
+ .diagram-card .node-detail .media-slot{height:auto;min-height:calc(var(--stage-height) + 65px)}
+ .diagram-card .node-detail .media-slot figcaption{height:auto;min-height:60px;overflow:visible}
+}
+@media(max-width:760px){
+ body{font-size:18px;line-height:1.7}
+ .hero p,.section .lead{font-size:19px}
+ .project-summary dd{font-size:18px}
+ .diagram-card .node-detail>p{font-size:18px}
+}
+</style>
 </head>
 <body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
 <div class="layout"><nav aria-label="포트폴리오 목차" class="page-index"><span class="index-title">목차</span><div class="index-links"><a aria-current="location" class="index-primary active" href="#profile">프로필</a><div class="index-group"><a class="index-project" href="#vpsync"><span>PROJECT 01</span><strong>촬영 제어 시스템</strong></a><div class="index-children"><a class="index-child" href="#control" data-index-level="child">촬영 제어</a><a class="index-child" href="#review" data-index-level="child">ReviewPad</a><a class="index-child" href="#rokoko" data-index-level="child">모션캡처</a></div></div><div class="index-group"><a class="index-project" href="#vp-shoot"><span>PROJECT 02</span><strong>카메라 트래킹</strong></a><div class="index-children"><a class="index-child" href="#vp-tracking" data-index-level="child">트래킹 연동</a><a class="index-child" href="#vp-environment" data-index-level="child">촬영 환경</a></div></div><a class="index-primary" href="#contact">연락처</a></div><div class="keyboard-section-guide" aria-label="키보드 방향키로 섹션 이동"><strong>키보드 이동</strong><span><kbd>↑</kbd> 이전 섹션</span><span><kbd>↓</kbd> 다음 섹션</span></div></nav>
