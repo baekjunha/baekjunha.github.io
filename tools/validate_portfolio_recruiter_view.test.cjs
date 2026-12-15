@@ -15,10 +15,9 @@ function plainText(markup) {
   return markup.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-test('first screen states a shared implementation-and-verification identity without role routing', () => {
+test('first screen states a concise shared Unreal identity without role routing', () => {
   const profile = plainText(section('profile'));
-  assert.match(profile, /Unreal Engine 기반 실시간 제작 기능을 구현하고 검증했습니다/);
-  assert.match(profile, /구조와 검증 과정을 기록했습니다/);
+  assert.match(profile, /Unreal Engine 기반 실시간 콘텐츠 제작/);
   assert.match(profile, /촬영 제어 시스템/);
   assert.match(profile, /실시간 카메라 트래킹/);
   assert.match(profile, /캐릭터 모션 적용/);
@@ -39,14 +38,14 @@ test('both project introductions expose goal, direct work, and verified behavior
   }
 });
 
-test('documentation presents verified environments and actions without self-disqualifying caveats', () => {
+test('documentation presents concrete verification evidence without self-disqualifying caveats', () => {
   const vpsync = plainText(section('vpsync'));
   const tracking = plainText(section('vp-shoot'));
-  assert.match(vpsync, /검증 환경/);
-  assert.match(vpsync, /PIE/);
-  assert.match(vpsync, /PC·iPad 입력.*ReviewPad 저장·복원.*반복 확인/);
-  assert.match(tracking, /검증 방식/);
-  assert.match(tracking, /실물 카메라 모니터.*Unreal Viewport.*nDisplay 투영 상태/);
+  assert.match(vpsync, /검증 내용/);
+  assert.match(vpsync, /PIE 재실행 시 버튼 갱신 및 구간 재생 확인/);
+  assert.match(vpsync, /저장된 샷·프레임·필기 복원 확인/);
+  assert.match(tracking, /검증 내용/);
+  assert.match(tracking, /실물 카메라 모니터.*Unreal Viewport.*트래킹 반응 및 배경 투영 상태 확인/);
   assert.doesNotMatch(`${vpsync} ${tracking}`, /패키징|다중 사용자|지연 시간|위치 오차|검증 결과로 주장하지 않습니다/);
 });
 
@@ -65,9 +64,8 @@ test('narrow screens use a single-row index that does not push the profile down'
   assert.match(responsive, /\.keyboard-section-guide[^}]*display:none/);
 });
 
-test('evidence rotation starts paused but remains manually startable', () => {
-  const script = html.match(/<script id="portfolio-autoflow-v10-script">([\s\S]*?)<\/script>/)?.[1] || '';
-  assert.match(script, /enabled:false/);
-  assert.match(script, /자동 순회 시작/);
-  assert.match(script, /button\.addEventListener\('click'/);
+test('evidence selection is manual and automatic rotation is removed', () => {
+  assert.doesNotMatch(html, /portfolio-autoflow|자동 순회/);
+  assert.match(html, /class="diagram-buttons"/);
+  assert.match(html, /addEventListener\('click'/);
 });

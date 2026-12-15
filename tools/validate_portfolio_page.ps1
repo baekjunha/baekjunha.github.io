@@ -47,9 +47,7 @@ if ($profilePreviewCount -ne 3) {
 }
 
 $summaryCount = [regex]::Matches($body, '\bclass="project-summary"').Count
-$scopeCount = [regex]::Matches($body, '\bclass="verification-scope"').Count
 if ($summaryCount -ne 2) { $failures.Add("Expected 2 project summaries, found $summaryCount.") }
-if ($scopeCount -ne 2) { $failures.Add("Expected 2 verification scope notes, found $scopeCount.") }
 
 if ($body -notmatch '<p\b[^>]*\bclass="roles portfolio-positioning"') {
     $failures.Add('Missing shared implementation-and-verification positioning.')
@@ -57,8 +55,11 @@ if ($body -notmatch '<p\b[^>]*\bclass="roles portfolio-positioning"') {
 if ($body -notmatch '(?s)@media\(max-width:1100px\)\{.*?\.page-index\{[^}]*overflow-x:auto.*?\.page-index \.index-links\{[^}]*flex-wrap:nowrap') {
     $failures.Add('Missing compact horizontal page index at the 1100px breakpoint.')
 }
-if ($body -notmatch 'const s=\{card,order,enabled:false,started:false,button,status\}') {
-    $failures.Add('Evidence auto-flow must start disabled.')
+if ($body -match 'portfolio-autoflow') {
+    $failures.Add('Evidence auto-flow must be removed from the final page.')
+}
+if ($body -notmatch '\bclass="diagram-buttons"') {
+    $failures.Add('Manual evidence controls are missing.')
 }
 
 $bannedMatches = @($banned | Where-Object { $html.Contains($_) })
