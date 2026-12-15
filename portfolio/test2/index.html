@@ -468,14 +468,94 @@ body{font-size:19px;line-height:1.75}
 @media(max-width:400px){.review-feature .review-flow{grid-template-columns:1fr}}
 </style>
 
+<style id="portfolio-reading-hierarchy-v14">
+/* Reading order: project purpose -> contribution -> proof -> supporting detail. */
+body{font-size:19px;line-height:1.75}
+.hero{padding-block:54px 42px}
+.hero h1{font-size:clamp(44px,5.2vw,66px);margin-bottom:16px;font-weight:700}
+.hero .roles{font-size:clamp(23px,2.6vw,30px);line-height:1.4;font-weight:700;color:var(--ink);margin-bottom:18px;max-width:none}
+.hero .skills{margin-top:26px;gap:20px}
+.hero .skills>div{grid-template-rows:auto auto;gap:10px;padding-block:16px 10px}
+.hero .skills>div>strong{font-size:clamp(20px,1.8vw,23px);line-height:1.4;font-weight:700}
+.hero .skills .profile-preview{margin-top:0}
+.section{padding-block:42px 50px!important}
+.section.project-chapter{padding-top:54px!important}
+.project-intro{padding-bottom:12px}
+.project-intro .number{font-size:14px;font-weight:700;letter-spacing:.07em;margin-bottom:9px}
+.project-type{font-size:14px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.project-intro h2{font-size:clamp(34px,4vw,50px);font-weight:700;line-height:1.22;letter-spacing:-.045em;margin-bottom:16px}
+.project-intro .lead{font-size:clamp(20px,2vw,24px);font-weight:400;line-height:1.6;max-width:42em;margin-bottom:0;color:var(--muted)}
+.project-intro .lead strong{font-weight:700;color:var(--ink)}
+.project-summary{gap:clamp(12px,1.5vw,22px);margin:26px 0 0;align-items:stretch}
+.project-summary>div{padding:16px 18px 18px;border:0;border-top:2px solid var(--line);border-radius:0;background:transparent;min-width:0}
+.project-summary dt{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0;margin-bottom:8px;line-height:1.45}
+.project-summary dd{font-size:18px;line-height:1.7;color:var(--muted);font-weight:400}
+.project-summary .summary-work{border-top-color:var(--accent);background:#f1ebe3}
+.project-summary .summary-work dt{font-weight:700;color:var(--accent)}
+.project-summary .summary-work dd{color:var(--ink)}
+.project-summary dd strong{font-weight:700;color:var(--ink)}
+.project-detail-divider{font-size:15px;font-weight:600;letter-spacing:0;color:var(--muted);margin:34px 0 18px;gap:14px}
+.project-detail-divider::after{height:1px;background:var(--line)}
+.section h3{font-size:clamp(25px,2.5vw,31px);line-height:1.35;font-weight:700;margin:42px 0 12px!important}
+.project-detail-divider+h3{margin-top:0!important}
+main>.section>p{font-size:19px;line-height:1.75;max-width:46em;margin-bottom:14px;color:var(--muted)}
+main>.section>.result-note{margin:16px 0 24px;padding:0 0 0 14px;border-left:2px solid var(--accent);font-size:18px;color:var(--muted)}
+.result-note strong{font-size:20px;line-height:1.45;color:var(--ink);font-weight:700;margin-bottom:3px}
+.diagram-card>h4{font-size:clamp(19px,1.8vw,23px);font-weight:600;line-height:1.4;margin-bottom:16px;color:var(--ink);border-left:0;padding-left:0}
+.diagram-card .diagram-tools .diagram-hint{font-size:15px!important;font-weight:400!important;color:var(--muted)!important}
+.diagram-card .node-detail{grid-template-rows:minmax(44px,auto) minmax(88px,auto) auto 44px}
+.diagram-card .node-detail>strong{font-size:22px;line-height:1.4;color:var(--ink);font-weight:700;height:auto;min-height:0}
+.diagram-card .node-detail>p{font-size:18px;line-height:1.6;color:var(--muted);font-weight:400;height:auto;min-height:0;overflow:visible}
+.diagram-card .node-detail .media-slot figcaption,.diagram-card .node-detail .media-slot figcaption strong{font-size:15px;line-height:1.5;color:var(--muted);font-weight:400}
+.evidence figcaption,.reference-card figcaption{font-size:15px;line-height:1.6;color:var(--muted)}
+.review-feature{padding:clamp(18px,2.5vw,30px)}
+.review-feature .review-lead{font-size:21px;line-height:1.7;color:var(--muted);max-width:46em}
+.review-feature .review-lead strong,.review-feature .review-cell p strong{font-weight:700;color:var(--ink)}
+.review-feature h4{font-size:23px;font-weight:700;line-height:1.4;margin:32px 0 14px}
+.review-feature .review-cell strong{font-size:18px;font-weight:700;color:var(--ink)}
+.review-feature .review-cell p{font-size:18px;line-height:1.7;color:var(--muted)}
+.review-feature .review-cell p strong{display:inline;margin:0;font-size:inherit}
+.review-feature .review-flow li{font-size:16px;color:var(--muted);line-height:1.6;padding:12px 10px}
+.review-feature .review-flow strong{font-size:18px;font-weight:700;color:var(--ink)}
+.review-feature figure figcaption{font-size:15px;line-height:1.5;color:var(--muted)}
+.credits summary{font-size:16px;font-weight:600;color:var(--muted)}
+.credits p{font-size:15px;line-height:1.7;color:var(--muted)}
+.page-index .index-title,.page-index .index-project span{font-size:13px;font-weight:600}
+.page-index .index-project strong{font-size:15px;font-weight:700}
+@media(max-width:1100px){
+ .project-summary{gap:10px}
+ .project-summary>div{padding:14px 16px}
+}
+@media(max-width:900px){
+ .diagram-card .node-detail{grid-template-rows:minmax(36px,auto) minmax(72px,auto) auto 44px}
+}
+@media(max-width:760px){
+ body{font-size:18px;line-height:1.7}
+ .hero{padding-block:34px 30px}
+ .hero .skills{gap:6px;margin-top:18px}
+ .hero .skills>div{grid-template-rows:auto auto;gap:6px}
+ .section{padding-block:32px 38px!important}
+ .section.project-chapter{padding-top:38px!important}
+ .project-intro{padding-bottom:4px}
+ .project-summary{margin-top:20px}
+ .project-summary dd{font-size:17px;line-height:1.7}
+ .section h3{font-size:25px;margin-top:32px!important}
+ .project-detail-divider+h3{margin-top:0!important}
+ main>.section>p{font-size:18px}
+ .review-feature .review-lead{font-size:19px}
+ .review-feature .review-cell p{font-size:17px}
+ .review-feature h4{font-size:21px}
+ .diagram-card .node-detail>p{font-size:17px}
+}
+</style>
 </head>
 <body><header class="site-header"><a class="brand" href="#profile">BAEK JUNHA / PORTFOLIO</a><div class="header-links"><a href="https://baekjunha.github.io/">Blog ↗</a><a href="https://github.com/baekjunha">GitHub ↗</a></div></header>
 <div class="layout"><nav aria-label="포트폴리오 목차" class="page-index"><span class="index-title">목차</span><div class="index-links"><a aria-current="location" class="index-primary active" href="#profile">프로필</a><div class="index-group"><a class="index-project" href="#vpsync"><span>PROJECT 01</span><strong>촬영 제어 시스템</strong></a><div class="index-children"><a class="index-child" href="#control" data-index-level="child">촬영 제어</a><a class="index-child" href="#review" data-index-level="child">ReviewPad</a><a class="index-child" href="#rokoko" data-index-level="child">모션캡처</a></div></div><div class="index-group"><a class="index-project" href="#vp-shoot"><span>PROJECT 02</span><strong>카메라 트래킹</strong></a><div class="index-children"><a class="index-child" href="#vp-tracking" data-index-level="child">트래킹 연동</a><a class="index-child" href="#vp-environment" data-index-level="child">촬영 환경</a></div></div><a class="index-primary" href="#contact">연락처</a></div><div class="keyboard-section-guide" aria-label="키보드 방향키로 섹션 이동"><strong>키보드 이동</strong><span><kbd>↑</kbd> 이전 섹션</span><span><kbd>↓</kbd> 다음 섹션</span></div></nav>
-<main><section class="hero" id="profile"><h1>백준하</h1><p class="roles portfolio-positioning">Unreal Engine 기반 실시간 콘텐츠 제작</p><p class="portfolio-summary">Blueprint 기반 촬영 제어 시스템 구현, 실물 카메라 트래킹 연동, 모션캡처 데이터 적용.</p><div class="skills" id="skills"><div><strong>촬영 제어 시스템</strong><span>Blueprint · UMG · Sequencer · Remote Control</span><figure class="evidence profile-preview" id="profile-preview-demo-timeline"><video aria-label="PC의 촬영 제어 화면과 iPad Remote Control Web App 비교" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_PC_iPad_full_web.png" width="1400" height="459"><source src="../media/VPSync_PC_iPad_full_web.webm" type="video/webm"><source src="../media/VPSync_PC_iPad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></p></noscript></figure></div><div><strong>실시간 카메라 트래킹</strong><span>Live Link · VIVE Mars CamTrack · nDisplay · Switchboard</span><figure class="evidence profile-preview" id="profile-preview-demo-tracking"><video aria-label="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-preview loop muted playsinline controls preload="none" poster="../media/ViveMars_sync_clean_web.png" width="1280" height="354"><source src="../media/ViveMars_sync_clean_web.webm" type="video/webm"><source src="../media/ViveMars_sync_clean_web.mp4" type="video/mp4"><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></video><noscript><p><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></p></noscript></figure></div><div><strong>캐릭터 모션 적용</strong><span>Rokoko · FBX · IK Retargeter</span><figure class="evidence profile-preview" id="profile-preview-demo-mocap"><video aria-label="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-preview loop muted playsinline controls preload="none" poster="../media/Rokoko_sync_full_web.png" width="1440" height="381"><source src="../media/Rokoko_sync_full_web.webm" type="video/webm"><source src="../media/Rokoko_sync_full_web.mp4" type="video/mp4"><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></p></noscript></figure></div></div>
+<main><section class="hero" id="profile"><h1>백준하</h1><p class="roles portfolio-positioning">Unreal Engine 기반 실시간 콘텐츠 제작</p><div class="skills" id="skills"><div><strong>촬영 제어 시스템</strong><figure class="evidence profile-preview" id="profile-preview-demo-timeline"><video aria-label="PC의 촬영 제어 화면과 iPad Remote Control Web App 비교" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_PC_iPad_full_web.png" width="1400" height="459"><source src="../media/VPSync_PC_iPad_full_web.webm" type="video/webm"><source src="../media/VPSync_PC_iPad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></p></noscript></figure></div><div><strong>실시간 카메라 트래킹</strong><figure class="evidence profile-preview" id="profile-preview-demo-tracking"><video aria-label="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-preview loop muted playsinline controls preload="none" poster="../media/ViveMars_sync_clean_web.png" width="1280" height="354"><source src="../media/ViveMars_sync_clean_web.webm" type="video/webm"><source src="../media/ViveMars_sync_clean_web.mp4" type="video/mp4"><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></video><noscript><p><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></p></noscript></figure></div><div><strong>캐릭터 모션 적용</strong><figure class="evidence profile-preview" id="profile-preview-demo-mocap"><video aria-label="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-preview loop muted playsinline controls preload="none" poster="../media/Rokoko_sync_full_web.png" width="1440" height="381"><source src="../media/Rokoko_sync_full_web.webm" type="video/webm"><source src="../media/Rokoko_sync_full_web.mp4" type="video/mp4"><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></p></noscript></figure></div></div>
 </section>
-<section class="section project-chapter" id="vpsync"><div class="project-intro"><p class="number">PROJECT 01</p><h2>실시간 촬영 제어 시스템</h2><p class="lead">PC·iPad 기반 샷 재생, 카메라·조명 제어 및 촬영 검토 기록 관리 시스템.</p><div class="tags"><span class="tag">개인 프로젝트</span><span class="tag">UE 5.7</span><span class="tag">Blueprint</span><span class="tag">UMG</span><span class="tag">Sequencer</span></div>
-<dl class="project-summary" aria-label="실시간 촬영 제어 시스템 프로젝트 요약"><div class="summary-goal"><dt>구현 목표</dt><dd>촬영 장면을 제어하고 검토 시점을 다시 불러올 수 있는 환경 구성.</dd></div><div class="summary-work"><dt>직접 구현</dt><dd>Master Sequence 기반 샷 버튼 자동 생성, PC·iPad 제어 UI, 샷·프레임·필기 데이터 저장 및 복원.</dd></div><div class="summary-verification"><dt>검증 내용</dt><dd>샷 추가·삭제 후 PIE 재실행 시 버튼 갱신 및 구간 재생 확인. 저장된 샷·프레임·필기 복원 확인.</dd></div></dl>
-<p class="verification-scope"><strong>검증 환경</strong> Unreal Engine 5.7 · PIE · PC/iPad 연동</p></div>
+<section class="section project-chapter" id="vpsync"><div class="project-intro"><p class="number">PROJECT 01 <span class="project-type">· 개인 프로젝트</span></p><h2>실시간 촬영 제어 시스템</h2><p class="lead">PC·iPad 기반 샷 재생, 카메라·조명 제어 및 <strong>촬영 검토 기록 관리 시스템.</strong></p>
+<dl class="project-summary" aria-label="실시간 촬영 제어 시스템 프로젝트 요약"><div class="summary-goal"><dt>구현 목표</dt><dd>촬영 장면을 제어하고 검토 시점을 다시 불러올 수 있는 환경 구성.</dd></div><div class="summary-work"><dt>직접 구현</dt><dd>Master Sequence 기반 <strong>샷 버튼 자동 생성</strong>, PC·iPad 제어 UI, <strong>샷·프레임·필기 데이터 저장 및 복원.</strong></dd></div><div class="summary-verification"><dt>검증 내용</dt><dd>샷 추가·삭제 후 PIE 재실행 시 버튼 갱신 및 구간 재생 확인. <strong>저장된 샷·프레임·필기 복원 확인.</strong></dd></div></dl>
+</div>
 <div class="project-detail-divider"><span>구현 상세</span></div>
 <h3 id="control">Sequencer와 PC·iPad 제어</h3><p>PC UMG와 iPad Remote Control을 통한 샷 선택·재생 제어.</p>
 
@@ -491,7 +571,7 @@ body{font-size:19px;line-height:1.75}
  CTRL --&gt; REVIEW["Review 캡처 · Shot/Frame"]
  REVIEW --&gt; API["Review API · SQL"]</pre></template><div class="diagram-tools"><p class="diagram-hint">구조도에서 항목을 선택하세요.</p><div aria-label="증빙 항목" class="diagram-buttons"><button aria-pressed="true" data-node="ALL" type="button">시연 영상 보기</button><button aria-pressed="false" data-node="PC" type="button">PC 제어</button><button aria-pressed="false" data-node="IPAD" type="button">iPad 입력</button><button aria-pressed="false" data-node="CTRL" type="button">샷 제어 로직</button><button aria-pressed="false" data-node="SEQ" type="button">Sequencer</button><button aria-pressed="false" data-node="CAM" type="button">카메라·조명</button><button aria-pressed="false" data-node="OUT" type="button">콘텐츠</button><button aria-pressed="false" data-node="REVIEW" type="button">Review 기록</button><button aria-pressed="false" data-node="API" type="button">서버와 데이터베이스</button></div></div><svg class="compact-diagram" viewBox="0 0 390 340" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg" aria-label="클릭 가능한 시스템 구조도"><defs><marker id="compact-arrow-control" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6 Z" fill="#98502f"/></marker></defs><path class="edge" d="M96 54 V71 H135 V88" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M303 54 V71 H255 V88" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 136 V156 H65 V176" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 136 V176" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 156 H325 V176" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M65 232 V257 H91 V282" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M195 232 V257 H169 V282" marker-end="url(#compact-arrow-control)"/><path class="edge" d="M325 232 V282" marker-end="url(#compact-arrow-control)"/><g class="node" data-evidence-id="PC" role="button" tabindex="0" aria-pressed="false" aria-label="PC 제어"><rect x="24.00" y="6.00" width="144.00" height="48.00"/><text x="96.00" y="35.00" text-anchor="middle">PC · UMG</text></g><g class="node" data-evidence-id="IPAD" role="button" tabindex="0" aria-pressed="false" aria-label="iPad 입력"><rect x="220.00" y="6.00" width="166.00" height="48.00"/><text x="303.00" y="25.00" text-anchor="middle">iPad</text><text x="303.00" y="45.00" text-anchor="middle">Remote Control</text></g><g class="node" data-evidence-id="CTRL" role="button" tabindex="0" aria-pressed="false" aria-label="샷 제어 로직"><rect x="56.00" y="88.00" width="278.00" height="48.00"/><text x="195.00" y="117.00" text-anchor="middle">BP_VPSessionController</text></g><g class="node" data-evidence-id="SEQ" role="button" tabindex="0" aria-pressed="false" aria-label="Sequencer"><rect x="3.00" y="176.00" width="124.00" height="56.00"/><text x="65.00" y="199.00" text-anchor="middle">Master</text><text x="65.00" y="219.00" text-anchor="middle">Sequencer</text></g><g class="node" data-evidence-id="CAM" role="button" tabindex="0" aria-pressed="false" aria-label="카메라·조명"><rect x="133.00" y="176.00" width="124.00" height="56.00"/><text x="195.00" y="199.00" text-anchor="middle">Camera</text><text x="195.00" y="219.00" text-anchor="middle">· Light</text></g><g class="node" data-evidence-id="REVIEW" role="button" tabindex="0" aria-pressed="false" aria-label="Review 기록"><rect x="263.00" y="176.00" width="124.00" height="56.00"/><text x="325.00" y="199.00" text-anchor="middle">Review 캡처</text><text x="325.00" y="219.00" text-anchor="middle">Shot / Frame</text></g><g class="node" data-evidence-id="OUT" role="button" tabindex="0" aria-pressed="false" aria-label="콘텐츠"><rect x="49.00" y="282.00" width="162.00" height="50.00"/><text x="130.00" y="312.00" text-anchor="middle">실시간 콘텐츠</text></g><g class="node" data-evidence-id="API" role="button" tabindex="0" aria-pressed="false" aria-label="서버와 데이터베이스"><rect x="263.00" y="282.00" width="124.00" height="50.00"/><text x="325.00" y="302.00" text-anchor="middle">Review API</text><text x="325.00" y="322.00" text-anchor="middle">· SQL</text></g></svg></div><div aria-live="polite" class="node-detail"></div></div></section>
 
-<h3 id="review">ReviewPad · 촬영 검토 기록 및 복원</h3><div class="review-feature"><p>촬영 장면의 수정 사항을 이미지와 필기로 남기고, 저장한 검토 시점으로 돌아가는 기능.</p><figure class="evidence" id="review-feature-video"><video aria-label="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_reviewpad_full_web.png" width="1200" height="306"><source src="../media/VPSync_reviewpad_full_web.webm" type="video/webm"><source src="../media/VPSync_reviewpad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></p></noscript><figcaption>Unreal · iPad ReviewPad 비교</figcaption></figure><h4>저장·복원 흐름</h4><ol class="review-flow" aria-label="ReviewPad 저장 및 복원 흐름">
+<h3 id="review">ReviewPad · 촬영 검토 기록 및 복원</h3><div class="review-feature"><p class="review-lead">촬영 장면의 수정 사항을 이미지와 필기로 남기고, <strong>저장한 검토 시점으로 돌아가는 기능.</strong></p><figure class="evidence" id="review-feature-video"><video aria-label="Unreal의 캐릭터 화면과 iPad ReviewPad 화면" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_reviewpad_full_web.png" width="1200" height="306"><source src="../media/VPSync_reviewpad_full_web.webm" type="video/webm"><source src="../media/VPSync_reviewpad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_reviewpad_full_web.mp4">영상 보기</a></p></noscript><figcaption>Unreal · iPad ReviewPad 비교</figcaption></figure><h4>저장·복원 흐름</h4><ol class="review-flow" aria-label="ReviewPad 저장 및 복원 흐름">
 <li><strong>캡처·필기</strong>촬영 화면과 검토 내용 기록</li>
 <li><strong>데이터 구성</strong>샷 ID·상대 프레임·필기 데이터</li>
 <li><strong>저장</strong>HTTP API · 서버 · SQL/PNG</li>
@@ -500,7 +580,7 @@ body{font-size:19px;line-height:1.75}
 <li><strong>위치 복원</strong>Sequencer에서 검토 시점으로 이동</li>
 </ol><div class="review-grid">
 <div class="review-cell"><strong>검토 기록 저장·조회</strong><p>샷·상대 프레임·필기 데이터를 기록하고 ASP.NET Core API와 SQL을 통해 조회.</p></div>
-<div class="review-cell"><strong>PIE 객체 참조</strong><p>Editor와 PIE의 객체 인스턴스를 구분해 실행 중인 PIE Controller로 필기 입력 전달.</p></div>
+<div class="review-cell"><strong>PIE 객체 참조</strong><p>Editor와 PIE의 객체 인스턴스를 구분해 <strong>실행 중인 PIE Controller로 필기 입력 전달.</strong></p></div>
 </div><h4>검토 기록 증빙</h4><div class="review-grid review-evidence">
 <figure><img src="../media/reviewpad-archive.png" alt="ReviewPad 검토 이미지와 필기 복원 화면" loading="lazy"><figcaption>ReviewPad 검토 이미지 및 필기 복원</figcaption></figure>
 <figure><img src="../media/notion-sql-record.png" alt="SQL에 저장된 검토 기록" loading="lazy"><figcaption>SQL 저장 기록 · ShotName / DrawingData / Frame</figcaption></figure>
@@ -510,8 +590,8 @@ body{font-size:19px;line-height:1.75}
 
 <details class="credits" open=""><summary>사용 에셋 및 제작 범위</summary><p><a href="https://www.fab.com/listings/dd77fee6-0ad2-41ce-b32c-09300c24c9f3" rel="noopener noreferrer" target="_blank">Soul: City · Epic Games (Fab)</a> — 환경 메시 및 소품</p><p><a href="https://www.fab.com/listings/880e319a-a59e-4ed2-b268-b32dac7fa016" rel="noopener noreferrer" target="_blank">Game Animation Sample · Epic Games (Fab)</a> — UEFN Mannequin 및 샘플 애니메이션</p><p>직접 제작 범위: 장면 구성, 샷 및 애니메이션 배치, Blueprint 제어 로직, PC·iPad 인터페이스와 ReviewPad 저장·복원 시스템.</p></details></section>
 
-<section class="section project-chapter" id="vp-shoot"><div class="project-intro"><p class="number">PROJECT 02</p><h2>Real-time Camera Tracking</h2><p class="lead">VIVE Mars CamTrack 기반 실물·가상 카메라 연동 및 nDisplay 출력 환경 구성.</p><div class="tags"><span class="tag">VIVE Mars CamTrack</span><span class="tag">Live Link</span><span class="tag">nDisplay</span><span class="tag">Switchboard</span></div>
-<dl class="project-summary" aria-label="Real-time Camera Tracking 프로젝트 요약"><div class="summary-goal"><dt>구현 목표</dt><dd>실물 카메라의 위치·회전을 CineCamera에 반영하고 카메라 시점에 맞는 배경 투영.</dd></div><div class="summary-work"><dt>직접 수행</dt><dd>Live Link 연결, 위치·회전 보정, ICVFX Camera 바인딩, nDisplay Viewport 구성.</dd></div><div class="summary-verification"><dt>검증 내용</dt><dd>실물 카메라 모니터와 Unreal Viewport를 비교해 트래킹 반응 및 배경 투영 상태 확인.</dd></div></dl>
+<section class="section project-chapter" id="vp-shoot"><div class="project-intro"><p class="number">PROJECT 02</p><h2>Real-time Camera Tracking</h2><p class="lead">VIVE Mars CamTrack 기반 <strong>실물·가상 카메라 연동</strong> 및 nDisplay 출력 환경 구성.</p>
+<dl class="project-summary" aria-label="Real-time Camera Tracking 프로젝트 요약"><div class="summary-goal"><dt>구현 목표</dt><dd>실물 카메라의 위치·회전을 CineCamera에 반영하고 카메라 시점에 맞는 배경 투영.</dd></div><div class="summary-work"><dt>직접 수행</dt><dd>Live Link 연결, <strong>위치·회전 보정</strong>, ICVFX Camera 바인딩, nDisplay Viewport 구성.</dd></div><div class="summary-verification"><dt>검증 내용</dt><dd>실물 카메라 모니터와 Unreal Viewport를 비교해 <strong>트래킹 반응 및 배경 투영 상태 확인.</strong></dd></div></dl>
 </div>
 <div class="project-detail-divider"><span>구현 상세</span></div>
 <h3 id="vp-tracking">실시간 트래킹 데이터 연동</h3><section class="diagram-card" data-diagram="vp-shoot"><h4>실시간 카메라 트래킹</h4><div class="evidence-layout"><div class="evidence-left"><template class="mermaid-source"><pre class="mermaid">flowchart TD
