@@ -661,7 +661,7 @@ const links=[...document.querySelectorAll('.index-links a')];const targets=links
 function highlight(link){links.forEach(a=>{a.classList.toggle('active',a===link);if(a===link)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 let ticking=false;function update(){let current=links[0];for(let i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<=Math.min(160,innerHeight/3))current=links[i];}if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)current=links.at(-1);highlight(current);ticking=false;}
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});addEventListener('resize',update);addEventListener('hashchange',()=>{const link=links.find(a=>a.hash===location.hash);if(link)highlight(link);});update();
-</script><template id="single-media-demo-timeline"><figure class="evidence" id="demo-timeline"><video aria-label="실시간 촬영 제어 시스템 조작 화면과 Sequencer 타임라인" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_preview_1206.png" width="1280" height="720"><source src="../media/VPSync_preview_1206.webm" type="video/webm"><source src="../media/VPSync_preview_1206.mp4" type="video/mp4"><a href="../media/VPSync_preview_1206.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_preview_1206.mp4">영상 보기</a></p></noscript><figcaption>실시간 촬영 제어 시스템 조작 · Sequencer 타임라인</figcaption></figure></template>
+</script><template id="single-media-demo-timeline"><figure class="evidence" id="demo-timeline"><video data-start-at="24" aria-label="실시간 촬영 제어 시스템 조작 화면과 Sequencer 타임라인" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_preview_1206.png" width="1280" height="720"><source src="../media/VPSync_preview_1206.webm#t=24" type="video/webm"><source src="../media/VPSync_preview_1206.mp4#t=24" type="video/mp4"><a href="../media/VPSync_preview_1206.mp4#t=24">영상 보기</a></video><noscript><p><a href="../media/VPSync_preview_1206.mp4#t=24">영상 보기</a></p></noscript><figcaption>실시간 촬영 제어 시스템 조작 · Sequencer 타임라인</figcaption></figure></template>
 <template id="single-media-demo-tracking"><figure class="evidence" id="demo-tracking"><video aria-label="실제 Blackmagic 카메라 모니터와 Unreal 카메라 뷰포트 비교" data-preview loop muted playsinline controls preload="none" poster="../media/ViveMars_sync_clean_web.png" width="1280" height="354"><source src="../media/ViveMars_sync_clean_web.webm" type="video/webm"><source src="../media/ViveMars_sync_clean_web.mp4" type="video/mp4"><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></video><noscript><p><a href="../media/ViveMars_sync_clean_web.mp4">영상 보기</a></p></noscript><figcaption>실물 카메라 · Unreal 화면 비교</figcaption></figure></template>
 <template id="single-media-demo-mocap"><figure class="evidence" id="demo-mocap"><video aria-label="Rokoko 슈트 착용자와 Unreal 캐릭터 비교" data-preview loop muted playsinline controls preload="none" poster="../media/Rokoko_sync_full_web.png" width="1440" height="381"><source src="../media/Rokoko_sync_full_web.webm" type="video/webm"><source src="../media/Rokoko_sync_full_web.mp4" type="video/mp4"><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/Rokoko_sync_full_web.mp4">영상 보기</a></p></noscript><figcaption>Rokoko 캡처 · Unreal 캐릭터 비교</figcaption></figure></template>
 <template id="single-media-demo-pc-ipad"><figure class="evidence" id="demo-pc-ipad"><video aria-label="PC의 촬영 제어 화면과 iPad Remote Control Web App 비교" data-preview loop muted playsinline controls preload="none" poster="../media/VPSync_PC_iPad_full_web.png" width="1400" height="459"><source src="../media/VPSync_PC_iPad_full_web.webm" type="video/webm"><source src="../media/VPSync_PC_iPad_full_web.mp4" type="video/mp4"><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></video><noscript><p><a href="../media/VPSync_PC_iPad_full_web.mp4">영상 보기</a></p></noscript><figcaption>PC·iPad 조작 화면 비교</figcaption></figure></template>
@@ -684,10 +684,25 @@ const mediaObserver='IntersectionObserver' in window?new IntersectionObserver(en
 function watchVideo(v){const s={visible:false,paused:false};mediaStates.set(v,s);v.addEventListener('pause',()=>{if(s.visible&&!document.hidden)s.paused=true;});v.addEventListener('play',()=>{s.paused=false;});if(mediaObserver)mediaObserver.observe(v);}
 document.addEventListener('visibilitychange',()=>{for(const v of document.querySelectorAll('.single-stage video')){const s=mediaStates.get(v);if(!s)continue;if(document.hidden)v.pause();else playIfVisible(v,s);}});
 function stopMedia(slot){for(const v of slot.querySelectorAll('video')){if(mediaObserver)mediaObserver.unobserve(v);mediaStates.delete(v);v.pause();}slot.replaceChildren();}
+// Optional start position for a selected evidence video (seconds).
+function configureEvidenceStart(v){
+ const start=Number(v.dataset.startAt);
+ if(!Number.isFinite(start)||start<=0)return;
+ function seekStart(){if(Number.isFinite(v.duration)&&v.duration>start)v.currentTime=start;}
+ if(v.readyState>=1)seekStart();else v.addEventListener('loadedmetadata',seekStart,{once:true});
+ if(v.loop){
+  v.loop=false;
+  v.addEventListener('ended',()=>{
+   seekStart();
+   const state=mediaStates.get(v);
+   if(state){state.paused=false;playIfVisible(v,state);}
+  });
+ }
+}
 function mediaFigure(entry){
  const stage=document.createElement('div');stage.className='single-stage';
  let fig;
- if(entry.video){const template=document.getElementById('single-media-'+entry.video);fig=template.content.firstElementChild.cloneNode(true);const v=fig.querySelector('video');v.removeAttribute('data-preview');v.preload='none';fig.insertBefore(stage,v);stage.append(v);if(entry.related){const note=document.createElement('figcaption');note.textContent='해당 단계의 직접 증빙이 아닌 관련 시연 영상입니다.';const old=fig.querySelector('figcaption');if(old)old.replaceWith(note);else fig.append(note);}watchVideo(v);}
+ if(entry.video){const template=document.getElementById('single-media-'+entry.video);fig=template.content.firstElementChild.cloneNode(true);const v=fig.querySelector('video');v.removeAttribute('data-preview');v.preload='none';fig.insertBefore(stage,v);stage.append(v);if(entry.related){const note=document.createElement('figcaption');note.textContent='해당 단계의 직접 증빙이 아닌 관련 시연 영상입니다.';const old=fig.querySelector('figcaption');if(old)old.replaceWith(note);else fig.append(note);}configureEvidenceStart(v);watchVideo(v);}
  else {fig=document.createElement('figure');fig.className='node-photo';const im=new Image();im.src=entry.image;im.alt=entry.caption;im.loading='lazy';im.tabIndex=0;im.onclick=()=>enlarge(im);im.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(im);}};stage.append(im);const cap=document.createElement('figcaption');cap.textContent=entry.caption;fig.append(stage,cap);}
  return fig;
 }
