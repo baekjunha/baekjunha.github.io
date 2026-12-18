@@ -3,7 +3,7 @@
 <aside aria-label="Sidebar" id="sidebar" class="d-flex flex-column align-items-end">
   <header class="profile-wrapper">
     {%- if site.avatar != empty and site.avatar -%}
-      <a href="{{ '/' | relative_url }}" id="avatar" class="rounded-circle">
+      <a href="{{ '/blog/' | relative_url }}" id="avatar" class="rounded-circle">
         {%- capture avatar_url -%}
           {% include media-url.html src=site.avatar %}
         {%- endcapture -%}
@@ -11,16 +11,23 @@
       </a>
     {%- endif -%}
 
-    <a class="site-title d-block" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <a class="site-title d-block" href="{{ '/blog/' | relative_url }}">{{ site.title }}</a>
     <p class="site-subtitle fst-italic mb-0">{{ site.tagline }}</p>
   </header>
   <!-- .profile-wrapper -->
 
   <nav class="flex-column flex-grow-1 w-100 ps-0">
     <ul class="nav">
-      <!-- home -->
+      <!-- portfolio (site root) -->
+      <li class="nav-item">
+        <a href="{{ '/portfolio/' | relative_url }}" class="nav-link">
+          <i class="fa-fw fas fa-briefcase"></i>
+          <span>포트폴리오</span>
+        </a>
+      </li>
+      <!-- blog home -->
       <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
-        <a href="{{ '/' | relative_url }}" class="nav-link">
+        <a href="{{ '/blog/' | relative_url }}" class="nav-link">
           <i class="fa-fw fas fa-home"></i>
           <span>{{ site.data.locales[include.lang].tabs.home | upcase }}</span>
         </a>
