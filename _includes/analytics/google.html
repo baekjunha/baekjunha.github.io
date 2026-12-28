@@ -1,9 +1,39 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.id }}"></script>
+<!-- Google Analytics 4 (본인 방문 제외: ?me=1 / 해제: ?me=0) -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', '{{ site.analytics.google.id }}');
+  (function () {
+    var id = '{{ site.analytics.google.id }}';
+    var ignore = false;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var me = params.get('me');
+      if (me === '1' || me === '0') {
+        try {
+          if (me === '1') localStorage.setItem('ignore_ga', '1');
+          else localStorage.removeItem('ignore_ga');
+        } catch (e) {}
+        params.delete('me');
+        var query = params.toString();
+        try {
+          history.replaceState(history.state, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
+        } catch (e) {}
+      }
+    } catch (e) {}
+    try {
+      ignore = localStorage.getItem('ignore_ga') === '1';
+    } catch (e) {
+      ignore = false;
+    }
+    if (ignore) {
+      window['ga-disable-' + id] = true;
+      return;
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(script);
+  })();
 </script>
